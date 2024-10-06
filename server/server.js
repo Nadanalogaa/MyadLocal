@@ -1,0 +1,195 @@
+const express = require('express')
+const app = express()
+const path = require('path')
+const fs = require('fs')
+const bodyParser = require("body-parser");
+const nodemailer = require("nodemailer");
+const generator = require("generate-password");
+const multer = require('multer')
+//const { findConfigFile } = require('typescript');
+//const { parse } = require('csv-parse');
+const { google } = require("googleapis");
+//const OAuth2 = google.auth.OAuth2;
+require("dotenv").config();
+const Razorpay = require('razorpay');
+//var https = require('https');
+var http = require('http');
+//const jwt = require('jsonwebtoken');
+const crypto = require('crypto');
+const cors = require('cors');
+var unzipper = require('unzipper');
+//const { retail } = require('googleapis/build/src/apis/retail');
+const mysql = require('mysql2');
+
+// Accepting CORS for development purpose
+app.use(cors({
+  origin: 'http://localhost:4200'
+}))
+
+// Port
+const port = 3000;
+
+// MySQL Database Connection
+var connection = mysql.createConnection({
+    host     : 'localhost',
+    user     : 'root',
+    password : 'q2m@123',
+    database : 'MyAdLocal'
+});
+
+// Https server with SSL certificate credentials
+/*
+var https = require('https');
+var credentials = {
+        key: fs.readFileSync('myadlocal.key', 'utf-8'),
+        cert: fs.readFileSync('myadlocal_CA_1.pem', 'utf-8'),
+        ca: [fs.readFileSync('myadlocal_CA_2.pem', 'utf-8'),
+             fs.readFileSync('myadlocal_CA_3.pem', 'utf-8')]};
+var httpsServer = https.createServer(credentials, app);
+*/
+
+let server = http.Server(app);
+
+// Razor Payment instance
+const instance = new Razorpay({
+  key_id: "rzp_test_FmQuWkK4OQ2ekn",
+  key_secret: "TzwhmJvmSCu8KvC2AKC0fnfw",
+});
+
+// Encrypt function
+const encrypt = (val) => {
+  const encrypted = crypto.publicEncrypt(
+    {
+      key: RSA_PUBLIC_KEY,
+      padding: crypto.constants.RSA_PKCS1_OAEP_PADDING,
+      oaepHash: "SHA256"
+    },
+    Buffer.from(val),
+  );
+  return encrypted.toString('base64');
+};
+
+// E-mail 
+process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
+
+var transport = nodemailer.createTransport({
+  host: "smtp.office365.com",
+  port: 587,
+  auth: { user: process.env.EMAIL, pass: process.env.PASSWORD},
+  secureConnection: true,
+  tls: { ciphers: 'SSLv3' }
+});
+
+// Multer for file attachments
+var upload = multer({ dest: 'upload/'});
+
+// Serving "data" and "media" directories
+app.use('/data', express.static(process.cwd() + '/data'))
+app.use('/media', express.static(process.cwd() + '/media'))
+app.use(express.json());
+//app.use(express.urlencoded({ extended: true }));
+app.use(
+  bodyParser.urlencoded({
+    extended: true,
+  })
+);
+
+// Serve "public" (customer application) and "admin" (Admin application)
+app.use(express.static(path.join(__dirname, 'public')))
+app.use(express.static(path.join(__dirname, 'admin')))
+app.use(express.static(path.join(__dirname, 'media')))
+
+// Serve "public" (customer application) by default
+//app.get('/', (req, res) => {
+//  res.sendFile(__dirname + '/public/index.html');
+//})
+
+/*
+app.get(['/adminlogin', '/admin', '/admin/networkowner', '/admin/retailgroup', 
+         '/admin/store', '/admin/screen', '/admin/engineer', '/admin/ticket'], (req, res) => {
+  res.sendFile(__dirname + '/admin/index.html');
+})
+*/
+
+// Get customers
+app.get('/api/customer', async (req, res) => {
+    var result = [];
+    connection.query('SELECT ID, FIRSTNAME, LASTNAME, EMAIL, PHONE, COMPANY, ADDRESS FROM CUSTOMER', function (error, results, fields) {
+        if (error) {
+            console.log(error);
+            res.send(JSON.stringify({status: false}));
+            return;
+        }
+        for(i = 0; i < results.length; i++) {
+            result.push({'id': results[i].ID, 'firstName': results[i].FIRSTNAME, 'lastName': results[i].LASTNAME, 'email': results[i].EMAIL, 'phone': results[i].PHONE, 'company': results[i].COMPANY, 'address': results[i].ADDRESS});
+        }
+        res.send(JSON.stringify(result));
+    });
+})
+
+app.post('/api/addcustomer', upload.single('file'), async (req, res) => {
+  var firstName = req.body.firstName;
+  var lastName = req.body.lastName;
+  var email = req.body.email;
+  var phone = req.body.phone;
+  var company = req.body.company;
+  var address = req.body.address;
+
+  var values = "'" + firstName + "','" + lastName + "','" + email + "','" + phone + "','" + company + "','" + address + "'";
+  connection.query("INSERT INTO CUSTOMER(FIRSTNAME, LASTNAME, EMAIL, PHONE, COMPANY, ADDRESS) VALUES(" + values + ")", function (error, results, fields) {
+      if (error) {
+          console.log(error);
+          res.send(JSON.stringify({status: false}));
+          return;
+      }
+      res.send(JSON.stringify({status: true}));
+  });
+})
+
+app.get('/api/deletecustomer', async (req, res) => {
+    var id = parseInt(req.query.id);
+    connection.query("DELETE FROM CUSTOMER WHERE ID=" + id, function (error, results, fields) {
+        if (error) {
+            console.log(error);
+            res.send(JSON.stringify({status: false}));
+            return;
+        }
+        res.send(JSON.stringify({status: true}));
+    });
+})
+
+// Get Agencies
+app.get('/api/agency', async (req, res) => {
+  var result = [];
+  connection.query('SELECT ID, FIRSTNAME, LASTNAME, EMAIL, PHONE, COMPANY, ADDRESS FROM AGENCY', function (error, results, fields) {
+      if (error) {
+          console.log(error);
+          res.send(JSON.stringify({status: false}));
+          return;
+      }
+      for(i = 0; i < results.length; i++) {
+          result.push({'id': results[i].ID, 'firstName': results[i].FIRSTNAME, 'lastName': results[i].LASTNAME, 'email': results[i].EMAIL, 'phone': results[i].PHONE, 'company': results[i].COMPANY, 'address': results[i].ADDRESS});
+      }
+      res.send(JSON.stringify(result));
+  });
+})
+
+// Get Network Owners
+app.get('/api/networkowner', async (req, res) => {
+  var result = [];
+  connection.query('SELECT ID, FIRSTNAME, LASTNAME, EMAIL, PHONE, COMPANY, ADDRESS FROM NETWORKOWNER', function (error, results, fields) {
+      if (error) throw error;
+      for(i = 0; i < results.length; i++) {
+          result.push({'id': results[i].ID, 'firstName': results[i].FIRSTNAME, 'lastName': results[i].LASTNAME, 'email': results[i].EMAIL, 'phone': results[i].PHONE, 'company': results[i].COMPANY, 'address': results[i].ADDRESS});
+      }
+      res.send(JSON.stringify(result));
+  });
+})
+
+//app.get('*', (req, res) => {
+//  res.sendFile(__dirname + '/public/index.html');
+//})
+
+server.listen(port, () => {
+    console.log(`MyAdLocal WebServer listening on port ${port}`)
+})

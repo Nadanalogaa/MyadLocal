@@ -1,0 +1,54 @@
+<p class="mt-6"></p>
+<div class="left-content"><span class="main-content-title mg-b-0 mg-b-lg-1">Manage Agencies</span></div>
+
+<div class="overflow-scroll card" style="padding-left: 20px; padding-right: 20px; padding-top: 20px; padding-bottom: 20px;">
+    <div class="row md-col-12">
+        <div class="md-col-6 form-group form-inline">
+            Search: <input class="form-control ms-2" type="text" name="searchTerm" [(ngModel)]="service.searchTerm"/>
+            <span class="ml-3" *ngIf="service.loading$ | async"><span class="spinner-border spinner-border-sm"></span></span>
+            <button class="demo-button btn btn-primary me-2 text-end"> Create Customer </button>
+        </div>
+    </div>
+    <table class="table table-striped border">
+        <thead>
+            <tr>
+                <th scope="col">S.No</th>
+                <th scope="col" sortable="firstName" (sort)="onSort($event)">First Name</th>
+                <th scope="col" sortable="email" (sort)="onSort($event)">E-Mail</th>
+                <th scope="col" sortable="phone" (sort)="onSort($event)">Phone</th>
+                <th scope="col" sortable="company" (sort)="onSort($event)">Company</th>
+                <th scope="col" sortable="address" (sort)="onSort($event)">Address</th>
+                <th scope="col">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let customer of service.agencies$ | async">
+                <th scope="row">{{ customer.id }}</th>
+                <td><ngb-highlight [result]="customer.firstName" [term]="service.searchTerm"></ngb-highlight></td>
+                <td><ngb-highlight [result]="customer.email" [term]="service.searchTerm"></ngb-highlight></td>
+                <td><ngb-highlight [result]="customer.phone" [term]="service.searchTerm"></ngb-highlight></td>
+                <td><ngb-highlight [result]="customer.company" [term]="service.searchTerm"></ngb-highlight></td>
+                <td><ngb-highlight [result]="customer.address" [term]="service.searchTerm"></ngb-highlight></td>
+                <td _ngcontent-ng-c60281099="">
+                    <a _ngcontent-ng-c60281099="" href="javascript:void(0)" class="btn btn-success btn-sm br-5 me-2">
+                        <i>
+                            <svg _ngcontent-ng-c60281099="" xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 0 24 24" width="16" class="table-edit">
+                                <path  d="M0 0h24v24H0V0z" fill="none"></path>
+                                <path  d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM5.92 19H5v-.92l9.06-9.06.92.92L5.92 19zM20.71 5.63l-2.34-2.34c-.2-.2-.45-.29-.71-.29s-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.02 0-1.41z"></path></svg></i></a><a _ngcontent-ng-c60281099="" href="javascript:void(0)" class="btn btn-danger btn-sm br-5"><i _ngcontent-ng-c60281099=""><svg _ngcontent-ng-c60281099="" xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 0 24 24" width="16" class="table-delete"><path _ngcontent-ng-c60281099="" d="M0 0h24v24H0V0z" fill="none"></path>
+                                <path  d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM8 9h8v10H8V9zm7.5-5l-1-1h-5l-1 1H5v2h14V4h-3.5z"></path>
+                            </svg>
+                        </i>
+                    </a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <div class="d-flex justify-content-between p-2">
+        <ngb-pagination [collectionSize]="(service.total$ | async)!" [(page)]="service.page" [pageSize]="service.pageSize"></ngb-pagination>
+        <ng-select class="" style="width: auto; overflow: visible;" name="pageSize" [(ngModel)]="service.pageSize">
+            <ng-option value="5">5</ng-option>
+            <ng-option ng-option-selected value="10">10</ng-option>
+            <ng-option value="25">25</ng-option>
+        </ng-select>
+    </div>
+ </div>
