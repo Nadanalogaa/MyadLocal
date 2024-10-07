@@ -9,20 +9,13 @@ import { errorRoute } from './shared/routes/error.routes';
 import { content } from './shared/routes/routes';
 import { SwitcherLayoutComponent } from './shared/layout-components/layout/switcher-layout/switcher-layout.component';
 import { SwitcherOneRoute } from './shared/routes/switcher';
-import { CustomerComponent } from './customer/customer.component';
-import { NetworkOwnerComponent } from './networkowner/networkowner.component';
-import { AgencyComponent } from './agency/agency.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
-import { StaffComponent } from './staff/staff.component';
-import { ScreenComponent } from './screen/screen.component';
-import { CampaignComponent } from './campaign/campaign.component';
-import { TemplateComponent } from './template/template.component';
-import { PaymentComponent } from './payment/payment.component';
-import { ReportComponent } from './report/report.component';
-import { TicketComponent } from './ticket/ticket.component';
-import { CmsComponent } from './cms/cms.component';
-import { GlobalconfigComponent } from './globalconfig/globalconfig.component';
-
+import { CampaignbookingComponent } from './campaignbooking/campaignbooking.component';
+import { UserguideComponent } from './userguide/userguide.component';
+import { SupportComponent } from './support/support.component';
+import { RaiseticketComponent } from './raiseticket/raiseticket.component';
+import { TicketsComponent } from './tickets/tickets.component';
+import { CampaignsComponent } from './campaigns/campaigns.component';
 
 const routes: Routes = [
   {
@@ -56,22 +49,16 @@ const routes: Routes = [
     children: customRoute
   },
   {
-    path: 'admin', component: ContentLayoutComponent,
+    path: 'main', component: ContentLayoutComponent,
     children: [
                   { path: '', component: DashboardComponent },
                   { path: 'dashboard', component: DashboardComponent },
-                  { path: 'customer', component: CustomerComponent },
-                  { path: 'agency', component: AgencyComponent },
-                  { path: 'networkowner', component: NetworkOwnerComponent },
-                  { path: 'staff', component: StaffComponent },
-		              { path: 'screen', component: ScreenComponent },
-		              { path: 'campaign', component: CampaignComponent },
-		              { path: 'template', component: TemplateComponent },
-		              { path: 'payment', component: PaymentComponent },
-		              { path: 'report', component: ReportComponent },
-		              { path: 'ticket', component: TicketComponent },
-		              { path: 'cms', component: CmsComponent },
-		              { path: 'globalconfig', component: GlobalconfigComponent }
+                  { path: 'campaignbooking', component: CampaignbookingComponent },
+                  { path: 'campaigns', component: CampaignsComponent },
+                  { path: 'userguide', component: UserguideComponent },
+                  { path: 'support', component: SupportComponent },
+                  { path: 'raiseticket', component: RaiseticketComponent },
+                  { path: 'tickets', component: TicketsComponent }
                 ]
   },
   {

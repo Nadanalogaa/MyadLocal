@@ -13,39 +13,27 @@ import { AngularFireAuthModule } from '@angular/fire/compat/auth';
 import { ToastrModule } from 'ngx-toastr';
 import { ColorPickerService } from 'ngx-color-picker';
 import { HighlightModule, HIGHLIGHT_OPTIONS } from 'ngx-highlightjs';
-import { CustomerComponent } from './customer/customer.component';
-import { AgencyComponent } from './agency/agency.component';
-import { NetworkOwnerComponent } from './networkowner/networkowner.component';
 import { CountryService } from './components/tables/table-services/counteries.service';
 import { DecimalPipe } from '@angular/common';
 import { DashboardComponent } from './dashboard/dashboard.component';
-import { ScreenComponent } from './screen/screen.component';
-import { StaffComponent } from './staff/staff.component';
-import { CampaignComponent } from './campaign/campaign.component';
-import { TemplateComponent } from './template/template.component';
-import { PaymentComponent } from './payment/payment.component';
-import { ReportComponent } from './report/report.component';
-import { TicketComponent } from './ticket/ticket.component';
-import { CmsComponent } from './cms/cms.component';
-import { GlobalconfigComponent } from './globalconfig/globalconfig.component';
 import { HttpClientModule } from '@angular/common/http';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { CampaignbookingComponent } from './campaignbooking/campaignbooking.component';
+import { UserguideComponent } from './userguide/userguide.component';
+import { SupportComponent } from './support/support.component';
+import { RaiseticketComponent } from './raiseticket/raiseticket.component';
+import { TicketsComponent } from './tickets/tickets.component';
+import { CampaignsComponent } from './campaigns/campaigns.component';
 
 @NgModule({
   declarations: [
-    CustomerComponent,
-    AgencyComponent,
-    NetworkOwnerComponent,
     DashboardComponent,
-    ScreenComponent,
-    StaffComponent,
-    CampaignComponent,
-    TemplateComponent,
-    PaymentComponent,
-    ReportComponent,
-    TicketComponent,
-    CmsComponent,
-    GlobalconfigComponent
+    CampaignbookingComponent,
+    UserguideComponent,
+    SupportComponent,
+    RaiseticketComponent,
+    TicketsComponent,
+    CampaignsComponent
   ],
   imports: [
     BrowserModule,

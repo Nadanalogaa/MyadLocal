@@ -83,19 +83,17 @@ export class NavService implements OnDestroy {
 	}
 
 	MENUITEMS: Menu[] = [
-		{ path: '/admin/dashboard', icon: 'grid', title: 'Dashboard', type: 'link' },
-		{ path: '/admin/customer', icon: 'users', title: 'Customer', type: 'link' },
-		{ path: '/admin/agency', icon: 'package', title: 'Agency', type: 'link' },
-		{ path: '/admin/networkowner', icon: 'user-check', title: 'Network Owner', type: 'link' },
-		{ path: '/admin/staff', icon: 'user', title: 'Staff', type: 'link' },
-		{ path: '/admin/screen', icon: 'monitor', title: 'Store Screens', type: 'link' },
-		{ path: '/admin/campaign', icon: 'film', title: 'Campaigns', type: 'link' },
-		{ path: '/admin/template', icon: 'image', title: 'Templates', type: 'link' },
-		{ path: '/admin/payment', icon: 'dollar-sign', title: 'Payments', type: 'link' },
-		{ path: '/admin/report', icon: 'layers', title: 'Reports', type: 'link' },
-		{ path: '/admin/ticket', icon: 'clipboard', title: 'Tickets', type: 'link' },
-		{ path: '/admin/cms', icon: 'edit', title: 'CMS', type: 'link' },
-		{ path: '/admin/globalconfig', icon: 'globe', title: 'Global Config', type: 'link' }
+		{ path: '/main/dashboard', icon: 'grid', title: 'Dashboard', type: 'link' },
+		{ path: '/main/campaignbooking', icon: 'users', title: 'Campaign Booking', type: 'link' },
+		{ path: '/main/campaigns', icon: 'film', title: 'Campaigns', type: 'link' },
+		{
+			title: 'Help & Support', icon: 'layers', type: 'sub', active: true, children: [
+				{ path: '/main/userguide', title: 'User Guide', type: 'link' },
+				{ path: '/main/support', title: 'Contact Support', type: 'link' },
+				{ path: '/main/raiseticket', title: 'Raise Support Ticket', type: 'link' },
+				{ path: '/main/tickets', title: 'My Tickets', type: 'link' },
+			]
+		}
 	];
 
 
