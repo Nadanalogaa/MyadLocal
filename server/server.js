@@ -114,7 +114,7 @@ app.get(['/adminlogin', '/admin', '/admin/networkowner', '/admin/retailgroup',
 // Get customers
 app.get('/api/customer', async (req, res) => {
     var result = [];
-    connection.query('SELECT ID, FIRSTNAME, LASTNAME, EMAIL, PHONE, COMPANY, ADDRESS FROM CUSTOMER', function (error, results, fields) {
+    connection.query('SELECT ID, FIRSTNAME, LASTNAME, EMAIL, PHONE, COMPANY, ADDRESS FROM CUSTOMER ORDER BY ID DESC', function (error, results, fields) {
         if (error) {
             console.log(error);
             res.send(JSON.stringify({status: false}));
@@ -135,8 +135,29 @@ app.post('/api/addcustomer', upload.single('file'), async (req, res) => {
   var company = req.body.company;
   var address = req.body.address;
 
-  var values = "'" + firstName + "','" + lastName + "','" + email + "','" + phone + "','" + company + "','" + address + "'";
-  connection.query("INSERT INTO CUSTOMER(FIRSTNAME, LASTNAME, EMAIL, PHONE, COMPANY, ADDRESS) VALUES(" + values + ")", function (error, results, fields) {
+  var values = "'" + firstName + "','" + lastName + "','" + email + "','" + phone + "','" + company + "','" + address + "', 1";
+  connection.query("INSERT INTO CUSTOMER(FIRSTNAME, LASTNAME, EMAIL, PHONE, COMPANY, ADDRESS, INDUSTRY_TYPE) VALUES(" + values + ")", function (error, results, fields) {
+      if (error) {
+          console.log(error);
+          res.send(JSON.stringify({status: false}));
+          return;
+      }
+      res.send(JSON.stringify({status: true}));
+  });
+})
+
+app.post('/api/updatecustomer', upload.single('file'), async (req, res) => {
+  var id = parseInt(req.body.id);
+  var firstName = req.body.firstName;
+  var lastName = req.body.lastName;
+  var email = req.body.email;
+  var phone = req.body.phone;
+  var company = req.body.company;
+  var address = req.body.address;
+  
+  var query = "UPDATE CUSTOMER SET FIRSTNAME='" + firstName + "', LASTNAME='" + lastName + "', EMAIL='" + email + 
+                   "', PHONE='" + phone  + "', COMPANY='" + company + "', ADDRESS='" + address + "' WHERE ID=" + id;
+  connection.query(query, function (error, results, fields) {
       if (error) {
           console.log(error);
           res.send(JSON.stringify({status: false}));
@@ -161,7 +182,7 @@ app.get('/api/deletecustomer', async (req, res) => {
 // Get Agencies
 app.get('/api/agency', async (req, res) => {
   var result = [];
-  connection.query('SELECT ID, FIRSTNAME, LASTNAME, EMAIL, PHONE, COMPANY, ADDRESS FROM AGENCY', function (error, results, fields) {
+  connection.query('SELECT ID, FIRSTNAME, LASTNAME, EMAIL, PHONE, COMPANY, ADDRESS FROM AGENCY ORDER BY ID DESC', function (error, results, fields) {
       if (error) {
           console.log(error);
           res.send(JSON.stringify({status: false}));
@@ -174,16 +195,120 @@ app.get('/api/agency', async (req, res) => {
   });
 })
 
+app.post('/api/addagency', upload.single('file'), async (req, res) => {
+  var firstName = req.body.firstName;
+  var lastName = req.body.lastName;
+  var email = req.body.email;
+  var phone = req.body.phone;
+  var company = req.body.company;
+  var address = req.body.address;
+
+  var values = "'" + firstName + "','" + lastName + "','" + email + "','" + phone + "','" + company + "','" + address + "', 1";
+  connection.query("INSERT INTO AGENCY(FIRSTNAME, LASTNAME, EMAIL, PHONE, COMPANY, ADDRESS, INDUSTRY_TYPE) VALUES(" + values + ")", function (error, results, fields) {
+      if (error) {
+          console.log(error);
+          res.send(JSON.stringify({status: false}));
+          return;
+      }
+      res.send(JSON.stringify({status: true}));
+  });
+})
+
+app.post('/api/updateagency', upload.single('file'), async (req, res) => {
+  var id = parseInt(req.body.id);
+  var firstName = req.body.firstName;
+  var lastName = req.body.lastName;
+  var email = req.body.email;
+  var phone = req.body.phone;
+  var company = req.body.company;
+  var address = req.body.address;
+  
+  var query = "UPDATE AGENCY SET FIRSTNAME='" + firstName + "', LASTNAME='" + lastName + "', EMAIL='" + email + 
+                   "', PHONE='" + phone  + "', COMPANY='" + company + "', ADDRESS='" + address + "' WHERE ID=" + id;
+  connection.query(query, function (error, results, fields) {
+      if (error) {
+          console.log(error);
+          res.send(JSON.stringify({status: false}));
+          return;
+      }
+      res.send(JSON.stringify({status: true}));
+  });
+})
+
+app.get('/api/deleteagency', async (req, res) => {
+    var id = parseInt(req.query.id);
+    connection.query("DELETE FROM AGENCY WHERE ID=" + id, function (error, results, fields) {
+        if (error) {
+            console.log(error);
+            res.send(JSON.stringify({status: false}));
+            return;
+        }
+        res.send(JSON.stringify({status: true}));
+    });
+})
+
 // Get Network Owners
 app.get('/api/networkowner', async (req, res) => {
   var result = [];
-  connection.query('SELECT ID, FIRSTNAME, LASTNAME, EMAIL, PHONE, COMPANY, ADDRESS FROM NETWORKOWNER', function (error, results, fields) {
+  connection.query('SELECT ID, FIRSTNAME, LASTNAME, EMAIL, PHONE, COMPANY, ADDRESS FROM NETWORKOWNER ORDER BY ID DESC', function (error, results, fields) {
       if (error) throw error;
       for(i = 0; i < results.length; i++) {
           result.push({'id': results[i].ID, 'firstName': results[i].FIRSTNAME, 'lastName': results[i].LASTNAME, 'email': results[i].EMAIL, 'phone': results[i].PHONE, 'company': results[i].COMPANY, 'address': results[i].ADDRESS});
       }
       res.send(JSON.stringify(result));
   });
+})
+
+app.post('/api/addnetworkowner', upload.single('file'), async (req, res) => {
+  var firstName = req.body.firstName;
+  var lastName = req.body.lastName;
+  var email = req.body.email;
+  var phone = req.body.phone;
+  var company = req.body.company;
+  var address = req.body.address;
+
+  var values = "'" + firstName + "','" + lastName + "','" + email + "','" + phone + "','" + company + "','" + address + "', 1";
+  connection.query("INSERT INTO NETWORKOWNER(FIRSTNAME, LASTNAME, EMAIL, PHONE, COMPANY, ADDRESS, NETWORKTYPE) VALUES(" + values + ")", function (error, results, fields) {
+      if (error) {
+          console.log(error);
+          res.send(JSON.stringify({status: false}));
+          return;
+      }
+      res.send(JSON.stringify({status: true}));
+  });
+})
+
+app.post('/api/updatenetworkowner', upload.single('file'), async (req, res) => {
+  var id = parseInt(req.body.id);
+  var firstName = req.body.firstName;
+  var lastName = req.body.lastName;
+  var email = req.body.email;
+  var phone = req.body.phone;
+  var company = req.body.company;
+  var address = req.body.address;
+  
+  var query = "UPDATE NETWORKOWNER SET FIRSTNAME='" + firstName + "', LASTNAME='" + lastName + "', EMAIL='" + email + 
+                   "', PHONE='" + phone  + "', COMPANY='" + company + "', ADDRESS='" + address + "' WHERE ID=" + id;
+  connection.query(query, function (error, results, fields) {
+      if (error) {
+          console.log(error);
+          res.send(JSON.stringify({status: false}));
+          return;
+      }
+      res.send(JSON.stringify({status: true}));
+  });
+})
+
+app.get('/api/deletenetworkowner', async (req, res) => {
+    var id = parseInt(req.query.id);
+    connection.query("DELETE FROM NETWORKOWNER WHERE ID=" + id, function (error, results, fields) {
+        if (error) {
+            console.log(error);
+            res.send(JSON.stringify({status: false}));
+            return;
+        }
+        res.send(JSON.stringify({status: true}));
+    });
 })
 
 //app.get('*', (req, res) => {

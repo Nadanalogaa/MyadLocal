@@ -5,6 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { Customer } from '../components/tables/table-modal/customer.modal';
 import { CustomerService } from '../components/tables/table-services/customers.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { UtilService } from '../util.service';
 
 @Component({
   selector: 'app-customer',
@@ -27,12 +28,21 @@ export class CustomerComponent {
 
     currentId: number = 0;
     messageHeader:string = "";
-	  message:string = "";
+	message:string = "";
 
-    constructor(private http: HttpClient, public service: CustomerService, private modalService: NgbModal) {
+    isError:boolean = false;
+	errorMessage:string = "";
+
+    constructor(private http: HttpClient, public service: CustomerService, 
+                private utilService: UtilService, private modalService: NgbModal) {
     }
 
     ngOnInit(): void {
+        this.clearFields();
+        this.refreshData();
+    }
+
+    clearFields() {
         this.firstName= "";
         this.lastName = "";
         this.email = "";
@@ -40,7 +50,9 @@ export class CustomerComponent {
         this.company = "";
         this.address = "";
         this.customers = [];
-        this.refreshData();
+
+        this.isError = false;
+        this.errorMessage = "";
     }
 
     refreshData() {
@@ -72,7 +84,54 @@ export class CustomerComponent {
         this.modalService.open(content, { centered: true, backdrop: 'static', windowClass: 'modalCusSty' });
     }
 
+    isValid(firstName:string, lastName:string, email:string, phone:string, company:string, address:string): boolean {
+        this.isError = false;
+		this.errorMessage = "";
+		if(this.firstName == "") {
+			this.isError = true;
+			this.errorMessage = "First Name is Empty";
+			return false;
+		}
+        if(this.lastName == "") {
+			this.isError = true;
+			this.errorMessage = "Last Name is Empty";
+			return false;
+		}
+        if(this.email == "") {
+			this.isError = true;
+			this.errorMessage = "Email is Empty";
+			return false;
+		}
+
+        if(!this.utilService.validateEmail(this.email)) {
+            this.isError = true;
+			this.errorMessage = "Invalid Email Id";
+			return false;
+        }
+
+        if(this.phone == "") {
+			this.isError = true;
+			this.errorMessage = "Phone is Empty";
+			return false;
+		}
+        if(this.company == "") {
+			this.isError = true;
+			this.errorMessage = "Company Name is Empty";
+			return false;
+		}
+        if(this.address == "") {
+			this.isError = true;
+			this.errorMessage = "Address is Empty";
+			return false;
+		}
+
+        return true;
+    }
+
     onCreate(modal: any) {
+        if(!this.isValid(this.firstName, this.lastName, this.email, this.phone, this.company, this.address)) {
+            return;
+        }
         var formData = new FormData();
         
         formData.append("firstName", this.firstName);
@@ -91,8 +150,22 @@ export class CustomerComponent {
         modal.dismiss();
     }
 
-    onEdit(i:any) {
-        var customer = this.customers[i];
+    findById(id: number) {
+        for(var i = 0; i < this.customers.length; i++) {
+            if(this.customers[i].id == id)
+              return this.customers[i];
+        }
+        
+        return null;
+    }
+    onEdit(id:any) {
+        var obj = this.findById(id);
+        if(obj == null) {
+          return;
+        }
+
+        var customer:Customer = obj;
+
         this.currentId = customer.id;
         this.firstName = customer.firstName;
         this.lastName = customer.lastName;
@@ -102,7 +175,26 @@ export class CustomerComponent {
         this.address = customer.address;
     }
 
-    onSave() {
+    onSave(modal:any) {
+        if(!this.isValid(this.firstName, this.lastName, this.email, this.phone, this.company, this.address)) {
+            return;
+        }
+
+		var formData = new FormData();
+		formData.append("id", String(this.currentId));
+		formData.append("firstName", this.firstName);
+        formData.append("lastName", this.lastName);
+        formData.append("email", this.email);
+        formData.append("phone", this.phone);
+        formData.append("company", this.company);
+        formData.append("address", this.address);
+		this.http.post<any>('/api/updatecustomer', formData).subscribe(data => {
+			this.messageHeader = "Update Customer";
+			this.message = "Customer has been updated succesfully.";
+			this.refreshData();
+			this.openCenter(this.messageModal);
+		});
+		modal.dismiss();
     }
 
     onDelete(id: any) {
