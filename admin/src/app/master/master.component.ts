@@ -21,37 +21,36 @@ export class MasterComponent {
    Name: string = "";
 
     currentId: number = 0;
-    
     messageHeader:string = "";
 	  message:string = "";
 
-    // selectedOption: string = ''; 
+    isError:boolean = false;
+	  errorMessage:string = "";
+
   isOptionSelected: boolean = false; 
   selectedOption = 'industrytype';  // Set default value to "Industry Type"
   
-  // options
-  // options: string[] = ['industrytype', 'networktype'];
-
-   constructor(private http: HttpClient, public service: MasterService, private modalService: NgbModal) {
+  constructor(private http: HttpClient, public service: MasterService, private modalService: NgbModal) {
   }
 
 onOptionSelect(): void {
   // this.isOptionSelected = !!this.selectedOption; // Set to true if an option is selected
   console.log('Selected option:', this.selectedOption); // Output the selected option
-   
-  this.refreshData();
-   
-}
+   this.refreshData();
+   }
 
   ngOnInit(): void {
+
     this.clearFields();
-    
     this.masters = [];
     this.refreshData();
   }
 
   clearFields(){
-    this.Name="";
+    this.Name = "";
+
+    this.isError = false;
+    this.errorMessage = "";
   }
 
 refreshData() {
@@ -85,11 +84,26 @@ onSort({column, direction}: SortEvent | any) {
       this.modalService.open(content, { centered: true, backdrop: 'static', windowClass: 'modalCusSty' });
   }
 
-  onCreate(modal: any) {
+  isValid(firstName:string): boolean {
+    this.isError = false;
+    this.errorMessage = "";
+    if(this.Name == "") {
+  this.isError = true;
+  this.errorMessage = " Name is Empty";
+  return false;
+}
+    return true;
+}
+
+ onCreate(modal: any) {
+    if(!this.isValid(this.Name)) {
+      return;
+    }
     var formData = new FormData();
+
     formData.append("Name", this.Name);
- //  this.http.post<any>('/api/addmaster ', formData).subscribe(data => {
-      this.http.post<any>('/api/addmaster?selectedOption=' + this.selectedOption, formData).subscribe(data => {
+
+     this.http.post<any>('/api/addmaster?selectedOption=' + this.selectedOption, formData).subscribe(data => {
         this.messageHeader = "Add Data";
         this.message = "Data has been added succesfully.";
         this.refreshData();
@@ -98,15 +112,44 @@ onSort({column, direction}: SortEvent | any) {
     modal.dismiss();
 }
 
-  onEdit(i:any) {
+findById(id: number) {
+  for(var i = 0; i < this.masters.length; i++) {
+      if(this.masters[i].id == id)
+        return this.masters[i];
+  }
+  return null;
+}
 
-   var master = this.masters[i];
+  onEdit(id:any) {
+    var obj = this.findById(id);
+        if(obj == null) {
+          return;
+        }
+
+// var master = this.masters[i];
+ var master:Master = obj;
+
    this.currentId = master.id;
    this.Name = master.Name;
     
 }
 
-onSave() {
+onSave(modal:any) {
+  if(!this.isValid(this.Name)) {
+    return;
+}
+
+var formData = new FormData();
+formData.append("id", String(this.currentId));
+formData.append("Name", this.Name);
+this.http.post<any>('/api/updatemaster?selectedOption=' + this.selectedOption, formData).subscribe(data => {
+this.messageHeader = "Update Data";
+this.message = "Data has been updated succesfully.";
+this.refreshData();
+this.openCenter(this.messageModal);
+});
+modal.dismiss();
+
 }
 
 onDelete(id: any) {
@@ -115,10 +158,7 @@ onDelete(id: any) {
 }
 
 onConfirmYes() {
- // this.http.get<any>('/api/deletemaster?selectedOption=' + this.selectedOption + '&id=' + this.currentId)
-  // this.http.get<any>('/api/deletemaster?id=' + this.currentId).subscribe(data => {
-   // this.http.get<any>('/api/deletemaster?selectedOption= ' + this.selectedOption + '&id=' + this.currentId).subscribe(data => {
-    this.http.get<any>('/api/deletemaster', { 
+ this.http.get<any>('/api/deletemaster', { 
       params: {
         selectedOption: this.selectedOption,
         id: this.currentId

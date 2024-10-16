@@ -357,6 +357,42 @@ if (Option === 'industrytype') {
   }
 
 })
+//Update Master
+app.post('/api/updatemaster', upload.single('file'), async (req, res) => {
+  var Option = req.query.selectedOption;
+ 
+  var id = parseInt(req.body.id);
+   var Name = req.body.Name;
+
+if (Option === 'industrytype') {
+  var query = "UPDATE "   + Option +  " SET NAME='" + Name + "' WHERE ID=" + id;
+    connection.query(query, function (error, results, fields) {
+        if (error) {
+            console.log(error);
+            res.send(JSON.stringify({status: false}));
+            return;
+        }
+        res.send(JSON.stringify({status: true}));
+    });
+   
+  } else if (Option === 'networktype') {
+    var query = "UPDATE "   + Option +  " SET NAME='" + Name + "' WHERE ID=" + id;
+    connection.query(query, function (error, results, fields) {
+        if (error) {
+            console.log(error);
+            res.send(JSON.stringify({status: false}));
+            return;
+        }
+        res.send(JSON.stringify({status: true}));
+    });
+ 
+  }
+  else {
+    res.status(400).send({ error: 'Invalid option' });
+  }
+
+})
+
 
 
 app.get('/api/deletemaster', async (req, res) => {
@@ -399,3 +435,18 @@ app.get('/api/deletemaster', async (req, res) => {
 server.listen(port, () => {
     console.log(`MyAdLocal WebServer listening on port ${port}`)
 })
+
+// app.post('/api/updatemaster', upload.single('file'), async (req, res) => {
+//   var id = parseInt(req.body.id);
+//   var Name = req.body.Name;
+  
+//   var query = "UPDATE + Option +  SET NAME='" + Name + "' WHERE ID=" + id;
+//   connection.query(query, function (error, results, fields) {
+//       if (error) {
+//           console.log(error);
+//           res.send(JSON.stringify({status: false}));
+//           return;
+//       }
+//       res.send(JSON.stringify({status: true}));
+//   });
+// })
