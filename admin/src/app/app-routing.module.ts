@@ -22,7 +22,7 @@ import { ReportComponent } from './report/report.component';
 import { TicketComponent } from './ticket/ticket.component';
 import { CmsComponent } from './cms/cms.component';
 import { GlobalconfigComponent } from './globalconfig/globalconfig.component';
-
+import { MasterComponent } from './master/master.component';
 
 const routes: Routes = [
   {
@@ -71,7 +71,8 @@ const routes: Routes = [
 		              { path: 'report', component: ReportComponent },
 		              { path: 'ticket', component: TicketComponent },
 		              { path: 'cms', component: CmsComponent },
-		              { path: 'globalconfig', component: GlobalconfigComponent }
+		              { path: 'globalconfig', component: GlobalconfigComponent },
+                  { path: 'master', component: MasterComponent }
                 ]
   },
   {

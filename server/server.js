@@ -23,7 +23,7 @@ const mysql = require('mysql2');
 
 // Accepting CORS for development purpose
 app.use(cors({
-  origin: 'http://localhost:4200'
+  origin: 'http://localhost:4300'
 }))
 
 // Port
@@ -33,7 +33,7 @@ const port = 3000;
 var connection = mysql.createConnection({
     host     : 'localhost',
     user     : 'root',
-    password : 'q2m@123',
+    password : 'pass123',
     database : 'MyAdLocal'
 });
 
@@ -310,6 +310,87 @@ app.get('/api/deletenetworkowner', async (req, res) => {
         res.send(JSON.stringify({status: true}));
     });
 })
+
+// Get Master
+app.get('/api/master', async (req, res) => {
+  var result = [];
+  var Option = req.query.selectedOption;
+  console.log('Received selected option:', Option);
+connection.query('SELECT ID, NAME FROM '  + Option , function (error, results, fields) {
+      if (error) throw error;
+      for(i = 0; i < results.length; i++) {
+          result.push({'id': results[i].ID, 'Name': results[i].NAME});
+      }
+      res.send(JSON.stringify(result));
+  });
+})
+
+
+app.post('/api/addmaster', upload.single('file'), async (req, res) => {
+  var Option = req.query.selectedOption;
+  var Name = req.body.Name;
+  
+  var values = "'" + Name + "'";
+if (Option === 'industrytype') {
+  connection.query("INSERT INTO " + Option +"(NAME) VALUES(" + values + ")", function (error, results, fields) {
+    if (error) {
+        console.log(error);
+        res.send(JSON.stringify({status: false}));
+        return;
+    }
+    res.send(JSON.stringify({status: true}));
+});
+   
+  } else if (Option === 'networktype') {
+    connection.query("INSERT INTO " + Option +"(NAME) VALUES(" + values + ")", function (error, results, fields) {
+      if (error) {
+          console.log(error);
+          res.send(JSON.stringify({status: false}));
+          retur
+      }
+      res.send(JSON.stringify({status: true}));
+  });
+ 
+  }
+  else {
+    res.status(400).send({ error: 'Invalid option' });
+  }
+
+})
+
+
+app.get('/api/deletemaster', async (req, res) => {
+ var Option = req.query.selectedOption;
+  var id = parseInt(req.query.id);
+    console.log('Deleted ID:', id);
+    if (Option === 'industrytype') {
+      
+    connection.query("DELETE FROM " + Option + " WHERE ID  = " + id, function (error, results, fields) {
+        if (error) {
+            console.log(error);
+            res.send(JSON.stringify({status: false}));
+            return;
+        }
+        res.send(JSON.stringify({status: true}));
+    });
+  } else if (Option === 'networktype') {
+    connection.query("DELETE FROM " + Option + " WHERE ID = " + id, function (error, results, fields) {
+      if (error) {
+          console.log(error);
+          res.send(JSON.stringify({status: false}));
+          return;
+      }
+      res.send(JSON.stringify({status: true}));
+  });
+ 
+  }
+  else {
+    res.status(400).send({ error: 'Invalid option' });
+  }
+  })
+
+
+
 
 //app.get('*', (req, res) => {
 //  res.sendFile(__dirname + '/public/index.html');
