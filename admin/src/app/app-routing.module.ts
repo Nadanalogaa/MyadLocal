@@ -23,6 +23,7 @@ import { TicketComponent } from './ticket/ticket.component';
 import { CmsComponent } from './cms/cms.component';
 import { GlobalconfigComponent } from './globalconfig/globalconfig.component';
 import { MasterComponent } from './master/master.component';
+import { LoginComponent } from './auth/login/login.component';
 
 const routes: Routes = [
   {
@@ -54,6 +55,9 @@ const routes: Routes = [
     component: FullLayoutComponent,
     //canActivate: [AdminGuard],
     children: customRoute
+  },
+  {
+    path: 'adminlogin', component: LoginComponent
   },
   {
     path: 'admin', component: ContentLayoutComponent,

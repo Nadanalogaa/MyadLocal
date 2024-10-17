@@ -33,7 +33,7 @@ const port = 3000;
 var connection = mysql.createConnection({
     host     : 'localhost',
     user     : 'root',
-    password : 'pass123',
+    password : 'q2m@123',
     database : 'MyAdLocal'
 });
 
@@ -170,6 +170,75 @@ app.post('/api/updatecustomer', upload.single('file'), async (req, res) => {
 app.get('/api/deletecustomer', async (req, res) => {
     var id = parseInt(req.query.id);
     connection.query("DELETE FROM CUSTOMER WHERE ID=" + id, function (error, results, fields) {
+        if (error) {
+            console.log(error);
+            res.send(JSON.stringify({status: false}));
+            return;
+        }
+        res.send(JSON.stringify({status: true}));
+    });
+})
+
+// Get staffs
+app.get('/api/staff', async (req, res) => {
+    var result = [];
+    connection.query('SELECT ID, FIRSTNAME, LASTNAME, EMAIL, PHONE, ADDRESS FROM STAFF ORDER BY ID DESC', function (error, results, fields) {
+        if (error) {
+            console.log(error);
+            res.send(JSON.stringify({status: false}));
+            return;
+        }
+        for(i = 0; i < results.length; i++) {
+            result.push({'id': results[i].ID, 'firstName': results[i].FIRSTNAME, 'lastName': results[i].LASTNAME, 'email': results[i].EMAIL, 'phone': results[i].PHONE, 'address': results[i].ADDRESS});
+        }
+        res.send(JSON.stringify(result));
+    });
+})
+
+// Add staff
+app.post('/api/addstaff', upload.single('file'), async (req, res) => {
+    var firstName = req.body.firstName;
+    var lastName = req.body.lastName;
+    var email = req.body.email;
+    var phone = req.body.phone;
+    var address = req.body.address;
+
+    var values = "'" + firstName + "','" + lastName + "','" + email + "','" + phone + "','" + address + "'";
+    connection.query("INSERT INTO STAFF(FIRSTNAME, LASTNAME, EMAIL, PHONE, ADDRESS) VALUES(" + values + ")", function (error, results, fields) {
+        if (error) {
+            console.log(error);
+            res.send(JSON.stringify({status: false}));
+            return;
+        }
+        res.send(JSON.stringify({status: true}));
+    });
+})
+
+// Update Staff
+app.post('/api/updatestaff', upload.single('file'), async (req, res) => {
+    var id = parseInt(req.body.id);
+    var firstName = req.body.firstName;
+    var lastName = req.body.lastName;
+    var email = req.body.email;
+    var phone = req.body.phone;
+    var address = req.body.address;
+
+    var query = "UPDATE STAFF SET FIRSTNAME='" + firstName + "', LASTNAME='" + lastName + "', EMAIL='" + email + 
+                    "', PHONE='" + phone  + "', ADDRESS='" + address + "' WHERE ID=" + id;
+    connection.query(query, function (error, results, fields) {
+    if (error) {
+        console.log(error);
+        res.send(JSON.stringify({status: false}));
+        return;
+    }
+    res.send(JSON.stringify({status: true}));
+});
+})
+
+//Delete Staff
+app.get('/api/deletestaff', async (req, res) => {
+    var id = parseInt(req.query.id);
+    connection.query("DELETE FROM STAFF WHERE ID=" + id, function (error, results, fields) {
         if (error) {
             console.log(error);
             res.send(JSON.stringify({status: false}));
@@ -435,18 +504,3 @@ app.get('/api/deletemaster', async (req, res) => {
 server.listen(port, () => {
     console.log(`MyAdLocal WebServer listening on port ${port}`)
 })
-
-// app.post('/api/updatemaster', upload.single('file'), async (req, res) => {
-//   var id = parseInt(req.body.id);
-//   var Name = req.body.Name;
-  
-//   var query = "UPDATE + Option +  SET NAME='" + Name + "' WHERE ID=" + id;
-//   connection.query(query, function (error, results, fields) {
-//       if (error) {
-//           console.log(error);
-//           res.send(JSON.stringify({status: false}));
-//           return;
-//       }
-//       res.send(JSON.stringify({status: true}));
-//   });
-// })

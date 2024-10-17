@@ -107,6 +107,36 @@ LOCK TABLES `networkowner` WRITE;
 INSERT INTO `networkowner` VALUES (1,'Sanjay','Raja','sanjay@gmail.com','+119203493489','London','ClearTech Digital',1),(2,'Ravi','Kumar','ravi@gmail.com','7898723781','Sweden','Spar Group',1);
 /*!40000 ALTER TABLE `networkowner` ENABLE KEYS */;
 UNLOCK TABLES;
+
+--
+-- Table structure for table `staff`
+--
+
+DROP TABLE IF EXISTS `staff`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `staff` (
+  `ID` int NOT NULL AUTO_INCREMENT,
+  `FIRSTNAME` varchar(128) NOT NULL,
+  `LASTNAME` varchar(128) NOT NULL,
+  `EMAIL` varchar(64) NOT NULL,
+  `PHONE` varchar(64) NOT NULL,
+  `ADDRESS` varchar(128) DEFAULT NULL,
+  PRIMARY KEY (`ID`),
+  UNIQUE KEY `ID_UNIQUE` (`ID`)
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `staff`
+--
+
+LOCK TABLES `staff` WRITE;
+/*!40000 ALTER TABLE `staff` DISABLE KEYS */;
+INSERT INTO `staff` VALUES (2,'Praveena','Praveena','praveens@gmail.com','8970623154','Jaya Nagar, Bangalore'),(3,'Rani','Rani','rani@gmail.com','8799012901','Anna Nagar, Chennai'),(4,'Jaya','Jaya','jaya@gmail.com','9923489001','Bhoomi Nagar, Trichy');
+/*!40000 ALTER TABLE `staff` ENABLE KEYS */;
+UNLOCK TABLES;
+
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
@@ -116,5 +146,6 @@ UNLOCK TABLES;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
 
 -- Dump completed on 2024-10-06 21:15:34
