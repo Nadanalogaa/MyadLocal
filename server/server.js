@@ -33,7 +33,7 @@ const port = 3000;
 var connection = mysql.createConnection({
     host     : 'localhost',
     user     : 'root',
-    password : 'q2m@123',
+    password : 'pass123',
     database : 'MyAdLocal'
 });
 
@@ -98,7 +98,7 @@ app.use(
 app.use(express.static(path.join(__dirname, 'public')))
 app.use(express.static(path.join(__dirname, 'admin')))
 app.use(express.static(path.join(__dirname, 'media')))
-
+app.use('/media/userguide', express.static(path.join(__dirname, 'media/userguide')));
 // Serve "public" (customer application) by default
 //app.get('/', (req, res) => {
 //  res.sendFile(__dirname + '/public/index.html');
@@ -496,6 +496,29 @@ app.get('/api/deletemaster', async (req, res) => {
 
 
 
+//Upload Pdf File
+
+  app.post('/api/uploadUserGuide', upload.single('file'), async (req, res) => {
+   if (!req.file ) {
+      return res.status(400).send('No file uploaded.');
+    }
+ 
+  const filename = req.file.filename;  
+  const sourcePath = path.join(__dirname, './upload', filename);  // Source file path
+  const destinationPath = path.join(__dirname, './media/userguide/userguide.pdf');      // Destination file path
+
+  // Copy file from source to destination
+ 
+    fs.copyFile(sourcePath, destinationPath, (err) => {
+      if(err) {
+       res.send(JSON.stringify({status: false}));
+        return;
+        }
+    res.send(JSON.stringify({status: true}));
+  
+    });
+});
+ 
 
 //app.get('*', (req, res) => {
 //  res.sendFile(__dirname + '/public/index.html');
