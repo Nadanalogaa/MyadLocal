@@ -5,7 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { Customer } from '../components/tables/table-modal/customer.modal';
 import { CustomerService } from '../components/tables/table-services/customers.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { UtilService } from '../util.service';
+//import { UtilService } from '../util.service';
 
 @Component({
   selector: 'app-customer',
@@ -34,7 +34,7 @@ export class CustomerComponent {
 	errorMessage:string = "";
 
     constructor(private http: HttpClient, public service: CustomerService, 
-                private utilService: UtilService, private modalService: NgbModal) {
+                 private modalService: NgbModal) {
     }
 
     ngOnInit(): void {
@@ -103,11 +103,11 @@ export class CustomerComponent {
 			return false;
 		}
 
-        if(!this.utilService.validateEmail(this.email)) {
-            this.isError = true;
-			this.errorMessage = "Invalid Email Id";
-			return false;
-        }
+        //if(!this.utilService.validateEmail(this.email)) {
+            //this.isError = true;
+			//this.errorMessage = "Invalid Email Id";
+			//return false;
+        //}
 
         if(this.phone == "") {
 			this.isError = true;

@@ -86,6 +86,7 @@ export class NavService implements OnDestroy {
 		{ path: '/main/dashboard', icon: 'grid', title: 'Dashboard', type: 'link' },
 		{ path: '/main/campaignbooking', icon: 'users', title: 'Campaign Booking', type: 'link' },
 		{ path: '/main/campaigns', icon: 'film', title: 'Campaigns', type: 'link' },
+		{ path: '/admin/screen', icon: 'film', title: 'Screen', type: 'link' },
 		{
 			title: 'Help & Support', icon: 'layers', type: 'sub', active: true, children: [
 				{ path: '/main/userguide', title: 'User Guide', type: 'link' },

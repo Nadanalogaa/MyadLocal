@@ -23,7 +23,7 @@ const mysql = require('mysql2');
 
 // Accepting CORS for development purpose
 app.use(cors({
-  origin: 'http://localhost:4200'
+  origin: 'http://localhost:4300'
 }))
 
 // Port
@@ -33,7 +33,11 @@ const port = 3000;
 var connection = mysql.createConnection({
     host     : 'localhost',
     user     : 'root',
+<<<<<<< HEAD
     password : 'Mysql@2012',
+=======
+    password : 'pass123',
+>>>>>>> 35b1421b7bd843b85f530c47cff39a170fbce7c5
     database : 'MyAdLocal'
 });
 
@@ -98,7 +102,7 @@ app.use(
 app.use(express.static(path.join(__dirname, 'public')))
 app.use(express.static(path.join(__dirname, 'admin')))
 app.use(express.static(path.join(__dirname, 'media')))
-
+app.use('/media/userguide', express.static(path.join(__dirname, 'media/userguide')));
 // Serve "public" (customer application) by default
 //app.get('/', (req, res) => {
 //  res.sendFile(__dirname + '/public/index.html');
@@ -186,6 +190,75 @@ app.post('/api/updatecustomer', upload.single('file'), async (req, res) => {
 app.get('/api/deletecustomer', async (req, res) => {
     var id = parseInt(req.query.id);
     connection.query("DELETE FROM CUSTOMER WHERE ID=" + id, function (error, results, fields) {
+        if (error) {
+            console.log(error);
+            res.send(JSON.stringify({status: false}));
+            return;
+        }
+        res.send(JSON.stringify({status: true}));
+    });
+})
+
+// Get staffs
+app.get('/api/staff', async (req, res) => {
+    var result = [];
+    connection.query('SELECT ID, FIRSTNAME, LASTNAME, EMAIL, PHONE, ADDRESS FROM STAFF ORDER BY ID DESC', function (error, results, fields) {
+        if (error) {
+            console.log(error);
+            res.send(JSON.stringify({status: false}));
+            return;
+        }
+        for(i = 0; i < results.length; i++) {
+            result.push({'id': results[i].ID, 'firstName': results[i].FIRSTNAME, 'lastName': results[i].LASTNAME, 'email': results[i].EMAIL, 'phone': results[i].PHONE, 'address': results[i].ADDRESS});
+        }
+        res.send(JSON.stringify(result));
+    });
+})
+
+// Add staff
+app.post('/api/addstaff', upload.single('file'), async (req, res) => {
+    var firstName = req.body.firstName;
+    var lastName = req.body.lastName;
+    var email = req.body.email;
+    var phone = req.body.phone;
+    var address = req.body.address;
+
+    var values = "'" + firstName + "','" + lastName + "','" + email + "','" + phone + "','" + address + "'";
+    connection.query("INSERT INTO STAFF(FIRSTNAME, LASTNAME, EMAIL, PHONE, ADDRESS) VALUES(" + values + ")", function (error, results, fields) {
+        if (error) {
+            console.log(error);
+            res.send(JSON.stringify({status: false}));
+            return;
+        }
+        res.send(JSON.stringify({status: true}));
+    });
+})
+
+// Update Staff
+app.post('/api/updatestaff', upload.single('file'), async (req, res) => {
+    var id = parseInt(req.body.id);
+    var firstName = req.body.firstName;
+    var lastName = req.body.lastName;
+    var email = req.body.email;
+    var phone = req.body.phone;
+    var address = req.body.address;
+
+    var query = "UPDATE STAFF SET FIRSTNAME='" + firstName + "', LASTNAME='" + lastName + "', EMAIL='" + email + 
+                    "', PHONE='" + phone  + "', ADDRESS='" + address + "' WHERE ID=" + id;
+    connection.query(query, function (error, results, fields) {
+    if (error) {
+        console.log(error);
+        res.send(JSON.stringify({status: false}));
+        return;
+    }
+    res.send(JSON.stringify({status: true}));
+});
+})
+
+//Delete Staff
+app.get('/api/deletestaff', async (req, res) => {
+    var id = parseInt(req.query.id);
+    connection.query("DELETE FROM STAFF WHERE ID=" + id, function (error, results, fields) {
         if (error) {
             console.log(error);
             res.send(JSON.stringify({status: false}));
@@ -326,6 +399,146 @@ app.get('/api/deletenetworkowner', async (req, res) => {
         res.send(JSON.stringify({status: true}));
     });
 })
+
+// Get Master
+app.get('/api/master', async (req, res) => {
+  var result = [];
+  var Option = req.query.selectedOption;
+  console.log('Received selected option:', Option);
+connection.query('SELECT ID, NAME FROM '  + Option , function (error, results, fields) {
+      if (error) throw error;
+      for(i = 0; i < results.length; i++) {
+          result.push({'id': results[i].ID, 'Name': results[i].NAME});
+      }
+      res.send(JSON.stringify(result));
+  });
+})
+
+
+app.post('/api/addmaster', upload.single('file'), async (req, res) => {
+  var Option = req.query.selectedOption;
+  var Name = req.body.Name;
+  
+  var values = "'" + Name + "'";
+if (Option === 'industrytype') {
+  connection.query("INSERT INTO " + Option +"(NAME) VALUES(" + values + ")", function (error, results, fields) {
+    if (error) {
+        console.log(error);
+        res.send(JSON.stringify({status: false}));
+        return;
+    }
+    res.send(JSON.stringify({status: true}));
+});
+   
+  } else if (Option === 'networktype') {
+    connection.query("INSERT INTO " + Option +"(NAME) VALUES(" + values + ")", function (error, results, fields) {
+      if (error) {
+          console.log(error);
+          res.send(JSON.stringify({status: false}));
+          retur
+      }
+      res.send(JSON.stringify({status: true}));
+  });
+ 
+  }
+  else {
+    res.status(400).send({ error: 'Invalid option' });
+  }
+
+})
+//Update Master
+app.post('/api/updatemaster', upload.single('file'), async (req, res) => {
+  var Option = req.query.selectedOption;
+ 
+  var id = parseInt(req.body.id);
+   var Name = req.body.Name;
+
+if (Option === 'industrytype') {
+  var query = "UPDATE "   + Option +  " SET NAME='" + Name + "' WHERE ID=" + id;
+    connection.query(query, function (error, results, fields) {
+        if (error) {
+            console.log(error);
+            res.send(JSON.stringify({status: false}));
+            return;
+        }
+        res.send(JSON.stringify({status: true}));
+    });
+   
+  } else if (Option === 'networktype') {
+    var query = "UPDATE "   + Option +  " SET NAME='" + Name + "' WHERE ID=" + id;
+    connection.query(query, function (error, results, fields) {
+        if (error) {
+            console.log(error);
+            res.send(JSON.stringify({status: false}));
+            return;
+        }
+        res.send(JSON.stringify({status: true}));
+    });
+ 
+  }
+  else {
+    res.status(400).send({ error: 'Invalid option' });
+  }
+
+})
+
+
+
+app.get('/api/deletemaster', async (req, res) => {
+ var Option = req.query.selectedOption;
+  var id = parseInt(req.query.id);
+    console.log('Deleted ID:', id);
+    if (Option === 'industrytype') {
+      
+    connection.query("DELETE FROM " + Option + " WHERE ID  = " + id, function (error, results, fields) {
+        if (error) {
+            console.log(error);
+            res.send(JSON.stringify({status: false}));
+            return;
+        }
+        res.send(JSON.stringify({status: true}));
+    });
+  } else if (Option === 'networktype') {
+    connection.query("DELETE FROM " + Option + " WHERE ID = " + id, function (error, results, fields) {
+      if (error) {
+          console.log(error);
+          res.send(JSON.stringify({status: false}));
+          return;
+      }
+      res.send(JSON.stringify({status: true}));
+  });
+ 
+  }
+  else {
+    res.status(400).send({ error: 'Invalid option' });
+  }
+  })
+
+
+
+//Upload Pdf File
+
+  app.post('/api/uploadUserGuide', upload.single('file'), async (req, res) => {
+   if (!req.file ) {
+      return res.status(400).send('No file uploaded.');
+    }
+ 
+  const filename = req.file.filename;  
+  const sourcePath = path.join(__dirname, './upload', filename);  // Source file path
+  const destinationPath = path.join(__dirname, './media/userguide/userguide.pdf');      // Destination file path
+
+  // Copy file from source to destination
+ 
+    fs.copyFile(sourcePath, destinationPath, (err) => {
+      if(err) {
+       res.send(JSON.stringify({status: false}));
+        return;
+        }
+    res.send(JSON.stringify({status: true}));
+  
+    });
+});
+ 
 
 //app.get('*', (req, res) => {
 //  res.sendFile(__dirname + '/public/index.html');

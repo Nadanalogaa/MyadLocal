@@ -4,6 +4,7 @@ import { takeUntil, debounceTime } from 'rxjs/operators';
 import { Router } from '@angular/router';
 
 // Menu
+
 export interface Menu {
 	headTitle?: string,
 	headTitle2?: string,
@@ -95,7 +96,8 @@ export class NavService implements OnDestroy {
 		{ path: '/admin/report', icon: 'layers', title: 'Reports', type: 'link' },
 		{ path: '/admin/ticket', icon: 'clipboard', title: 'Tickets', type: 'link' },
 		{ path: '/admin/cms', icon: 'edit', title: 'CMS', type: 'link' },
-		{ path: '/admin/globalconfig', icon: 'globe', title: 'Global Config', type: 'link' }
+		{ path: '/admin/globalconfig', icon: 'globe', title: 'Global Config', type: 'link' },
+		{ path: '/admin/master', icon: 'globe', title: 'Master Tables', type: 'link' }
 	];
 
 

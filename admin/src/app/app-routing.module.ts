@@ -22,7 +22,8 @@ import { ReportComponent } from './report/report.component';
 import { TicketComponent } from './ticket/ticket.component';
 import { CmsComponent } from './cms/cms.component';
 import { GlobalconfigComponent } from './globalconfig/globalconfig.component';
-
+import { MasterComponent } from './master/master.component';
+import { LoginComponent } from './auth/login/login.component';
 
 const routes: Routes = [
   {
@@ -56,6 +57,9 @@ const routes: Routes = [
     children: customRoute
   },
   {
+    path: 'adminlogin', component: LoginComponent
+  },
+  {
     path: 'admin', component: ContentLayoutComponent,
     children: [
                   { path: '', component: DashboardComponent },
@@ -71,7 +75,8 @@ const routes: Routes = [
 		              { path: 'report', component: ReportComponent },
 		              { path: 'ticket', component: TicketComponent },
 		              { path: 'cms', component: CmsComponent },
-		              { path: 'globalconfig', component: GlobalconfigComponent }
+		              { path: 'globalconfig', component: GlobalconfigComponent },
+                  { path: 'master', component: MasterComponent }
                 ]
   },
   {

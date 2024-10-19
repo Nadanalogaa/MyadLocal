@@ -30,6 +30,7 @@ import { CmsComponent } from './cms/cms.component';
 import { GlobalconfigComponent } from './globalconfig/globalconfig.component';
 import { HttpClientModule } from '@angular/common/http';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { MasterComponent } from './master/master.component';
 
 @NgModule({
   declarations: [
@@ -45,7 +46,8 @@ import { NgSelectModule } from '@ng-select/ng-select';
     ReportComponent,
     TicketComponent,
     CmsComponent,
-    GlobalconfigComponent
+    GlobalconfigComponent,
+    MasterComponent
   ],
   imports: [
     BrowserModule,

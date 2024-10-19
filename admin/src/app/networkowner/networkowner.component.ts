@@ -5,7 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NetworkOwnerService } from '../components/tables/table-services/networkowner.service';
 import { NetworkOwner } from '../components/tables/table-modal/networkowner.modal';
-import { UtilService } from '../util.service';
+//import { UtilService } from '../util.service';
 
 @Component({
   selector: 'app-networkowner',
@@ -34,7 +34,7 @@ export class NetworkOwnerComponent {
 	  errorMessage:string = "";
 
     constructor(private http: HttpClient, public service: NetworkOwnerService,
-                private utilService:UtilService, private modalService: NgbModal) {
+                private modalService: NgbModal) {
     }
 
     ngOnInit(): void {
@@ -102,11 +102,11 @@ export class NetworkOwnerComponent {
           this.errorMessage = "Email is Empty";
           return false;
         }
-        if(!this.utilService.validateEmail(this.email)) {
-          this.isError = true;
-          this.errorMessage = "Invalid Email Id";
-          return false;
-        }
+        //if(!this.utilService.validateEmail(this.email)) {
+          //this.isError = true;
+          //this.errorMessage = "Invalid Email Id";
+          //return false;
+        //}
         if(this.phone == "") {
           this.isError = true;
           this.errorMessage = "Phone is Empty";

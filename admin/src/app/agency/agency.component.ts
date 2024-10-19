@@ -5,7 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Agency } from '../components/tables/table-modal/agency.modal';
 import { AgencyService } from '../components/tables/table-services/agency.service';
-import { UtilService } from '../util.service';
+//import { UtilService } from '../util.service';
 
 @Component({
   selector: 'app-agency',
@@ -34,7 +34,7 @@ export class AgencyComponent {
 	  errorMessage:string = "";
 
     constructor(private http: HttpClient, public service: AgencyService, 
-                private utilService:UtilService, private modalService: NgbModal) {
+                 private modalService: NgbModal) {
     }
 
     ngOnInit(): void {
@@ -102,11 +102,11 @@ export class AgencyComponent {
           this.errorMessage = "Email is Empty";
           return false;
         }
-        if(!this.utilService.validateEmail(this.email)) {
-          this.isError = true;
-          this.errorMessage = "Invalid Email Id";
-          return false;
-        }
+        //if(!this.utilService.validateEmail(this.email)) {
+          //this.isError = true;
+          //this.errorMessage = "Invalid Email Id";
+          //return false;
+        //}
         if(this.phone == "") {
           this.isError = true;
           this.errorMessage = "Phone is Empty";

@@ -1,3 +1,5 @@
+
+import { RouterModule, Routes } from '@angular/router';
 import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { CommonModule, NgFor } from '@angular/common';
 
