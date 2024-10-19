@@ -33,7 +33,7 @@ const port = 3000;
 var connection = mysql.createConnection({
     host     : 'localhost',
     user     : 'root',
-    password : 'q2m@123',
+    password : 'Mysql@2012',
     database : 'MyAdLocal'
 });
 
@@ -110,6 +110,22 @@ app.get(['/adminlogin', '/admin', '/admin/networkowner', '/admin/retailgroup',
   res.sendFile(__dirname + '/admin/index.html');
 })
 */
+
+// Screen
+app.get('/api/screen', async (req, res) => {
+  var result = [];
+  connection.query('SELECT ID, SCREEN_TYPE, SCREEN_LOCATION, STORE_NAME, ADDRESS, COUNTRY, ADDRESS FROM SCREEN ORDER BY ID DESC', function (error, results, fields) {
+      if (error) {
+          console.log(error);
+          res.send(JSON.stringify({status: false}));
+          return;
+      }
+      for(i = 0; i < results.length; i++) {
+          result.push({'id': results[i].ID, 'storename': results[i].STORE_NAME, 'screenlocation': results[i].SCREEN_LOCATION, 'screentype': results[i].SCREEN_TYPE, 'phone': results[i].PHONE, 'country': results[i].COUNTRY, 'address': results[i].ADDRESS});
+      }
+      res.send(JSON.stringify(result));
+  });
+})
 
 // Get customers
 app.get('/api/customer', async (req, res) => {
