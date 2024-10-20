@@ -47,13 +47,13 @@ INSERT INTO `agency` VALUES (1,'Madhan','Rajan','madhan.rajan@gmail.com','+91839
 UNLOCK TABLES;
 
 --
--- Table structure for table `customer`
+-- Table structure for table `advertiser`
 --
 
-DROP TABLE IF EXISTS `customer`;
+DROP TABLE IF EXISTS `advertiser`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!50503 SET character_set_client = utf8mb4 */;
-CREATE TABLE `customer` (
+CREATE TABLE `advertiser` (
   `ID` int NOT NULL AUTO_INCREMENT,
   `FIRSTNAME` varchar(128) NOT NULL,
   `LASTNAME` varchar(128) NOT NULL,
@@ -68,13 +68,13 @@ CREATE TABLE `customer` (
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
--- Dumping data for table `customer`
+-- Dumping data for table `advertiser`
 --
 
-LOCK TABLES `customer` WRITE;
-/*!40000 ALTER TABLE `customer` DISABLE KEYS */;
-INSERT INTO `customer` VALUES (1,'ZUDIO INC','','zudio@gmail.com','9586970242','Tambaram, Chennai','Tata Group Inc',1),(2,'Suresh','Babu','suresh.nilastores@gmail.com','9943490811','Guindy, Chennai','Nila Stores',1),(3,'Ram','Kumar','info@q2m.in','9940313015','Gowrivakkam, Chennai','Q2M technologies Pvt Ltd',2),(4,'Kevin','Pal','madurai.reliance@gmail.com','+918920238935','K.K Nagar, Madurai','Reliance Madurai',1),(5,'Anand','Kumar','anand@gmail.com','9983719234','Chennai','HKY Pvt Ltd',NULL),(10,'test2','test2','test2@gmail.com','9943490811','Chennai','test2',NULL);
-/*!40000 ALTER TABLE `customer` ENABLE KEYS */;
+LOCK TABLES `advertiser` WRITE;
+/*!40000 ALTER TABLE `advertiser` DISABLE KEYS */;
+INSERT INTO `advertiser` VALUES (1,'ZUDIO INC','','zudio@gmail.com','9586970242','Tambaram, Chennai','Tata Group Inc',1),(2,'Suresh','Babu','suresh.nilastores@gmail.com','9943490811','Guindy, Chennai','Nila Stores',1),(3,'Ram','Kumar','info@q2m.in','9940313015','Gowrivakkam, Chennai','Q2M technologies Pvt Ltd',2),(4,'Kevin','Pal','madurai.reliance@gmail.com','+918920238935','K.K Nagar, Madurai','Reliance Madurai',1),(5,'Anand','Kumar','anand@gmail.com','9983719234','Chennai','HKY Pvt Ltd',NULL),(10,'test2','test2','test2@gmail.com','9943490811','Chennai','test2',NULL);
+/*!40000 ALTER TABLE `advertiser` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -200,10 +200,14 @@ UNLOCK TABLES;
 
 -- Dump completed on 2024-10-06 21:15:34
 
+--
+-- Table structure for table `screen`
+--
 
-
---Screen
-CREATE TABLE SCREENS (
+DROP TABLE IF EXISTS `screen`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE SCREEN (
     ID INT AUTO_INCREMENT PRIMARY KEY,
     SERIAL_NO VARCHAR(255) NOT NULL,
     SCREEN_TYPE VARCHAR(255) NOT NULL,

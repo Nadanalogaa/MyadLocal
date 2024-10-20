@@ -5,10 +5,10 @@ import {BehaviorSubject, Observable, of, Subject} from 'rxjs';
 import {DecimalPipe} from '@angular/common';
 import {debounceTime, delay, switchMap, tap} from 'rxjs/operators';
 import { SortColumn, SortDirection } from 'src/app/shared/directives/soratable.directive';
-import { Customer } from '../table-modal/customer.modal';
+import { Advertiser } from '../table-modal/advertiser.modal';
 
 interface SearchResult {
-  customers: Customer[];
+  advertisers: Advertiser[];
   total: number;
 }
 
@@ -22,32 +22,32 @@ interface State {
 
 const compare = (v1: string | number, v2: string | number) => v1 < v2 ? -1 : v1 > v2 ? 1 : 0;
 
-function sort(customers: Customer[], column: SortColumn, direction: string): Customer[] {
+function sort(advertisers: Advertiser[], column: SortColumn, direction: string): Advertiser[] {
   if (direction === '' || column === '') {
-    return customers;
+    return advertisers;
   } else {
-    return [...customers].sort((a, b) => {
+    return [...advertisers].sort((a, b) => {
       const res = compare(a[column], b[column]);
       return direction === 'asc' ? res : -res;
     });
   }
 }
 
-function matches(customer: Customer, term: string, pipe: PipeTransform) {
-  return customer.firstName.toLowerCase().includes(term.toLowerCase()) ||
-         customer.email.toLowerCase().includes(term.toLowerCase()) ||
-         customer.phone.toLowerCase().includes(term.toLowerCase()) ||
-         customer.company.toLowerCase().includes(term.toLowerCase()) ||
-         customer.address.toLowerCase().includes(term.toLowerCase());
+function matches(advertiser: Advertiser, term: string, pipe: PipeTransform) {
+  return advertiser.firstName.toLowerCase().includes(term.toLowerCase()) ||
+         advertiser.email.toLowerCase().includes(term.toLowerCase()) ||
+         advertiser.phone.toLowerCase().includes(term.toLowerCase()) ||
+         advertiser.company.toLowerCase().includes(term.toLowerCase()) ||
+         advertiser.address.toLowerCase().includes(term.toLowerCase());
 }
 
 @Injectable({providedIn: 'root'})
-export class CustomerService {
+export class AdvertiserService {
   private _loading$ = new BehaviorSubject<boolean>(true);
   private _search$ = new Subject<void>();
-  private _customers$ = new BehaviorSubject<Customer[]>([]);
+  private _advertisers$ = new BehaviorSubject<Advertiser[]>([]);
   private _total$ = new BehaviorSubject<number>(0);
-  private _allcustomers:Customer[] = [];
+  private _alladvertisers:Advertiser[] = [];
 
   private _state: State = {
     page: 1,
@@ -65,22 +65,22 @@ export class CustomerService {
       delay(200),
       tap(() => this._loading$.next(false))
     ).subscribe(result => {
-      this._customers$.next(result.customers);
+      this._advertisers$.next(result.advertisers);
       this._total$.next(result.total);
     });
 
     this._search$.next();
   }
 
-  get customers$() { return this._customers$.asObservable(); }
+  get advertisers$() { return this._advertisers$.asObservable(); }
   get total$() { return this._total$.asObservable(); }
   get loading$() { return this._loading$.asObservable(); }
   get page() { return this._state.page; }
   get pageSize() { return this._state.pageSize; }
   get searchTerm() { return this._state.searchTerm; }
 
-  public setCustomers(customers: Customer[]) { 
-    this._allcustomers = customers;
+  public setAdvertisers(advertisers: Advertiser[]) { 
+    this._alladvertisers = advertisers;
     this._search$.pipe(
       tap(() => this._loading$.next(true)),
       debounceTime(200),
@@ -88,7 +88,7 @@ export class CustomerService {
       delay(200),
       tap(() => this._loading$.next(false))
     ).subscribe(result => {
-      this._customers$.next(result.customers);
+      this._advertisers$.next(result.advertisers);
       this._total$.next(result.total);
     });
 
@@ -109,15 +109,15 @@ export class CustomerService {
     const {sortColumn, sortDirection, pageSize, page, searchTerm} = this._state;
 
     // 1. sort
-    let customers = sort(this._allcustomers, sortColumn, sortDirection);
+    let advertisers = sort(this._alladvertisers, sortColumn, sortDirection);
     
     // 2. filter
-    customers = customers.filter(customer => matches(customer, searchTerm, this.pipe));
-    const total = customers.length;
+    advertisers = advertisers.filter(advertiser => matches(advertiser, searchTerm, this.pipe));
+    const total = advertisers.length;
     
     // 3. paginate
-    customers = customers.slice((page - 1) * pageSize, (page - 1) * pageSize + pageSize);
+    advertisers = advertisers.slice((page - 1) * pageSize, (page - 1) * pageSize + pageSize);
     
-    return of({customers, total});
+    return of({advertisers, total});
   }
 }

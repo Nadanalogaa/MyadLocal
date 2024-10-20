@@ -2,22 +2,22 @@ import { Component, QueryList, TemplateRef, ViewChild, ViewChildren } from '@ang
 import { BehaviorSubject, Observable } from 'rxjs';
 import { NgbdSortableHeader, SortEvent } from '../shared/directives/soratable.directive';
 import { HttpClient } from '@angular/common/http';
-import { Customer } from '../components/tables/table-modal/customer.modal';
-import { CustomerService } from '../components/tables/table-services/customers.service';
+import { Advertiser } from '../components/tables/table-modal/advertiser.modal';
+import { AdvertiserService } from '../components/tables/table-services/advertiser.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-//import { UtilService } from '../util.service';
+import { UtilService } from '../util.service';
 
 @Component({
-  selector: 'app-customer',
-  templateUrl: './customer.component.html',
-  styleUrls: ['./customer.component.scss']
+  selector: 'app-advertiser',
+  templateUrl: './advertiser.component.html',
+  styleUrls: ['./advertiser.component.scss']
 })
-export class CustomerComponent {
+export class AdvertiserComponent {
     @ViewChild('messageModal') 
 	  private messageModal!: TemplateRef<any>;
     @ViewChildren(NgbdSortableHeader) headers!: QueryList<NgbdSortableHeader>;
     
-    customers:Customer[] = [];
+    advertisers:Advertiser[] = [];
 
     firstName: string = "";
     lastName: string = "";
@@ -33,7 +33,7 @@ export class CustomerComponent {
     isError:boolean = false;
 	errorMessage:string = "";
 
-    constructor(private http: HttpClient, public service: CustomerService, 
+    constructor(private http: HttpClient, private utilService: UtilService, public service: AdvertiserService, 
                  private modalService: NgbModal) {
     }
 
@@ -49,16 +49,16 @@ export class CustomerComponent {
         this.phone = "";
         this.company = "";
         this.address = "";
-        this.customers = [];
+        this.advertisers = [];
 
         this.isError = false;
         this.errorMessage = "";
     }
 
     refreshData() {
-        this.http.get<any>('/api/customer').subscribe(data => {
-            this.customers = data as Customer[];
-            this.service.setCustomers(this.customers);
+        this.http.get<any>('/api/advertiser').subscribe(data => {
+            this.advertisers = data as Advertiser[];
+            this.service.setAdvertisers(this.advertisers);
         });
     }
 
@@ -103,11 +103,11 @@ export class CustomerComponent {
 			return false;
 		}
 
-        //if(!this.utilService.validateEmail(this.email)) {
-            //this.isError = true;
-			//this.errorMessage = "Invalid Email Id";
-			//return false;
-        //}
+        if(!this.utilService.validateEmail(this.email)) {
+            this.isError = true;
+			this.errorMessage = "Invalid Email Id";
+			return false;
+        }
 
         if(this.phone == "") {
 			this.isError = true;
@@ -141,9 +141,9 @@ export class CustomerComponent {
         formData.append("company", this.company);
         formData.append("address", this.address);
         
-        this.http.post<any>('/api/addcustomer', formData).subscribe(data => {
-            this.messageHeader = "Add Customer";
-            this.message = "Customer has been added succesfully.";
+        this.http.post<any>('/api/addadvertiser', formData).subscribe(data => {
+            this.messageHeader = "Add Advertiser";
+            this.message = "Advertiser has been added succesfully.";
             this.refreshData();
             this.openCenter(this.messageModal);
         });
@@ -151,9 +151,9 @@ export class CustomerComponent {
     }
 
     findById(id: number) {
-        for(var i = 0; i < this.customers.length; i++) {
-            if(this.customers[i].id == id)
-              return this.customers[i];
+        for(var i = 0; i < this.advertisers.length; i++) {
+            if(this.advertisers[i].id == id)
+              return this.advertisers[i];
         }
         
         return null;
@@ -164,15 +164,15 @@ export class CustomerComponent {
           return;
         }
 
-        var customer:Customer = obj;
+        var advertiser:Advertiser = obj;
 
-        this.currentId = customer.id;
-        this.firstName = customer.firstName;
-        this.lastName = customer.lastName;
-        this.email = customer.email;
-        this.phone = customer.phone;
-        this.company = customer.company;
-        this.address = customer.address;
+        this.currentId = advertiser.id;
+        this.firstName = advertiser.firstName;
+        this.lastName = advertiser.lastName;
+        this.email = advertiser.email;
+        this.phone = advertiser.phone;
+        this.company = advertiser.company;
+        this.address = advertiser.address;
     }
 
     onSave(modal:any) {
@@ -188,9 +188,9 @@ export class CustomerComponent {
         formData.append("phone", this.phone);
         formData.append("company", this.company);
         formData.append("address", this.address);
-		this.http.post<any>('/api/updatecustomer', formData).subscribe(data => {
-			this.messageHeader = "Update Customer";
-			this.message = "Customer has been updated succesfully.";
+		this.http.post<any>('/api/updateadvertiser', formData).subscribe(data => {
+			this.messageHeader = "Update Advertiser";
+			this.message = "Advertiser has been updated succesfully.";
 			this.refreshData();
 			this.openCenter(this.messageModal);
 		});
@@ -203,9 +203,9 @@ export class CustomerComponent {
     }
 
     onConfirmYes() {
-        this.http.get<any>('/api/deletecustomer?id=' + this.currentId).subscribe(data => {
+        this.http.get<any>('/api/deleteadvertiser?id=' + this.currentId).subscribe(data => {
 				    this.refreshData();
-				    this.messageHeader = "Delete Customer";
+				    this.messageHeader = "Delete Advertiser";
 				    this.message = "Deleted successfully";
 				    this.openCenter(this.messageModal);
 			  });

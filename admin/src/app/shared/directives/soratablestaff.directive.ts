@@ -1,8 +1,5 @@
 
 import {Directive, EventEmitter, Input, Output} from '@angular/core';
-import { Agency } from 'src/app/components/tables/table-modal/agency.modal';
-import { Customer } from 'src/app/components/tables/table-modal/customer.modal';
-import { NetworkOwner } from 'src/app/components/tables/table-modal/networkowner.modal';
 import { Staff } from 'src/app/components/tables/table-modal/staff.modal';
 
 export type SortStaffColumn = keyof Staff | '';

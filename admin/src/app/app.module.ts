@@ -13,7 +13,7 @@ import { AngularFireAuthModule } from '@angular/fire/compat/auth';
 import { ToastrModule } from 'ngx-toastr';
 import { ColorPickerService } from 'ngx-color-picker';
 import { HighlightModule, HIGHLIGHT_OPTIONS } from 'ngx-highlightjs';
-import { CustomerComponent } from './customer/customer.component';
+import { AdvertiserComponent } from './advertiser/advertiser.component';
 import { AgencyComponent } from './agency/agency.component';
 import { NetworkOwnerComponent } from './networkowner/networkowner.component';
 import { CountryService } from './components/tables/table-services/counteries.service';
@@ -34,7 +34,7 @@ import { MasterComponent } from './master/master.component';
 
 @NgModule({
   declarations: [
-    CustomerComponent,
+    AdvertiserComponent,
     AgencyComponent,
     NetworkOwnerComponent,
     DashboardComponent,
