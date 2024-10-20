@@ -33,11 +33,7 @@ const port = 3000;
 var connection = mysql.createConnection({
     host     : 'localhost',
     user     : 'root',
-<<<<<<< HEAD
     password : 'Mysql@2012',
-=======
-    password : 'pass123',
->>>>>>> 35b1421b7bd843b85f530c47cff39a170fbce7c5
     database : 'MyAdLocal'
 });
 
