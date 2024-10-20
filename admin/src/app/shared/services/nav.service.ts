@@ -85,7 +85,7 @@ export class NavService implements OnDestroy {
 
 	MENUITEMS: Menu[] = [
 		{ path: '/admin/dashboard', icon: 'grid', title: 'Dashboard', type: 'link' },
-		{ path: '/admin/customer', icon: 'users', title: 'Customer', type: 'link' },
+		{ path: '/admin/advertiser', icon: 'users', title: 'Advertiser', type: 'link' },
 		{ path: '/admin/agency', icon: 'package', title: 'Agency', type: 'link' },
 		{ path: '/admin/networkowner', icon: 'user-check', title: 'Network Owner', type: 'link' },
 		{ path: '/admin/staff', icon: 'user', title: 'Staff', type: 'link' },

@@ -1,4 +1,4 @@
-export interface Customer {
+export interface Advertiser {
   id: number;
   firstName: string;
   lastName: string;

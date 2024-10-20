@@ -9,7 +9,7 @@ import { errorRoute } from './shared/routes/error.routes';
 import { content } from './shared/routes/routes';
 import { SwitcherLayoutComponent } from './shared/layout-components/layout/switcher-layout/switcher-layout.component';
 import { SwitcherOneRoute } from './shared/routes/switcher';
-import { CustomerComponent } from './customer/customer.component';
+import { AdvertiserComponent } from './advertiser/advertiser.component';
 import { NetworkOwnerComponent } from './networkowner/networkowner.component';
 import { AgencyComponent } from './agency/agency.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
@@ -64,7 +64,7 @@ const routes: Routes = [
     children: [
                   { path: '', component: DashboardComponent },
                   { path: 'dashboard', component: DashboardComponent },
-                  { path: 'customer', component: CustomerComponent },
+                  { path: 'advertiser', component: AdvertiserComponent },
                   { path: 'agency', component: AgencyComponent },
                   { path: 'networkowner', component: NetworkOwnerComponent },
                   { path: 'staff', component: StaffComponent },

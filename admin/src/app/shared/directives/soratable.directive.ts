@@ -1,11 +1,10 @@
 
 import {Directive, EventEmitter, Input, Output} from '@angular/core';
 import { Agency } from 'src/app/components/tables/table-modal/agency.modal';
-import { Customer } from 'src/app/components/tables/table-modal/customer.modal';
+import { Advertiser } from 'src/app/components/tables/table-modal/advertiser.modal';
 import { NetworkOwner } from 'src/app/components/tables/table-modal/networkowner.modal';
-import { Screen } from 'src/app/components/tables/table-modal/screen.modal';
 
-export type SortColumn = keyof Customer | keyof Agency | keyof NetworkOwner | '';
+export type SortColumn = keyof Advertiser | keyof Agency | keyof NetworkOwner | '';
 export type SortDirection = 'asc' | 'desc' | '';
 const rotate: {[key: string]: SortDirection} = { 'asc': 'desc', 'desc': '', '': 'asc' };
 

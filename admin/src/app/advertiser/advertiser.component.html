@@ -1,6 +1,6 @@
 <p class="mt-6"></p>
 <div class="left-content">
-    <span class="main-content-title mg-b-0 mg-b-lg-1">Manage Customers</span>
+    <span class="main-content-title mg-b-0 mg-b-lg-1">Manage Advertisers</span>
 </div>
 
 <div class="overflow-scroll card" style="padding-left: 20px; padding-right: 20px; padding-top: 20px; padding-bottom: 20px;">
@@ -10,11 +10,11 @@
             <span class="ml-3" *ngIf="service.loading$ | async"><span class="spinner-border spinner-border-sm"></span></span>
         </div>
         <div class="md-col-6">
-            <button class="demo-button btn btn-primary me-2" (click)="clearFields(); openCenter(addModal)"> Create Customer </button>
+            <button class="demo-button btn btn-primary me-2" (click)="clearFields(); openCenter(addModal)"> Create Advertiser </button>
         </div>
     </div>
     
-    <!-- Customer Table -->
+    <!-- Advertiser Table -->
     <table class="table table-striped border">
         <thead>
             <tr>
@@ -28,15 +28,15 @@
             </tr>
         </thead>
         <tbody>
-            <tr *ngFor="let customer of service.customers$ | async; track item; let i = index;">
-                <th scope="row">{{ customer.id }}</th>
-                <td><ngb-highlight [result]="customer.firstName" [term]="service.searchTerm"></ngb-highlight></td>
-                <td><ngb-highlight [result]="customer.email" [term]="service.searchTerm"></ngb-highlight></td>
-                <td><ngb-highlight [result]="customer.phone" [term]="service.searchTerm"></ngb-highlight></td>
-                <td><ngb-highlight [result]="customer.company" [term]="service.searchTerm"></ngb-highlight></td>
-                <td><ngb-highlight [result]="customer.address" [term]="service.searchTerm"></ngb-highlight></td>
+            <tr *ngFor="let advertiser of service.advertisers$ | async; track item; let i = index;">
+                <th scope="row">{{ advertiser.id }}</th>
+                <td><ngb-highlight [result]="advertiser.firstName" [term]="service.searchTerm"></ngb-highlight></td>
+                <td><ngb-highlight [result]="advertiser.email" [term]="service.searchTerm"></ngb-highlight></td>
+                <td><ngb-highlight [result]="advertiser.phone" [term]="service.searchTerm"></ngb-highlight></td>
+                <td><ngb-highlight [result]="advertiser.company" [term]="service.searchTerm"></ngb-highlight></td>
+                <td><ngb-highlight [result]="advertiser.address" [term]="service.searchTerm"></ngb-highlight></td>
                 <td>
-                    <a href="javascript:void(0)" class="btn btn-success btn-sm br-5 me-2" (click)="onEdit(customer.id); openCenter(editModal)">
+                    <a href="javascript:void(0)" class="btn btn-success btn-sm br-5 me-2" (click)="onEdit(advertiser.id); openCenter(editModal)">
                         <i>
                             <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 0 24 24" width="16" class="table-edit">
                                 <path  d="M0 0h24v24H0V0z" fill="none"></path>
@@ -44,7 +44,7 @@
                             </svg>
                         </i>
                     </a>
-                    <a href="javascript:void(0)" class="btn btn-danger btn-sm br-5" (click)="onDelete(customer.id); openCenter(confirmModal);">
+                    <a href="javascript:void(0)" class="btn btn-danger btn-sm br-5" (click)="onDelete(advertiser.id); openCenter(confirmModal);">
                         <i>
                             <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 0 24 24" width="16" class="table-delete"><path _ngcontent-ng-c60281099="" d="M0 0h24v24H0V0z" fill="none"></path>
                                 <path  d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM8 9h8v10H8V9zm7.5-5l-1-1h-5l-1 1H5v2h14V4h-3.5z"></path>
@@ -69,7 +69,7 @@
     <!-- Add Modal -->
     <ng-template #addModal let-modal>
         <div class="modal-header">
-          <h6 class="modal-title">Create Customer</h6>
+          <h6 class="modal-title">Create Advertiser</h6>
           <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
             <span aria-hidden="true">&times;</span>
           </button>
@@ -123,7 +123,7 @@
     <!-- Edit Modal -->
     <ng-template #editModal let-modal>
         <div class="modal-header">
-          <h6 class="modal-title">Edit Customer</h6>
+          <h6 class="modal-title">Edit Advertiser</h6>
           <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
             <span aria-hidden="true">&times;</span>
           </button>

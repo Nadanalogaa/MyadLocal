@@ -127,10 +127,10 @@ app.get('/api/screen', async (req, res) => {
   });
 })
 
-// Get customers
-app.get('/api/customer', async (req, res) => {
+// Get Advertisers
+app.get('/api/advertiser', async (req, res) => {
     var result = [];
-    connection.query('SELECT ID, FIRSTNAME, LASTNAME, EMAIL, PHONE, COMPANY, ADDRESS FROM CUSTOMER ORDER BY ID DESC', function (error, results, fields) {
+    connection.query('SELECT ID, FIRSTNAME, LASTNAME, EMAIL, PHONE, COMPANY, ADDRESS FROM ADVERTISER ORDER BY ID DESC', function (error, results, fields) {
         if (error) {
             console.log(error);
             res.send(JSON.stringify({status: false}));
@@ -143,7 +143,8 @@ app.get('/api/customer', async (req, res) => {
     });
 })
 
-app.post('/api/addcustomer', upload.single('file'), async (req, res) => {
+// Add Advertiser
+app.post('/api/addadvertiser', upload.single('file'), async (req, res) => {
   var firstName = req.body.firstName;
   var lastName = req.body.lastName;
   var email = req.body.email;
@@ -152,7 +153,7 @@ app.post('/api/addcustomer', upload.single('file'), async (req, res) => {
   var address = req.body.address;
 
   var values = "'" + firstName + "','" + lastName + "','" + email + "','" + phone + "','" + company + "','" + address + "', 1";
-  connection.query("INSERT INTO CUSTOMER(FIRSTNAME, LASTNAME, EMAIL, PHONE, COMPANY, ADDRESS, INDUSTRY_TYPE) VALUES(" + values + ")", function (error, results, fields) {
+  connection.query("INSERT INTO ADVERTISER(FIRSTNAME, LASTNAME, EMAIL, PHONE, COMPANY, ADDRESS, INDUSTRY_TYPE) VALUES(" + values + ")", function (error, results, fields) {
       if (error) {
           console.log(error);
           res.send(JSON.stringify({status: false}));
@@ -162,7 +163,8 @@ app.post('/api/addcustomer', upload.single('file'), async (req, res) => {
   });
 })
 
-app.post('/api/updatecustomer', upload.single('file'), async (req, res) => {
+// Update Advertiser
+app.post('/api/updateadvertiser', upload.single('file'), async (req, res) => {
   var id = parseInt(req.body.id);
   var firstName = req.body.firstName;
   var lastName = req.body.lastName;
@@ -171,7 +173,7 @@ app.post('/api/updatecustomer', upload.single('file'), async (req, res) => {
   var company = req.body.company;
   var address = req.body.address;
   
-  var query = "UPDATE CUSTOMER SET FIRSTNAME='" + firstName + "', LASTNAME='" + lastName + "', EMAIL='" + email + 
+  var query = "UPDATE ADVERTISER SET FIRSTNAME='" + firstName + "', LASTNAME='" + lastName + "', EMAIL='" + email + 
                    "', PHONE='" + phone  + "', COMPANY='" + company + "', ADDRESS='" + address + "' WHERE ID=" + id;
   connection.query(query, function (error, results, fields) {
       if (error) {
@@ -183,9 +185,11 @@ app.post('/api/updatecustomer', upload.single('file'), async (req, res) => {
   });
 })
 
-app.get('/api/deletecustomer', async (req, res) => {
+
+// Delete Advertiser
+app.get('/api/deleteadvertiser', async (req, res) => {
     var id = parseInt(req.query.id);
-    connection.query("DELETE FROM CUSTOMER WHERE ID=" + id, function (error, results, fields) {
+    connection.query("DELETE FROM ADVERTISER WHERE ID=" + id, function (error, results, fields) {
         if (error) {
             console.log(error);
             res.send(JSON.stringify({status: false}));
@@ -195,7 +199,7 @@ app.get('/api/deletecustomer', async (req, res) => {
     });
 })
 
-// Get staffs
+// Get Staffs
 app.get('/api/staff', async (req, res) => {
     var result = [];
     connection.query('SELECT ID, FIRSTNAME, LASTNAME, EMAIL, PHONE, ADDRESS FROM STAFF ORDER BY ID DESC', function (error, results, fields) {
@@ -211,7 +215,7 @@ app.get('/api/staff', async (req, res) => {
     });
 })
 
-// Add staff
+// Add Staff
 app.post('/api/addstaff', upload.single('file'), async (req, res) => {
     var firstName = req.body.firstName;
     var lastName = req.body.lastName;
@@ -280,6 +284,7 @@ app.get('/api/agency', async (req, res) => {
   });
 })
 
+// Add Agency
 app.post('/api/addagency', upload.single('file'), async (req, res) => {
   var firstName = req.body.firstName;
   var lastName = req.body.lastName;
@@ -299,6 +304,7 @@ app.post('/api/addagency', upload.single('file'), async (req, res) => {
   });
 })
 
+// Update Agency
 app.post('/api/updateagency', upload.single('file'), async (req, res) => {
   var id = parseInt(req.body.id);
   var firstName = req.body.firstName;
@@ -320,6 +326,7 @@ app.post('/api/updateagency', upload.single('file'), async (req, res) => {
   });
 })
 
+// Delete Agency
 app.get('/api/deleteagency', async (req, res) => {
     var id = parseInt(req.query.id);
     connection.query("DELETE FROM AGENCY WHERE ID=" + id, function (error, results, fields) {
@@ -344,6 +351,7 @@ app.get('/api/networkowner', async (req, res) => {
   });
 })
 
+// Add Network Owner
 app.post('/api/addnetworkowner', upload.single('file'), async (req, res) => {
   var firstName = req.body.firstName;
   var lastName = req.body.lastName;
@@ -363,6 +371,7 @@ app.post('/api/addnetworkowner', upload.single('file'), async (req, res) => {
   });
 })
 
+// Update Network Owner
 app.post('/api/updatenetworkowner', upload.single('file'), async (req, res) => {
   var id = parseInt(req.body.id);
   var firstName = req.body.firstName;
@@ -384,6 +393,7 @@ app.post('/api/updatenetworkowner', upload.single('file'), async (req, res) => {
   });
 })
 
+// Delete Network Owner
 app.get('/api/deletenetworkowner', async (req, res) => {
     var id = parseInt(req.query.id);
     connection.query("DELETE FROM NETWORKOWNER WHERE ID=" + id, function (error, results, fields) {
