@@ -1,0 +1,23 @@
+<google-map 
+  [height]="'400px'" 
+  [width]="'100%'" 
+  [center]="center" 
+  [zoom]="zoom">
+
+  <map-marker 
+    *ngFor="let marker of markers" 
+    [position]="marker.position"
+    [title]="getMarkerTitle(marker)"
+    (mouseover)="showTooltip(marker, $event)"
+    (mouseout)="hideTooltip()">
+  </map-marker>
+
+  <div *ngIf="tooltipVisible" 
+       class="tooltip" 
+       [ngStyle]="{ left: tooltipPosition.x + 'px', top: tooltipPosition.y + 'px' }">
+    <strong>{{ tooltipData.screenId }}</strong><br>
+    Latitude: {{ tooltipData.position.lat }}<br>
+    Longitude: {{ tooltipData.position.lng }}<br>
+    Network Owner: {{ tooltipData.networkOwner }}
+  </div>
+</google-map>

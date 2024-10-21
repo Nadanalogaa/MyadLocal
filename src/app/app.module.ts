@@ -24,6 +24,8 @@ import { SupportComponent } from './support/support.component';
 import { RaiseticketComponent } from './raiseticket/raiseticket.component';
 import { TicketsComponent } from './tickets/tickets.component';
 import { CampaignsComponent } from './campaigns/campaigns.component';
+import { GoogleMapsModule } from '@angular/google-maps';
+import { MapComponent } from './map/map.component';
 
 @NgModule({
   declarations: [
@@ -33,7 +35,8 @@ import { CampaignsComponent } from './campaigns/campaigns.component';
     SupportComponent,
     RaiseticketComponent,
     TicketsComponent,
-    CampaignsComponent
+    CampaignsComponent,
+    MapComponent
   ],
   imports: [
     BrowserModule,
@@ -47,7 +50,9 @@ import { CampaignsComponent } from './campaigns/campaigns.component';
     AngularFireAuthModule,
     HighlightModule,
     HttpClientModule,
-    NgSelectModule
+    NgSelectModule,
+    BrowserModule,
+    GoogleMapsModule
   ],
   providers: [ColorPickerService,
               DecimalPipe,
@@ -67,3 +72,5 @@ import { CampaignsComponent } from './campaigns/campaigns.component';
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class AppModule { }
+
+
