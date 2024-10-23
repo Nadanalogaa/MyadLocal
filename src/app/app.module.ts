@@ -26,6 +26,7 @@ import { TicketsComponent } from './tickets/tickets.component';
 import { CampaignsComponent } from './campaigns/campaigns.component';
 import { GoogleMapsModule } from '@angular/google-maps';
 import { MapComponent } from './map/map.component';
+import { HomepageComponent } from './homepage/homepage.component';
 
 @NgModule({
   declarations: [
@@ -36,7 +37,8 @@ import { MapComponent } from './map/map.component';
     RaiseticketComponent,
     TicketsComponent,
     CampaignsComponent,
-    MapComponent
+    MapComponent,
+    HomepageComponent,
   ],
   imports: [
     BrowserModule,
@@ -52,7 +54,7 @@ import { MapComponent } from './map/map.component';
     HttpClientModule,
     NgSelectModule,
     BrowserModule,
-    GoogleMapsModule
+   GoogleMapsModule
   ],
   providers: [ColorPickerService,
               DecimalPipe,

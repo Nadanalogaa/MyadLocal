@@ -201,6 +201,42 @@ UNLOCK TABLES;
 -- Dump completed on 2024-10-06 21:15:34
 
 --
+-- Table structure for table `register`
+--
+
+DROP TABLE IF EXISTS `register`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `register` (
+  `ID` int NOT NULL AUTO_INCREMENT,
+  `FIRSTNAME` varchar(128) NOT NULL,
+  `LASTNAME` varchar(128) NOT NULL,
+  `USER_TYPE` varchar(128) NOT NULL,
+  `COMPANY_NAME` varchar(128) NOT NULL,
+  `REGISTRATION_NUMBER` varchar(128) NOT NULL,
+  `VAT_NUMBER` varchar(128) NOT NULL,
+  `EMAIL` varchar(64) NOT NULL,
+  `LANDLINE_NO` varchar(64) NOT NULL,
+  `MOBILE_NO` varchar(128) NOT NULL,
+  `ADDRESS` varchar(64) NOT NULL,
+  
+  PRIMARY KEY (`ID`),
+  UNIQUE KEY `ID_UNIQUE` (`ID`)
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `register`
+--
+
+LOCK TABLES `register` WRITE;
+/*!40000 ALTER TABLE `register` DISABLE KEYS */;
+-- INSERT INTO `agency` VALUES (1,'Madhan','Rajan','madhan.rajan@gmail.com','+918394788908','Electronic City, Bangalore','Mega Arts',1),(2,'Kannan','Raman','kannan.raman@gmail.com','9976512893','Jaya Nagar, Bangalore','SS Entertainment Inc',1),(3,'Ravi','Kumar','ravi.kumar@gmail.com','7882390812','Perambalur, Perambalur','Ravi Agencies',1),(4,'Manu','Raj','manu.raj@gmail.com','8898760020','Ariyalur, Ariyalur','Manu Arts',2);
+/*!40000 ALTER TABLE `register` ENABLE KEYS */;
+UNLOCK TABLES;
+
+
+--
 -- Table structure for table `screen`
 --
 

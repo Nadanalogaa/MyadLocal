@@ -23,7 +23,7 @@ const mysql = require('mysql2');
 
 // Accepting CORS for development purpose
 app.use(cors({
-  origin: 'http://localhost:4300'
+  origin: 'http://localhost:4200'
 }))
 
 // Port
@@ -33,7 +33,7 @@ const port = 3000;
 var connection = mysql.createConnection({
     host     : 'localhost',
     user     : 'root',
-    password : 'Mysql@2012',
+    password : 'pass123',
     database : 'MyAdLocal'
 });
 
@@ -545,6 +545,30 @@ app.get('/api/deletemaster', async (req, res) => {
     });
 });
  
+//Add Register
+app.post('/api/addregister', upload.single('file'), async (req, res) => {
+  var firstName = req.body.firstName;
+  var lastName = req.body.lastName;
+  var userType = req.body.userType;
+  var companyName = req.body.companyName;
+  var regNumber = req.body.regNumber;
+  var vatNumber = req.body.vatNumber;
+  var email = req.body.email;
+  var landline = req.body.landline;
+  var mobile = req.body.mobile;
+  var address = req.body.address;
+
+  var values = "'" + firstName + "','" + lastName + "','" + userType + "','" + companyName + "','" + regNumber + "','" + vatNumber + "','" + email + "','"  + landline + "','" + mobile + "','" + address + "'";
+  connection.query("INSERT INTO REGISTER(FIRSTNAME, LASTNAME, USER_TYPE, COMPANY_NAME, REGISTRATION_NUMBER, VAT_NUMBER, EMAIL, LANDLINE_NO, MOBILE_NO, ADDRESS) VALUES(" + values + ")", function (error, results, fields) {
+      if (error) {
+          console.log(error);
+          res.send(JSON.stringify({status: false}));
+          return;
+      }
+      res.send(JSON.stringify({status: true}));
+  });
+})
+
 
 //app.get('*', (req, res) => {
 //  res.sendFile(__dirname + '/public/index.html');
