@@ -20,10 +20,12 @@ const cors = require('cors');
 var unzipper = require('unzipper');
 //const { retail } = require('googleapis/build/src/apis/retail');
 const mysql = require('mysql2');
+const { userInfo } = require('os');
+const bcrypt = require('bcryptjs');
 
 // Accepting CORS for development purpose
 app.use(cors({
-  origin: 'http://localhost:4200'
+  origin: 'http://localhost:4300'
 }))
 
 // Port
@@ -411,7 +413,7 @@ app.get('/api/master', async (req, res) => {
   var result = [];
   var Option = req.query.selectedOption;
   console.log('Received selected option:', Option);
-connection.query('SELECT ID, NAME FROM '  + Option , function (error, results, fields) {
+connection.query('SELECT ID, NAME FROM '  + Option  , function (error, results, fields) {
       if (error) throw error;
       for(i = 0; i < results.length; i++) {
           result.push({'id': results[i].ID, 'Name': results[i].NAME});
@@ -493,7 +495,7 @@ if (Option === 'industrytype') {
 app.get('/api/deletemaster', async (req, res) => {
  var Option = req.query.selectedOption;
   var id = parseInt(req.query.id);
-    console.log('Deleted ID:', id);
+    // console.log('Deleted ID:', id);
     if (Option === 'industrytype') {
       
     connection.query("DELETE FROM " + Option + " WHERE ID  = " + id, function (error, results, fields) {
@@ -547,6 +549,7 @@ app.get('/api/deletemaster', async (req, res) => {
  
 //Add Register
 app.post('/api/addregister', upload.single('file'), async (req, res) => {
+
   var firstName = req.body.firstName;
   var lastName = req.body.lastName;
   var userType = req.body.userType;
@@ -568,6 +571,7 @@ app.post('/api/addregister', upload.single('file'), async (req, res) => {
       res.send(JSON.stringify({status: true}));
   });
 })
+
 
 
 //app.get('*', (req, res) => {
