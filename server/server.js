@@ -573,7 +573,6 @@ app.post('/api/addregister', upload.single('file'), async (req, res) => {
   });
 })
 
-
 //  Registration Page
 app.get('/api/registration', async (req, res) => {
   var result = [];
@@ -590,10 +589,6 @@ app.get('/api/registration', async (req, res) => {
       res.send(JSON.stringify(result));
   });
 })
-
-
-
-
 
 //app.get('*', (req, res) => {
 //  res.sendFile(__dirname + '/public/index.html');
