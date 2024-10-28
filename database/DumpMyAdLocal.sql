@@ -57,6 +57,8 @@ CREATE TABLE `advertiser` (
   `ID` int NOT NULL AUTO_INCREMENT,
   `FIRSTNAME` varchar(128) NOT NULL,
   `LASTNAME` varchar(128) NOT NULL,
+   `REG_NO` varchar(128) NOT NULL,
+  `VAT_NO` varchar(128) NOT NULL,
   `EMAIL` varchar(64) NOT NULL,
   `PHONE` varchar(64) NOT NULL,
   `ADDRESS` varchar(128) DEFAULT NULL,
@@ -73,7 +75,7 @@ CREATE TABLE `advertiser` (
 
 LOCK TABLES `advertiser` WRITE;
 /*!40000 ALTER TABLE `advertiser` DISABLE KEYS */;
-INSERT INTO `advertiser` VALUES (1,'ZUDIO INC','','zudio@gmail.com','9586970242','Tambaram, Chennai','Tata Group Inc',1),(2,'Suresh','Babu','suresh.nilastores@gmail.com','9943490811','Guindy, Chennai','Nila Stores',1),(3,'Ram','Kumar','info@q2m.in','9940313015','Gowrivakkam, Chennai','Q2M technologies Pvt Ltd',2),(4,'Kevin','Pal','madurai.reliance@gmail.com','+918920238935','K.K Nagar, Madurai','Reliance Madurai',1),(5,'Anand','Kumar','anand@gmail.com','9983719234','Chennai','HKY Pvt Ltd',NULL),(10,'test2','test2','test2@gmail.com','9943490811','Chennai','test2',NULL);
+INSERT INTO `advertiser` VALUES (1,'ZUDIO INC','','','','zudio@gmail.com','9586970242','Tambaram, Chennai','Tata Group Inc',1),(2,'Suresh','Babu','','','suresh.nilastores@gmail.com','9943490811','Guindy, Chennai','Nila Stores',1),(3,'Ram','Kumar','','','info@q2m.in','9940313015','Gowrivakkam, Chennai','Q2M technologies Pvt Ltd',2),(4,'Kevin','Pal','','','madurai.reliance@gmail.com','+918920238935','K.K Nagar, Madurai','Reliance Madurai',1),(5,'Anand','Kumar','','','anand@gmail.com','9983719234','Chennai','HKY Pvt Ltd',NULL),(10,'test2','test2','','','test2@gmail.com','9943490811','Chennai','test2',NULL);
 /*!40000 ALTER TABLE `advertiser` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -212,6 +214,7 @@ CREATE TABLE `register` (
   `FIRSTNAME` varchar(128) NOT NULL,
   `LASTNAME` varchar(128) NOT NULL,
   `USER_TYPE` varchar(128) NOT NULL,
+  `COMPANY_TYPE` varchar(128) NOT NULL,
   `COMPANY_NAME` varchar(128) NOT NULL,
   `REGISTRATION_NUMBER` varchar(128) NOT NULL,
   `VAT_NUMBER` varchar(128) NOT NULL,

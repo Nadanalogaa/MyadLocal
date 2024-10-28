@@ -23,6 +23,7 @@ import { AuthService } from 'src/app/shared/services/firebase/auth.service';
   firstName: string = "";
   lastName: string = "";
   userType: string = "";
+  companyType: string = "";
   companyName: string = "";
   regNumber: string = "";
   vatNumber: string = "";
@@ -45,14 +46,16 @@ import { AuthService } from 'src/app/shared/services/firebase/auth.service';
 }
   
 ngOnInit(): void {
+  this.clearFields();
   document.querySelector('body')?.classList.remove('horizontal');
     document.body.className = "ltr error-page1 bg-primary"
-  this.clearFields();
+  
 }
 clearFields() {
   this.firstName= "";
   this.lastName = "";
   this.userType= "";
+  this.companyType = "";
   this.companyName = "";
   this.regNumber= "";
   this.vatNumber= "";
@@ -87,7 +90,7 @@ openCenter(content: TemplateRef<any>) {
     this.modalService.open(content, { centered: true, backdrop: 'static', windowClass: 'modalCusSty' });
 }
 
-      isValid(firstName:string, lastName:string, userType:string, companyName:string, regNumber:string, vatNumber:string, email:string, landline:string, mobile:string, address:string): boolean {
+      isValid(firstName:string, lastName:string, userType:string, companyType:string, companyName:string, regNumber:string, vatNumber:string, email:string, landline:string, mobile:string, address:string): boolean {
             this.isError = false;
           this.errorMessage = "";
           if(this.firstName == "") {
@@ -105,6 +108,11 @@ openCenter(content: TemplateRef<any>) {
             this.errorMessage = "User Type is Empty";
             return false;
             }
+            if(this.companyType == "") {
+              this.isError = true;
+              this.errorMessage = "Company Type is Empty";
+              return false;
+              }
               if(this.companyName == "") {
             this.isError = true;
             this.errorMessage = "Company Name is Empty";
@@ -151,13 +159,14 @@ openCenter(content: TemplateRef<any>) {
             return true;
           }
   onCreate(modal: any) {
-    if(!this.isValid(this.firstName, this.lastName, this.userType, this.companyName, this.regNumber, this.vatNumber, this.email, this.landline, this.mobile, this.address)) {
+    if(!this.isValid(this.firstName, this.lastName, this.userType, this.companyType, this.companyName, this.regNumber, this.vatNumber, this.email, this.landline, this.mobile, this.address)) {
         return;
     }
     var formData = new FormData();
     formData.append("firstName", this.firstName);
     formData.append("lastName", this.lastName);
     formData.append("userType", this.userType);
+    formData.append("companyType", this.companyType);
     formData.append("companyName", this.companyName);
     formData.append("regNumber", this.regNumber);
     formData.append("vatNumber", this.vatNumber);

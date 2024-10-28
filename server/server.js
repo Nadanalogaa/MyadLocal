@@ -553,6 +553,7 @@ app.post('/api/addregister', upload.single('file'), async (req, res) => {
   var firstName = req.body.firstName;
   var lastName = req.body.lastName;
   var userType = req.body.userType;
+  var companyType = req.body.companyType;
   var companyName = req.body.companyName;
   var regNumber = req.body.regNumber;
   var vatNumber = req.body.vatNumber;
@@ -561,8 +562,8 @@ app.post('/api/addregister', upload.single('file'), async (req, res) => {
   var mobile = req.body.mobile;
   var address = req.body.address;
 
-  var values = "'" + firstName + "','" + lastName + "','" + userType + "','" + companyName + "','" + regNumber + "','" + vatNumber + "','" + email + "','"  + landline + "','" + mobile + "','" + address + "'";
-  connection.query("INSERT INTO REGISTER(FIRSTNAME, LASTNAME, USER_TYPE, COMPANY_NAME, REGISTRATION_NUMBER, VAT_NUMBER, EMAIL, LANDLINE_NO, MOBILE_NO, ADDRESS) VALUES(" + values + ")", function (error, results, fields) {
+  var values = "'" + firstName + "','" + lastName + "','" + userType + "','" + companyType + "','" + companyName + "','" + regNumber + "','" + vatNumber + "','" + email + "','"  + landline + "','" + mobile + "','" + address + "'";
+  connection.query("INSERT INTO REGISTER(FIRSTNAME, LASTNAME, USER_TYPE, COMPANY_TYPE, COMPANY_NAME, REGISTRATION_NUMBER, VAT_NUMBER, EMAIL, LANDLINE_NO, MOBILE_NO, ADDRESS) VALUES(" + values + ")", function (error, results, fields) {
       if (error) {
           console.log(error);
           res.send(JSON.stringify({status: false}));
@@ -571,6 +572,26 @@ app.post('/api/addregister', upload.single('file'), async (req, res) => {
       res.send(JSON.stringify({status: true}));
   });
 })
+
+
+//  Registration Page
+app.get('/api/registration', async (req, res) => {
+  var result = [];
+
+  connection.query('SELECT ID, USER_TYPE, FIRSTNAME, LASTNAME,  COMPANY_TYPE,  COMPANY_NAME, REGISTRATION_NUMBER, VAT_NUMBER, EMAIL, LANDLINE_NO, MOBILE_NO, ADDRESS FROM REGISTER ', function (error, results, fields) {
+      if (error) {
+          console.log(error);
+          res.send(JSON.stringify({status: false}));
+          return;
+      }
+      for(i = 0; i < results.length; i++) {
+          result.push({'id': results[i].ID, 'userType':results[i].USER_TYPE, 'firstName': results[i].FIRSTNAME, 'lastName': results[i].LASTNAME, 'companyType':results[i].COMPANY_TYPE, 'companyName':results[i].COMPANY_NAME,  'regNumber':results[i].REGISTRATION_NUMBER, 'vatNumber':results[i].VAT_NUMBER, 'email': results[i].EMAIL, 'landline': results[i].LANDLINE_NO, 'mobile': results[i].MOBILE_NO, 'address': results[i].ADDRESS});
+      }
+      res.send(JSON.stringify(result));
+  });
+})
+
+
 
 
 

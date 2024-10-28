@@ -24,6 +24,7 @@ import { CmsComponent } from './cms/cms.component';
 import { GlobalconfigComponent } from './globalconfig/globalconfig.component';
 import { MasterComponent } from './master/master.component';
 import { LoginComponent } from './auth/login/login.component';
+import { RegistrationComponent } from './registration/registration.component';
 
 const routes: Routes = [
   {
@@ -76,7 +77,9 @@ const routes: Routes = [
 		              { path: 'ticket', component: TicketComponent },
 		              { path: 'cms', component: CmsComponent },
 		              { path: 'globalconfig', component: GlobalconfigComponent },
-                  { path: 'master', component: MasterComponent }
+                  { path: 'master', component: MasterComponent },
+                  { path: 'registration', component: RegistrationComponent }
+                 
                 ]
   },
   {
