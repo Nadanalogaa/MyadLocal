@@ -955,3 +955,9 @@ ngb-toast{
   height: 1.5rem;
   color: var(--primary05);
 }
+.mat-calendar {
+  width: auto;
+  max-width: 100%;
+  background-color: #ffffff;
+  border: 1px solid #ccc;
+}

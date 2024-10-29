@@ -113,21 +113,21 @@ app.get(['/adminlogin', '/admin', '/admin/networkowner', '/admin/retailgroup',
 })
 */
 
-// Screen
 app.get('/api/screen', async (req, res) => {
   var result = [];
-  connection.query('SELECT ID, SCREEN_TYPE, SCREEN_LOCATION, STORE_NAME, ADDRESS, COUNTRY, ADDRESS FROM SCREEN ORDER BY ID DESC', function (error, results, fields) {
+  connection.query('SELECT ID, SCREEN_TYPE, SCREEN_LOCATION, STORE_NAME, ADDRESS, COUNTRY,LAT,LON FROM SCREEN ORDER BY ID DESC', function (error, results, fields) {
       if (error) {
           console.log(error);
           res.send(JSON.stringify({status: false}));
           return;
       }
       for(i = 0; i < results.length; i++) {
-          result.push({'id': results[i].ID, 'storename': results[i].STORE_NAME, 'screenlocation': results[i].SCREEN_LOCATION, 'screentype': results[i].SCREEN_TYPE, 'phone': results[i].PHONE, 'country': results[i].COUNTRY, 'address': results[i].ADDRESS});
+          result.push({'id': results[i].ID, 'storename': results[i].STORE_NAME, 'screenlocation': results[i].SCREEN_LOCATION, 'screentype': results[i].SCREEN_TYPE, 'phone': results[i].PHONE, 'country': results[i].COUNTRY, 'address': results[i].ADDRESS ,'latidude':results[i].LAT,'longitude':results[i].LON});
       }
       res.send(JSON.stringify(result));
   });
 })
+
 
 // Get Advertisers
 app.get('/api/advertiser', async (req, res) => {
