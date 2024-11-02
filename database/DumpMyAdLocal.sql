@@ -26,10 +26,15 @@ CREATE TABLE `agency` (
   `ID` int NOT NULL AUTO_INCREMENT,
   `FIRSTNAME` varchar(128) NOT NULL,
   `LASTNAME` varchar(128) NOT NULL,
+  `COMPANY_TYPE` varchar(128) NOT NULL,
+  `COMPANY_NAME` varchar(128) NOT NULL,
+   `REG_NO` varchar(128) NOT NULL,
+  `VAT_NO` varchar(128) NOT NULL,
   `EMAIL` varchar(64) NOT NULL,
-  `PHONE` varchar(64) NOT NULL,
+  `LANDLINE` varchar(64) NOT NULL,
+   `MOBILE` varchar(64) NOT NULL,
   `ADDRESS` varchar(128) NOT NULL,
-  `COMPANY` varchar(64) NOT NULL,
+  `PASSWORD` varchar(64) DEFAULT NULL,
   `INDUSTRY_TYPE` int NOT NULL,
   PRIMARY KEY (`ID`),
   UNIQUE KEY `ID_UNIQUE` (`ID`)
@@ -42,7 +47,7 @@ CREATE TABLE `agency` (
 
 LOCK TABLES `agency` WRITE;
 /*!40000 ALTER TABLE `agency` DISABLE KEYS */;
-INSERT INTO `agency` VALUES (1,'Madhan','Rajan','madhan.rajan@gmail.com','+918394788908','Electronic City, Bangalore','Mega Arts',1),(2,'Kannan','Raman','kannan.raman@gmail.com','9976512893','Jaya Nagar, Bangalore','SS Entertainment Inc',1),(3,'Ravi','Kumar','ravi.kumar@gmail.com','7882390812','Perambalur, Perambalur','Ravi Agencies',1),(4,'Manu','Raj','manu.raj@gmail.com','8898760020','Ariyalur, Ariyalur','Manu Arts',2);
+-- INSERT INTO `agency` VALUES (1,'Madhan','Rajan','madhan.rajan@gmail.com','+918394788908','Electronic City, Bangalore','Mega Arts',1),(2,'Kannan','Raman','kannan.raman@gmail.com','9976512893','Jaya Nagar, Bangalore','SS Entertainment Inc',1),(3,'Ravi','Kumar','ravi.kumar@gmail.com','7882390812','Perambalur, Perambalur','Ravi Agencies',1),(4,'Manu','Raj','manu.raj@gmail.com','8898760020','Ariyalur, Ariyalur','Manu Arts',2);
 /*!40000 ALTER TABLE `agency` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -57,12 +62,15 @@ CREATE TABLE `advertiser` (
   `ID` int NOT NULL AUTO_INCREMENT,
   `FIRSTNAME` varchar(128) NOT NULL,
   `LASTNAME` varchar(128) NOT NULL,
+  `COMPANY_TYPE` varchar(128) NOT NULL,
+  `COMPANY_NAME` varchar(128) NOT NULL,
    `REG_NO` varchar(128) NOT NULL,
   `VAT_NO` varchar(128) NOT NULL,
   `EMAIL` varchar(64) NOT NULL,
-  `PHONE` varchar(64) NOT NULL,
-  `ADDRESS` varchar(128) DEFAULT NULL,
-  `COMPANY` varchar(64) DEFAULT NULL,
+  `LANDLINE` varchar(64) NOT NULL,
+  `MOBILE` varchar(64) NOT NULL,
+  `ADDRESS` varchar(128) NOT NULL,
+  `PASSWORD` varchar(64) DEFAULT NULL,
   `INDUSTRY_TYPE` int DEFAULT NULL,
   PRIMARY KEY (`ID`),
   UNIQUE KEY `ID_UNIQUE` (`ID`)
@@ -75,7 +83,7 @@ CREATE TABLE `advertiser` (
 
 LOCK TABLES `advertiser` WRITE;
 /*!40000 ALTER TABLE `advertiser` DISABLE KEYS */;
-INSERT INTO `advertiser` VALUES (1,'ZUDIO INC','','','','zudio@gmail.com','9586970242','Tambaram, Chennai','Tata Group Inc',1),(2,'Suresh','Babu','','','suresh.nilastores@gmail.com','9943490811','Guindy, Chennai','Nila Stores',1),(3,'Ram','Kumar','','','info@q2m.in','9940313015','Gowrivakkam, Chennai','Q2M technologies Pvt Ltd',2),(4,'Kevin','Pal','','','madurai.reliance@gmail.com','+918920238935','K.K Nagar, Madurai','Reliance Madurai',1),(5,'Anand','Kumar','','','anand@gmail.com','9983719234','Chennai','HKY Pvt Ltd',NULL),(10,'test2','test2','','','test2@gmail.com','9943490811','Chennai','test2',NULL);
+-- INSERT INTO `advertiser` VALUES (1,'ZUDIO INC','','','','zudio@gmail.com','9586970242','Tambaram, Chennai','Tata Group Inc',1),(2,'Suresh','Babu','','','suresh.nilastores@gmail.com','9943490811','Guindy, Chennai','Nila Stores',1),(3,'Ram','Kumar','','','info@q2m.in','9940313015','Gowrivakkam, Chennai','Q2M technologies Pvt Ltd',2),(4,'Kevin','Pal','','','madurai.reliance@gmail.com','+918920238935','K.K Nagar, Madurai','Reliance Madurai',1),(5,'Anand','Kumar','','','anand@gmail.com','9983719234','Chennai','HKY Pvt Ltd',NULL),(10,'test2','test2','','','test2@gmail.com','9943490811','Chennai','test2',NULL);
 /*!40000 ALTER TABLE `advertiser` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -90,10 +98,15 @@ CREATE TABLE `networkowner` (
   `ID` int NOT NULL AUTO_INCREMENT,
   `FIRSTNAME` varchar(128) NOT NULL,
   `LASTNAME` varchar(128) NOT NULL,
+  `COMPANY_TYPE` varchar(128) NOT NULL,
+  `COMPANY_NAME` varchar(128) NOT NULL,
+   `REG_NO` varchar(128) NOT NULL,
+  `VAT_NO` varchar(128) NOT NULL,
   `EMAIL` varchar(64) NOT NULL,
-  `PHONE` varchar(64) NOT NULL,
+  `LANDLINE` varchar(64) NOT NULL,
+  `MOBILE` varchar(64) NOT NULL,
   `ADDRESS` varchar(128) NOT NULL,
-  `COMPANY` varchar(64) NOT NULL,
+  `PASSWORD` varchar(64) DEFAULT NULL,
   `NETWORKTYPE` int NOT NULL,
   PRIMARY KEY (`ID`),
   UNIQUE KEY `ID_UNIQUE` (`ID`)
@@ -106,7 +119,7 @@ CREATE TABLE `networkowner` (
 
 LOCK TABLES `networkowner` WRITE;
 /*!40000 ALTER TABLE `networkowner` DISABLE KEYS */;
-INSERT INTO `networkowner` VALUES (1,'Sanjay','Raja','sanjay@gmail.com','+119203493489','London','ClearTech Digital',1),(2,'Ravi','Kumar','ravi@gmail.com','7898723781','Sweden','Spar Group',1);
+-- INSERT INTO `networkowner` VALUES (1,'Sanjay','Raja','sanjay@gmail.com','+119203493489','London','ClearTech Digital',1),(2,'Ravi','Kumar','ravi@gmail.com','7898723781','Sweden','Spar Group',1);
 /*!40000 ALTER TABLE `networkowner` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -222,7 +235,7 @@ CREATE TABLE `register` (
   `LANDLINE_NO` varchar(64) NOT NULL,
   `MOBILE_NO` varchar(128) NOT NULL,
   `ADDRESS` varchar(64) NOT NULL,
-  
+  `IS_APPROVED` BOOLEAN DEFAULT FALSE,
   PRIMARY KEY (`ID`),
   UNIQUE KEY `ID_UNIQUE` (`ID`)
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

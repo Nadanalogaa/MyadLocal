@@ -27,7 +27,8 @@ function sort(advertisers: Advertiser[], column: SortColumn, direction: string):
     return advertisers;
   } else {
     return [...advertisers].sort((a, b) => {
-      const res = compare(a[column], b[column]);
+      //const res = compare(a[column], b[column]);
+      const res = compare(a[column] as string | number, b[column] as string | number);
       return direction === 'asc' ? res : -res;
     });
   }
@@ -35,9 +36,14 @@ function sort(advertisers: Advertiser[], column: SortColumn, direction: string):
 
 function matches(advertiser: Advertiser, term: string, pipe: PipeTransform) {
   return advertiser.firstName.toLowerCase().includes(term.toLowerCase()) ||
+        advertiser.lastName.toLowerCase().includes(term.toLowerCase()) ||
+        advertiser.companyType.toLowerCase().includes(term.toLowerCase()) ||
+        advertiser.companyName.toLowerCase().includes(term.toLowerCase()) ||
+        advertiser.regNumber.toLowerCase().includes(term.toLowerCase()) ||
+         advertiser.vatNumber.toLowerCase().includes(term.toLowerCase()) ||
          advertiser.email.toLowerCase().includes(term.toLowerCase()) ||
-         advertiser.phone.toLowerCase().includes(term.toLowerCase()) ||
-         advertiser.company.toLowerCase().includes(term.toLowerCase()) ||
+         advertiser.landline.toLowerCase().includes(term.toLowerCase()) ||
+         advertiser.mobile.toLowerCase().includes(term.toLowerCase()) ||
          advertiser.address.toLowerCase().includes(term.toLowerCase());
 }
 

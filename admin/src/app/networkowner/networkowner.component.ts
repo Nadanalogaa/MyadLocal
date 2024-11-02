@@ -21,10 +21,15 @@ export class NetworkOwnerComponent {
 
     firstName: string = "";
     lastName: string = "";
+    companyType: string = "";
+    companyName : string = "";
+    regNumber: string = "";
+    vatNumber: string =""; 
     email: string = "";
-    phone: string = "";
-    company: string = "";
+    landline: string = "";
+    mobile: string = "";
     address: string = "";
+    password: string ="";
 
     currentId: number = 0;
     messageHeader:string = "";
@@ -45,10 +50,15 @@ export class NetworkOwnerComponent {
     clearFields() {
         this.firstName= "";
         this.lastName = "";
+        this.companyType = "";
+        this.companyName = "";
+        this.regNumber = "";
+        this.vatNumber = "";
         this.email = "";
-        this.phone = "";
-        this.company = "";
+        this.landline = "";
+        this.mobile = "";
         this.address = "";
+        this.password = "";
         this.networkowners = [];
         
         this.isError = false;
@@ -84,7 +94,7 @@ export class NetworkOwnerComponent {
         this.modalService.open(content, { centered: true, backdrop: 'static', windowClass: 'modalCusSty' });
     }
 
-    isValid(firstName:string, lastName:string, email:string, phone:string, company:string, address:string): boolean {
+    isValid(firstName:string, lastName:string, email:string, landline:string, mobile:string, address:string): boolean {
         this.isError = false;
         this.errorMessage = "";
         if(this.firstName == "") {
@@ -107,12 +117,12 @@ export class NetworkOwnerComponent {
           //this.errorMessage = "Invalid Email Id";
           //return false;
         //}
-        if(this.phone == "") {
+        if(this.landline == "") {
           this.isError = true;
           this.errorMessage = "Phone is Empty";
           return false;
         }
-        if(this.company == "") {
+        if(this.mobile == "") {
           this.isError = true;
           this.errorMessage = "Company Name is Empty";
           return false;
@@ -127,7 +137,7 @@ export class NetworkOwnerComponent {
     }
 
     onCreate(modal: any) {
-        if(!this.isValid(this.firstName, this.lastName, this.email, this.phone, this.company, this.address)) {
+        if(!this.isValid(this.firstName, this.lastName, this.email, this.landline, this.mobile, this.address)) {
             return;
         }
         var formData = new FormData();
@@ -135,8 +145,8 @@ export class NetworkOwnerComponent {
         formData.append("firstName", this.firstName);
         formData.append("lastName", this.lastName);
         formData.append("email", this.email);
-        formData.append("phone", this.phone);
-        formData.append("company", this.company);
+        formData.append("landline", this.landline);
+        formData.append("mobile", this.mobile);
         formData.append("address", this.address);
         
         this.http.post<any>('/api/addnetworkowner', formData).subscribe(data => {
@@ -168,13 +178,13 @@ export class NetworkOwnerComponent {
         this.firstName = networkowner.firstName;
         this.lastName = networkowner.lastName;
         this.email = networkowner.email;
-        this.phone = networkowner.phone;
-        this.company = networkowner.company;
+        this.landline = networkowner.landline;
+        this.mobile = networkowner.mobile;
         this.address = networkowner.address;
     }
 
     onSave(modal:any) {
-        if(!this.isValid(this.firstName, this.lastName, this.email, this.phone, this.company, this.address)) {
+        if(!this.isValid(this.firstName, this.lastName, this.email, this.landline, this.mobile, this.address)) {
             return;
         }
 
@@ -183,8 +193,8 @@ export class NetworkOwnerComponent {
         formData.append("firstName", this.firstName);
         formData.append("lastName", this.lastName);
         formData.append("email", this.email);
-        formData.append("phone", this.phone);
-        formData.append("company", this.company);
+        formData.append("phone", this.landline);
+        formData.append("company", this.mobile);
         formData.append("address", this.address);
         this.http.post<any>('/api/updatenetworkowner', formData).subscribe(data => {
             this.messageHeader = "Update Network Owner";

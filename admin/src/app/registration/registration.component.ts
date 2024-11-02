@@ -33,6 +33,8 @@ export class RegistrationComponent {
   messageHeader:string = "";
   message:string = "";
 
+ is_Approved: boolean = false;
+ 
   // isError:boolean = false;
   // errorMessage:string = "";
 
@@ -45,6 +47,7 @@ export class RegistrationComponent {
 }
 
 refreshData() {
+ 
   this.http.get<any>('/api/registration').subscribe(data => {
       this.registrations = data as Registration[];
       this.service.setregistrations(this.registrations);
@@ -83,9 +86,53 @@ openCenter(content: TemplateRef<any>) {
   return null;
 }
 
-onApproval()
+onApproval(id:any,userType:any,firstName :any,lastName:any, companyType:any, companyName:any,regNumber:any,vatNumber:any,email:any,landline:any,mobile:any,address:any)
 {
+  this.currentId = id;
+
+  this.userType=userType;
+  this.firstName = firstName;
+   this.lastName = lastName;
+   this.companyType = companyType;
+   this.companyName =companyName; 
+   this.regNumber = regNumber;
+   this.vatNumber = vatNumber;
+   this.email = email;
+   this.landline = landline;
+   this.mobile = mobile;
+   this.address = address;
+
+  var formData = new FormData();
+  formData.append("userType", this.userType);
+  formData.append("firstName", this.firstName);
+  formData.append("lastName", this.lastName);
+  formData.append("companyType", this.companyType);
+  formData.append("companyName", this.companyName);
+  formData.append("regNumber", this.regNumber);
+  formData.append("vatNumber", this.vatNumber);
+  formData.append("email", this.email);
+  formData.append("landline", this.landline);
+  formData.append("mobile", this.mobile);
+  formData.append("address", this.address);
+
+  
+  this.http.post<any>('/api/approve-registration', formData).subscribe(data => {
+    
+});
+
+
 
 }
+
+
+onConfirmYes() {
+  
+    this.refreshData();
+       this.messageHeader = "Registration Approval";
+       this.message = "Approved succesfully";
+       this.openCenter(this.messageModal);
+  
+ }
+ 
 
 }

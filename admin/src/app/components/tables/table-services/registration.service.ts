@@ -46,7 +46,9 @@ function matches(registration: Registration, term: string, pipe: PipeTransform) 
           registration.email.toLowerCase().includes(term.toLowerCase()) ||
           registration.landline.toLowerCase().includes(term.toLowerCase()) ||
           registration.mobile.toLowerCase().includes(term.toLowerCase()) ||
-          registration.address.toLowerCase().includes(term.toLowerCase());
+          registration.address.toLowerCase().includes(term.toLowerCase())||
+          registration.is_Approved.toLowerCase().includes(term.toLowerCase());
+          
 }
 
 @Injectable({providedIn: 'root'})

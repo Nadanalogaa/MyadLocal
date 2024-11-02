@@ -27,7 +27,8 @@ function sort(networkowners: NetworkOwner[], column: SortColumn, direction: stri
     return networkowners;
   } else {
     return [...networkowners].sort((a, b) => {
-      const res = compare(a[column], b[column]);
+      //const res = compare(a[column], b[column]);
+      const res = compare(a[column] as string | number, b[column] as string | number);
       return direction === 'asc' ? res : -res;
     });
   }
@@ -35,10 +36,15 @@ function sort(networkowners: NetworkOwner[], column: SortColumn, direction: stri
 
 function matches(networkowner: NetworkOwner, term: string, pipe: PipeTransform) {
   return networkowner.firstName.toLowerCase().includes(term.toLowerCase()) ||
-         networkowner.email.toLowerCase().includes(term.toLowerCase()) ||
-         networkowner.phone.toLowerCase().includes(term.toLowerCase()) ||
-         networkowner.company.toLowerCase().includes(term.toLowerCase()) ||
-         networkowner.address.toLowerCase().includes(term.toLowerCase());
+  networkowner.lastName.toLowerCase().includes(term.toLowerCase()) ||
+  networkowner.companyType.toLowerCase().includes(term.toLowerCase()) ||
+  networkowner.companyName.toLowerCase().includes(term.toLowerCase()) ||
+  networkowner.regNumber.toLowerCase().includes(term.toLowerCase()) ||
+  networkowner.vatNumber.toLowerCase().includes(term.toLowerCase()) ||
+  networkowner.email.toLowerCase().includes(term.toLowerCase()) ||
+  networkowner.landline.toLowerCase().includes(term.toLowerCase()) ||
+  networkowner.mobile.toLowerCase().includes(term.toLowerCase()) ||
+  networkowner.address.toLowerCase().includes(term.toLowerCase());
 }
 
 @Injectable({providedIn: 'root'})

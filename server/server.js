@@ -132,14 +132,14 @@ app.get('/api/screen', async (req, res) => {
 // Get Advertisers
 app.get('/api/advertiser', async (req, res) => {
     var result = [];
-    connection.query('SELECT ID, FIRSTNAME, LASTNAME, EMAIL, PHONE, COMPANY, ADDRESS FROM ADVERTISER ORDER BY ID DESC', function (error, results, fields) {
+    connection.query('SELECT ID, FIRSTNAME, LASTNAME, COMPANY_TYPE, COMPANY_NAME, REG_NO, VAT_NO, EMAIL, LANDLINE, MOBILE, ADDRESS, PASSWORD FROM ADVERTISER ORDER BY ID DESC', function (error, results, fields) {
         if (error) {
             console.log(error);
             res.send(JSON.stringify({status: false}));
             return;
         }
         for(i = 0; i < results.length; i++) {
-            result.push({'id': results[i].ID, 'firstName': results[i].FIRSTNAME, 'lastName': results[i].LASTNAME, 'email': results[i].EMAIL, 'phone': results[i].PHONE, 'company': results[i].COMPANY, 'address': results[i].ADDRESS});
+            result.push({'id': results[i].ID, 'firstName': results[i].FIRSTNAME, 'lastName': results[i].LASTNAME, 'companyType': results[i].COMPANY_TYPE, 'companyName': results[i].COMPANY_NAME, 'regNumber': results[i].REG_NO, 'vatNumber': results[i].VAT_NO, 'email': results[i].EMAIL, 'landline': results[i].LANDLINE, 'mobile': results[i].MOBILE, 'address': results[i].ADDRESS, 'password':results[i].PASSWORD});
         }
         res.send(JSON.stringify(result));
     });
@@ -273,15 +273,18 @@ app.get('/api/deletestaff', async (req, res) => {
 // Get Agencies
 app.get('/api/agency', async (req, res) => {
   var result = [];
-  connection.query('SELECT ID, FIRSTNAME, LASTNAME, EMAIL, PHONE, COMPANY, ADDRESS FROM AGENCY ORDER BY ID DESC', function (error, results, fields) {
+  connection.query('SELECT ID, FIRSTNAME, LASTNAME, COMPANY_TYPE, COMPANY_NAME, REG_NO, VAT_NO, EMAIL, LANDLINE, MOBILE, ADDRESS, PASSWORD FROM AGENCY', function (error, results, fields) {
+
       if (error) {
           console.log(error);
           res.send(JSON.stringify({status: false}));
           return;
       }
       for(i = 0; i < results.length; i++) {
-          result.push({'id': results[i].ID, 'firstName': results[i].FIRSTNAME, 'lastName': results[i].LASTNAME, 'email': results[i].EMAIL, 'phone': results[i].PHONE, 'company': results[i].COMPANY, 'address': results[i].ADDRESS});
-      }
+         // result.push({'id': results[i].ID, 'firstName': results[i].FIRSTNAME, 'lastName': results[i].LASTNAME, 'email': results[i].EMAIL, 'phone': results[i].PHONE, 'company': results[i].COMPANY, 'address': results[i].ADDRESS});
+         result.push({'id': results[i].ID, 'firstName': results[i].FIRSTNAME, 'lastName': results[i].LASTNAME, 'companyType': results[i].COMPANY_TYPE, 'companyName': results[i].COMPANY_NAME, 'regNumber': results[i].REG_NO, 'vatNumber': results[i].VAT_NO, 'email': results[i].EMAIL, 'landline': results[i].LANDLINE, 'mobile': results[i].MOBILE, 'address': results[i].ADDRESS, 'password':results[i].PASSWORD});
+
+        }
       res.send(JSON.stringify(result));
   });
 })
@@ -344,11 +347,14 @@ app.get('/api/deleteagency', async (req, res) => {
 // Get Network Owners
 app.get('/api/networkowner', async (req, res) => {
   var result = [];
-  connection.query('SELECT ID, FIRSTNAME, LASTNAME, EMAIL, PHONE, COMPANY, ADDRESS FROM NETWORKOWNER ORDER BY ID DESC', function (error, results, fields) {
+  connection.query('SELECT ID, FIRSTNAME, LASTNAME, COMPANY_TYPE, COMPANY_NAME, REG_NO, VAT_NO, EMAIL, LANDLINE, MOBILE, ADDRESS, PASSWORD FROM NETWORKOWNER', function (error, results, fields) {
+
       if (error) throw error;
       for(i = 0; i < results.length; i++) {
-          result.push({'id': results[i].ID, 'firstName': results[i].FIRSTNAME, 'lastName': results[i].LASTNAME, 'email': results[i].EMAIL, 'phone': results[i].PHONE, 'company': results[i].COMPANY, 'address': results[i].ADDRESS});
-      }
+          //result.push({'id': results[i].ID, 'firstName': results[i].FIRSTNAME, 'lastName': results[i].LASTNAME, 'email': results[i].EMAIL, 'phone': results[i].PHONE, 'company': results[i].COMPANY, 'address': results[i].ADDRESS});
+          result.push({'id': results[i].ID, 'firstName': results[i].FIRSTNAME, 'lastName': results[i].LASTNAME, 'companyType': results[i].COMPANY_TYPE, 'companyName': results[i].COMPANY_NAME, 'regNumber': results[i].REG_NO, 'vatNumber': results[i].VAT_NO, 'email': results[i].EMAIL, 'landline': results[i].LANDLINE, 'mobile': results[i].MOBILE, 'address': results[i].ADDRESS, 'password':results[i].PASSWORD});
+
+        }
       res.send(JSON.stringify(result));
   });
 })
@@ -577,17 +583,85 @@ app.post('/api/addregister', upload.single('file'), async (req, res) => {
 app.get('/api/registration', async (req, res) => {
   var result = [];
 
-  connection.query('SELECT ID, USER_TYPE, FIRSTNAME, LASTNAME,  COMPANY_TYPE,  COMPANY_NAME, REGISTRATION_NUMBER, VAT_NUMBER, EMAIL, LANDLINE_NO, MOBILE_NO, ADDRESS FROM REGISTER ', function (error, results, fields) {
+  connection.query('SELECT ID, USER_TYPE, FIRSTNAME, LASTNAME,  COMPANY_TYPE,  COMPANY_NAME, REGISTRATION_NUMBER, VAT_NUMBER, EMAIL, LANDLINE_NO, MOBILE_NO, ADDRESS ,IS_APPROVED FROM REGISTER ', function (error, results, fields) {
       if (error) {
           console.log(error);
           res.send(JSON.stringify({status: false}));
           return;
       }
       for(i = 0; i < results.length; i++) {
-          result.push({'id': results[i].ID, 'userType':results[i].USER_TYPE, 'firstName': results[i].FIRSTNAME, 'lastName': results[i].LASTNAME, 'companyType':results[i].COMPANY_TYPE, 'companyName':results[i].COMPANY_NAME,  'regNumber':results[i].REGISTRATION_NUMBER, 'vatNumber':results[i].VAT_NUMBER, 'email': results[i].EMAIL, 'landline': results[i].LANDLINE_NO, 'mobile': results[i].MOBILE_NO, 'address': results[i].ADDRESS});
+          result.push({'id': results[i].ID, 'userType':results[i].USER_TYPE, 'firstName': results[i].FIRSTNAME, 'lastName': results[i].LASTNAME, 'companyType':results[i].COMPANY_TYPE, 'companyName':results[i].COMPANY_NAME,  'regNumber':results[i].REGISTRATION_NUMBER, 'vatNumber':results[i].VAT_NUMBER, 'email': results[i].EMAIL, 'landline': results[i].LANDLINE_NO, 'mobile': results[i].MOBILE_NO, 'address': results[i].ADDRESS, 'is_Approved':results[i].IS_APPROVED});
       }
       res.send(JSON.stringify(result));
   });
+})
+
+
+// Regiatration Approval
+app.post('/api/approve-registration', upload.single('file'), async (req, res) => {
+  var userType = req.body.userType;
+  var firstName = req.body.firstName;
+  var lastName = req.body.lastName;
+  var companyType = req.body.companyType;
+  var companyName = req.body.companyName;
+  var regNumber = req.body.regNumber;
+  var vatNumber = req.body.vatNumber;
+  var email = req.body.email;
+  var landline = req.body.landline;
+  var mobile = req.body.mobile;
+  var address = req.body.address;
+
+  // Generate a random password
+  const generatePassword = () => Math.random().toString(36).slice(-8);
+  const plainPassword = generatePassword();
+ // const hashedPassword = await bcrypt.hash(plainPassword, 10);
+  const password = await bcrypt.hash(plainPassword, 10);
+  console.log("PASSWORD:", password);
+ // var password ="123";
+ 
+  var values = "'" + firstName + "','" + lastName + "','" + companyType + "','" + companyName + "','" + regNumber + "','" + vatNumber + "','" + email + "','" + landline + "','" + mobile + "','" + address + "','" + password + "', 1";
+  
+  if (userType === 'Advertiser') {
+  connection.query("INSERT INTO ADVERTISER(FIRSTNAME, LASTNAME, COMPANY_TYPE, COMPANY_NAME, REG_NO, VAT_NO, EMAIL, LANDLINE, MOBILE, ADDRESS, PASSWORD, INDUSTRY_TYPE) VALUES(" + values + ")", function (error, results, fields) {
+      if (error) {
+          console.log(error);
+          res.send(JSON.stringify({status: false}));
+          return;
+      }
+      res.send(JSON.stringify({status: true}));
+  });
+}else if (userType === 'Agency') {
+  connection.query("INSERT INTO AGENCY(FIRSTNAME, LASTNAME, COMPANY_TYPE, COMPANY_NAME, REG_NO, VAT_NO, EMAIL, LANDLINE, MOBILE, ADDRESS, PASSWORD, INDUSTRY_TYPE) VALUES(" + values + ")", function (error, results, fields) {
+    if (error) {
+        console.log(error);
+        res.send(JSON.stringify({status: false}));
+        return;
+    }
+    res.send(JSON.stringify({status: true}));
+});
+}else if (userType === 'NetworkOwner') {
+  connection.query("INSERT INTO NETWORKOWNER(FIRSTNAME, LASTNAME, COMPANY_TYPE, COMPANY_NAME, REG_NO, VAT_NO, EMAIL, LANDLINE, MOBILE, ADDRESS, PASSWORD, NETWORKTYPE) VALUES(" + values + ")", function (error, results, fields) {
+    if (error) {
+        console.log(error);
+        res.send(JSON.stringify({status: false}));
+        return;
+    }
+    res.send(JSON.stringify({status: true}));
+});
+}
+else {
+      res.status(400).send({ error: 'Invalid option' });
+    }
+
+// Update database with approved status
+ const query = 'UPDATE REGISTER SET is_approved = 1 WHERE email = ?';
+ connection.query(query, [email], (error, results) => {
+   if (error) {
+    console.log(error);
+    res.send(JSON.stringify({status: false}));
+    return;
+   }
+ });
 })
 
 //app.get('*', (req, res) => {

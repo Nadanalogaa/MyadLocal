@@ -27,7 +27,8 @@ function sort(agencies: Agency[], column: SortColumn, direction: string): Agency
     return agencies;
   } else {
     return [...agencies].sort((a, b) => {
-      const res = compare(a[column], b[column]);
+      //const res = compare(a[column], b[column]);
+      const res = compare(a[column] as string | number, b[column] as string | number);
       return direction === 'asc' ? res : -res;
     });
   }
@@ -35,10 +36,15 @@ function sort(agencies: Agency[], column: SortColumn, direction: string): Agency
 
 function matches(agency: Agency, term: string, pipe: PipeTransform) {
   return agency.firstName.toLowerCase().includes(term.toLowerCase()) ||
-         agency.email.toLowerCase().includes(term.toLowerCase()) ||
-         agency.phone.toLowerCase().includes(term.toLowerCase()) ||
-         agency.company.toLowerCase().includes(term.toLowerCase()) ||
-         agency.address.toLowerCase().includes(term.toLowerCase());
+  agency.lastName.toLowerCase().includes(term.toLowerCase()) ||
+  agency.companyType.toLowerCase().includes(term.toLowerCase()) ||
+  agency.companyName.toLowerCase().includes(term.toLowerCase()) ||
+  agency.regNumber.toLowerCase().includes(term.toLowerCase()) ||
+  agency.vatNumber.toLowerCase().includes(term.toLowerCase()) ||
+  agency.email.toLowerCase().includes(term.toLowerCase()) ||
+  agency.landline.toLowerCase().includes(term.toLowerCase()) ||
+  agency.mobile.toLowerCase().includes(term.toLowerCase()) ||
+  agency.address.toLowerCase().includes(term.toLowerCase());
 }
 
 @Injectable({providedIn: 'root'})

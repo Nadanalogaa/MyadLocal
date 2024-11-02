@@ -21,10 +21,15 @@ export class AgencyComponent {
 
     firstName: string = "";
     lastName: string = "";
+    companyType: string = "";
+    companyName : string = "";
+    regNumber: string = "";
+    vatNumber: string =""; 
     email: string = "";
-    phone: string = "";
-    company: string = "";
+    landline: string = "";
+    mobile: string = "";
     address: string = "";
+    password: string ="";
 
     currentId: number = 0;
     messageHeader:string = "";
@@ -45,10 +50,15 @@ export class AgencyComponent {
     clearFields() {
         this.firstName= "";
         this.lastName = "";
+        this.companyType = "";
+        this.companyName = "";
+        this.regNumber = "";
+        this.vatNumber = "";
         this.email = "";
-        this.phone = "";
-        this.company = "";
+        this.landline = "";
+        this.mobile = "";
         this.address = "";
+        this.password = "";
         this.agencies = [];
 
         this.isError = false;
@@ -107,12 +117,12 @@ export class AgencyComponent {
           //this.errorMessage = "Invalid Email Id";
           //return false;
         //}
-        if(this.phone == "") {
+        if(this.landline== "") {
           this.isError = true;
           this.errorMessage = "Phone is Empty";
           return false;
         }
-        if(this.company == "") {
+        if(this.mobile == "") {
           this.isError = true;
           this.errorMessage = "Company Name is Empty";
           return false;
@@ -127,7 +137,7 @@ export class AgencyComponent {
     }
 
     onCreate(modal: any) {
-        if(!this.isValid(this.firstName, this.lastName, this.email, this.phone, this.company, this.address)) {
+        if(!this.isValid(this.firstName, this.lastName, this.email, this.landline, this.mobile, this.address)) {
             return;
         }
         var formData = new FormData();
@@ -135,8 +145,8 @@ export class AgencyComponent {
         formData.append("firstName", this.firstName);
         formData.append("lastName", this.lastName);
         formData.append("email", this.email);
-        formData.append("phone", this.phone);
-        formData.append("company", this.company);
+        formData.append("landline", this.landline);
+        formData.append("mobile", this.mobile);
         formData.append("address", this.address);
         
         this.http.post<any>('/api/addagency', formData).subscribe(data => {
@@ -169,13 +179,13 @@ export class AgencyComponent {
         this.firstName = agency.firstName;
         this.lastName = agency.lastName;
         this.email = agency.email;
-        this.phone = agency.phone;
-        this.company = agency.company;
+        this.landline = agency.landline;
+        this.mobile = agency.mobile;
         this.address = agency.address;
     }
 
     onSave(modal:any) {
-        if(!this.isValid(this.firstName, this.lastName, this.email, this.phone, this.company, this.address)) {
+        if(!this.isValid(this.firstName, this.lastName, this.email, this.landline, this.mobile, this.address)) {
             return;
         }
 
@@ -184,8 +194,8 @@ export class AgencyComponent {
         formData.append("firstName", this.firstName);
         formData.append("lastName", this.lastName);
         formData.append("email", this.email);
-        formData.append("phone", this.phone);
-        formData.append("company", this.company);
+        formData.append("landline", this.landline);
+        formData.append("mobile", this.mobile);
         formData.append("address", this.address);
         this.http.post<any>('/api/updateagency', formData).subscribe(data => {
             this.messageHeader = "Update Agency";

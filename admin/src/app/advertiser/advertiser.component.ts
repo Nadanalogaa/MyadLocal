@@ -1,11 +1,13 @@
 import { Component, QueryList, TemplateRef, ViewChild, ViewChildren } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { NgbdSortableHeader, SortEvent } from '../shared/directives/soratable.directive';
+import { NgbdSortableAdvertiserHeader, SortAdvertiserEvent } from '../shared/directives/soratableadvertiser.directive';
 import { HttpClient } from '@angular/common/http';
 import { Advertiser } from '../components/tables/table-modal/advertiser.modal';
 import { AdvertiserService } from '../components/tables/table-services/advertiser.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { UtilService } from '../util.service';
+import { SortEvent } from '../shared/directives/soratable.directive';
+// import { NgbdSortableAdvertiserHeader } from '../shared/directives/soratableadvertiser.directive';
 
 @Component({
   selector: 'app-advertiser',
@@ -15,16 +17,21 @@ import { UtilService } from '../util.service';
 export class AdvertiserComponent {
     @ViewChild('messageModal') 
 	  private messageModal!: TemplateRef<any>;
-    @ViewChildren(NgbdSortableHeader) headers!: QueryList<NgbdSortableHeader>;
+    @ViewChildren(NgbdSortableAdvertiserHeader) headers!: QueryList<NgbdSortableAdvertiserHeader>;
     
     advertisers:Advertiser[] = [];
 
     firstName: string = "";
     lastName: string = "";
+    companyType: string = "";
+    companyName : string = "";
+    regNumber: string = "";
+    vatNumber: string =""; 
     email: string = "";
-    phone: string = "";
-    company: string = "";
+    landline: string = "";
+    mobile: string = "";
     address: string = "";
+    password: string ="";
 
     currentId: number = 0;
     messageHeader:string = "";
@@ -45,10 +52,15 @@ export class AdvertiserComponent {
     clearFields() {
         this.firstName= "";
         this.lastName = "";
+        this.companyType = "";
+        this.companyName = "";
+        this.regNumber = "";
+        this.vatNumber = "";
         this.email = "";
-        this.phone = "";
-        this.company = "";
+        this.landline = "";
+        this.mobile = "";
         this.address = "";
+        this.password = "";
         this.advertisers = [];
 
         this.isError = false;
@@ -84,7 +96,7 @@ export class AdvertiserComponent {
         this.modalService.open(content, { centered: true, backdrop: 'static', windowClass: 'modalCusSty' });
     }
 
-    isValid(firstName:string, lastName:string, email:string, phone:string, company:string, address:string): boolean {
+    isValid(firstName:string, lastName:string, email:string, landline:string, mobile:string, address:string): boolean {
         this.isError = false;
 		this.errorMessage = "";
 		if(this.firstName == "") {
@@ -109,12 +121,12 @@ export class AdvertiserComponent {
 			return false;
         }
 
-        if(this.phone == "") {
+        if(this.landline == "") {
 			this.isError = true;
 			this.errorMessage = "Phone is Empty";
 			return false;
 		}
-        if(this.company == "") {
+        if(this.mobile == "") {
 			this.isError = true;
 			this.errorMessage = "Company Name is Empty";
 			return false;
@@ -129,7 +141,7 @@ export class AdvertiserComponent {
     }
 
     onCreate(modal: any) {
-        if(!this.isValid(this.firstName, this.lastName, this.email, this.phone, this.company, this.address)) {
+        if(!this.isValid(this.firstName, this.lastName, this.email, this.landline, this.mobile, this.address)) {
             return;
         }
         var formData = new FormData();
@@ -137,8 +149,8 @@ export class AdvertiserComponent {
         formData.append("firstName", this.firstName);
         formData.append("lastName", this.lastName);
         formData.append("email", this.email);
-        formData.append("phone", this.phone);
-        formData.append("company", this.company);
+        formData.append("landline", this.landline);
+        formData.append("mobile", this.mobile);
         formData.append("address", this.address);
         
         this.http.post<any>('/api/addadvertiser', formData).subscribe(data => {
@@ -170,13 +182,13 @@ export class AdvertiserComponent {
         this.firstName = advertiser.firstName;
         this.lastName = advertiser.lastName;
         this.email = advertiser.email;
-        this.phone = advertiser.phone;
-        this.company = advertiser.company;
+        // this.phone = advertiser.phone;
+        // this.company = advertiser.company;
         this.address = advertiser.address;
     }
 
     onSave(modal:any) {
-        if(!this.isValid(this.firstName, this.lastName, this.email, this.phone, this.company, this.address)) {
+        if(!this.isValid(this.firstName, this.lastName, this.email, this.landline, this.mobile, this.address)) {
             return;
         }
 
@@ -185,8 +197,8 @@ export class AdvertiserComponent {
 		formData.append("firstName", this.firstName);
         formData.append("lastName", this.lastName);
         formData.append("email", this.email);
-        formData.append("phone", this.phone);
-        formData.append("company", this.company);
+        formData.append("landline", this.landline);
+        formData.append("mobile", this.mobile);
         formData.append("address", this.address);
 		this.http.post<any>('/api/updateadvertiser', formData).subscribe(data => {
 			this.messageHeader = "Update Advertiser";

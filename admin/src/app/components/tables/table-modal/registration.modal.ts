@@ -11,4 +11,5 @@ export interface Registration {
   landline: string;
   mobile: string;
   address: string;
+ is_Approved :string;
 }

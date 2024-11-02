@@ -10,7 +10,7 @@
             <span class="ml-3" *ngIf="service.loading$ | async"><span class="spinner-border spinner-border-sm"></span></span>
         </div>
         <div class="md-col-6">
-            <button class="demo-button btn btn-primary me-2" (click)="clearFields(); openCenter(addModal)"> Create Advertiser </button>
+            <!-- <button class="demo-button btn btn-primary me-2" (click)="clearFields(); openCenter(addModal)"> Create Advertiser </button> -->
         </div>
     </div>
     
@@ -20,10 +20,16 @@
             <tr>
                 <th scope="col">S.No</th>
                 <th scope="col" sortable="firstName" (sort)="onSort($event)">First Name</th>
+                <th scope="col" sortable="lastName" (sort)="onSort($event)">Last Name</th>
+                <th scope="col" sortable="CompanyType" (sort)="onSort($event)">Company Type</th>
+                 <th scope="col" sortable="CompanyName" (sort)="onSort($event)">Company Name</th>
+                 <th scope="col" sortable="regNumber" (sort)="onSort($event)">Registration Number</th>
+                 <th scope="col" sortable="vatNumber" (sort)="onSort($event)">VAT Number</th>
                 <th scope="col" sortable="email" (sort)="onSort($event)">E-Mail</th>
-                <th scope="col" sortable="phone" (sort)="onSort($event)">Phone</th>
-                <th scope="col" sortable="company" (sort)="onSort($event)">Company</th>
+                <th scope="col" sortable="landline" (sort)="onSort($event)">Landline Numer </th>
+                <th scope="col" sortable="mobile" (sort)="onSort($event)">mobile Number</th>
                 <th scope="col" sortable="address" (sort)="onSort($event)">Address</th>
+                <th scope="col" sortable="password" (sort)="onSort($event)">Password</th>
                 <th scope="col">Action</th>
             </tr>
         </thead>
@@ -31,11 +37,17 @@
             <tr *ngFor="let advertiser of service.advertisers$ | async; track item; let i = index;">
                 <th scope="row">{{ advertiser.id }}</th>
                 <td><ngb-highlight [result]="advertiser.firstName" [term]="service.searchTerm"></ngb-highlight></td>
+                <td><ngb-highlight [result]="advertiser.lastName" [term]="service.searchTerm"></ngb-highlight></td>
+                <td><ngb-highlight [result]="advertiser.companyType" [term]="service.searchTerm"></ngb-highlight></td>
+                <td><ngb-highlight [result]="advertiser.companyName" [term]="service.searchTerm"></ngb-highlight></td>
+                <td><ngb-highlight [result]="advertiser.regNumber" [term]="service.searchTerm"></ngb-highlight></td>
+                <td><ngb-highlight [result]="advertiser.vatNumber" [term]="service.searchTerm"></ngb-highlight></td>
                 <td><ngb-highlight [result]="advertiser.email" [term]="service.searchTerm"></ngb-highlight></td>
-                <td><ngb-highlight [result]="advertiser.phone" [term]="service.searchTerm"></ngb-highlight></td>
-                <td><ngb-highlight [result]="advertiser.company" [term]="service.searchTerm"></ngb-highlight></td>
+                <td><ngb-highlight [result]="advertiser.landline" [term]="service.searchTerm"></ngb-highlight></td>
+                <td><ngb-highlight [result]="advertiser.mobile" [term]="service.searchTerm"></ngb-highlight></td>
                 <td><ngb-highlight [result]="advertiser.address" [term]="service.searchTerm"></ngb-highlight></td>
-                <td>
+                <td><ngb-highlight [result]="advertiser.password" [term]="service.searchTerm"></ngb-highlight></td>
+                <!-- <td>
                     <a href="javascript:void(0)" class="btn btn-success btn-sm br-5 me-2" (click)="onEdit(advertiser.id); openCenter(editModal)">
                         <i>
                             <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 0 24 24" width="16" class="table-edit">
@@ -51,7 +63,7 @@
                             </svg>
                         </i>
                     </a>
-                </td>
+                </td> -->
             </tr>
         </tbody>
     </table>
@@ -67,7 +79,7 @@
     </div>
     
     <!-- Add Modal -->
-    <ng-template #addModal let-modal>
+    <!-- <ng-template #addModal let-modal>
         <div class="modal-header">
           <h6 class="modal-title">Create Advertiser</h6>
           <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
@@ -118,10 +130,10 @@
                 </div>  
             </form>
         </div>
-    </ng-template>
+    </ng-template> -->
 
     <!-- Edit Modal -->
-    <ng-template #editModal let-modal>
+    <!-- <ng-template #editModal let-modal>
         <div class="modal-header">
           <h6 class="modal-title">Edit Advertiser</h6>
           <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
@@ -172,7 +184,7 @@
                 </div>  
             </form>
         </div>
-    </ng-template>
+    </ng-template> -->
 
     <!-- Confirm Modal -->
     <ng-template #confirmModal let-modal>
