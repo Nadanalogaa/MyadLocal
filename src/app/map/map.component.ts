@@ -1,40 +1,86 @@
-import { Component } from '@angular/core';
-
-interface Marker {
-  position: google.maps.LatLngLiteral;
-  screenId: string;
-  networkOwner: string;
-}
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { GoogleMap } from '@angular/google-maps';
+import { MarkerService, Marker } from '../shared/services/marker.service';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-map',
   templateUrl: './map.component.html',
   styleUrls: ['./map.component.scss']
 })
-export class MapComponent {
+export class MapComponent implements OnInit {
   center: google.maps.LatLngLiteral = { lat: 55.3781, lng: -3.4360 };
   zoom = 5;
-
-  markers: Marker[] = [
-    { position: { lat: 51.5074, lng: -0.1278 }, screenId: 'Screen 1', networkOwner: this.getRandomNetworkOwner() },
-    { position: { lat: 52.4862, lng: -1.8904 }, screenId: 'Screen 2', networkOwner: this.getRandomNetworkOwner() },
-    { position: { lat: 53.4808, lng: -2.2426 }, screenId: 'Screen 3', networkOwner: this.getRandomNetworkOwner() },
-    { position: { lat: 55.9533, lng: -3.1883 }, screenId: 'Screen 4', networkOwner: this.getRandomNetworkOwner() },
-    { position: { lat: 54.9784, lng: -1.6174 }, screenId: 'Screen 5', networkOwner: this.getRandomNetworkOwner() },
-    { position: { lat: 50.8225, lng: -0.1372 }, screenId: 'Screen 6', networkOwner: this.getRandomNetworkOwner() },
-    { position: { lat: 51.4545, lng: -2.5879 }, screenId: 'Screen 7', networkOwner: this.getRandomNetworkOwner() },
-    { position: { lat: 51.6032, lng: -0.2066 }, screenId: 'Screen 8', networkOwner: this.getRandomNetworkOwner() },
-    { position: { lat: 53.4084, lng: -2.9916 }, screenId: 'Screen 9', networkOwner: this.getRandomNetworkOwner() },
-    { position: { lat: 51.7520, lng: -1.2577 }, screenId: 'Screen 10', networkOwner: this.getRandomNetworkOwner() }
-  ];
-
+  displayedMarkers: Marker[] = [];
+  circle: google.maps.Circle | undefined;
   tooltipVisible = false;
   tooltipPosition = { x: 0, y: 0 };
   tooltipData: Marker = { position: { lat: 0, lng: 0 }, screenId: '', networkOwner: '' };
+  rangeInMiles: number = 0;
+  campaignName:string = "";
+  range: FormGroup;
 
-  private getRandomNetworkOwner(): string {
-    const owners = ['Owner 1', 'Owner 2', 'Owner 3'];
-    return owners[Math.floor(Math.random() * owners.length)];
+  constructor(private markerService: MarkerService, private fb: FormBuilder, private cd: ChangeDetectorRef) {
+    this.range = this.fb.group({
+      start: ['', Validators.required],
+      end: ['', Validators.required],
+    });
+  }
+  ngOnInit(): void {
+    this.displayedMarkers = [{
+      position: this.center,
+      screenId: 'Center Location',
+      networkOwner: 'Central Owner'
+    }];
+  }
+
+  onRangeChange(map: GoogleMap): void {
+    if (this.circle) {
+      this.circle.setMap(null);
+    }
+
+    this.circle = new google.maps.Circle({
+      strokeColor: '#FF0000',
+      strokeOpacity: 0.8,
+      strokeWeight: 2,
+      fillColor: '#FF0000',
+      fillOpacity: 0.35,
+      map: map.googleMap,
+      center: this.center,
+      radius: this.rangeInMiles * 1609.34
+    });
+
+    this.displayedMarkers = [{
+      position: this.center,
+      screenId: 'Center Location',
+      networkOwner: 'Central Owner'
+    }];
+
+    this.markerService.getMarkers().subscribe(
+      markers => {
+        markers.forEach(marker => {
+          const distance = this.calculateDistance(this.center.lat, this.center.lng, marker.position.lat, marker.position.lng);
+          if (distance <= this.rangeInMiles) {
+            this.displayedMarkers.push(marker); 
+          }
+        });
+      }
+    );
+  }
+
+  private calculateDistance(lat1: number, lon1: number, lat2: number, lon2: number): number {
+    const R = 3958.8; 
+    const dLat = this.degreesToRadians(lat2 - lat1);
+    const dLon = this.degreesToRadians(lon2 - lon1);
+    const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+              Math.cos(this.degreesToRadians(lat1)) * Math.cos(this.degreesToRadians(lat2)) *
+              Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    return R * c; 
+  }
+
+  private degreesToRadians(degrees: number): number {
+    return degrees * (Math.PI / 180);
   }
 
   getMarkerTitle(marker: Marker): string {

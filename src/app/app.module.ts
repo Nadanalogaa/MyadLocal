@@ -27,6 +27,10 @@ import { CampaignsComponent } from './campaigns/campaigns.component';
 import { GoogleMapsModule } from '@angular/google-maps';
 import { MapComponent } from './map/map.component';
 import { HomepageComponent } from './homepage/homepage.component';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 
 @NgModule({
   declarations: [
@@ -54,7 +58,11 @@ import { HomepageComponent } from './homepage/homepage.component';
     HttpClientModule,
     NgSelectModule,
     BrowserModule,
-   GoogleMapsModule
+   GoogleMapsModule,
+   MatDatepickerModule,
+   MatNativeDateModule,
+   MatFormFieldModule,
+   MatInputModule,
   ],
   providers: [ColorPickerService,
               DecimalPipe,
