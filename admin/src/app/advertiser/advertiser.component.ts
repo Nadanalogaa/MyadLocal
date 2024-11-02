@@ -141,16 +141,22 @@ export class AdvertiserComponent {
     }
 
     onCreate(modal: any) {
+
         if(!this.isValid(this.firstName, this.lastName, this.email, this.landline, this.mobile, this.address)) {
+
             return;
         }
         var formData = new FormData();
         
         formData.append("firstName", this.firstName);
         formData.append("lastName", this.lastName);
+        // formData.append("regNumber", this.regNumber);
+        // formData.append("vatNumber", this.vatNumber);
         formData.append("email", this.email);
+
         formData.append("landline", this.landline);
         formData.append("mobile", this.mobile);
+
         formData.append("address", this.address);
         
         this.http.post<any>('/api/addadvertiser', formData).subscribe(data => {
