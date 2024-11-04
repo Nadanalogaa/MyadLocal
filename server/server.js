@@ -149,13 +149,17 @@ app.get('/api/advertiser', async (req, res) => {
 app.post('/api/addadvertiser', upload.single('file'), async (req, res) => {
   var firstName = req.body.firstName;
   var lastName = req.body.lastName;
+  var companyType =req.body.companyType;
+  var companyName = req.body.companyName;
+  var regNumber = req.body.regNumber;
+  var vatNumber = req.body.vatNumber;
   var email = req.body.email;
-  var phone = req.body.phone;
-  var company = req.body.company;
+  var landline = req.body.landline;
+  var mobile = req.body.mobile;
   var address = req.body.address;
 
-  var values = "'" + firstName + "','" + lastName + "','" + email + "','" + phone + "','" + company + "','" + address + "', 1";
-  connection.query("INSERT INTO ADVERTISER(FIRSTNAME, LASTNAME, EMAIL, PHONE, COMPANY, ADDRESS, INDUSTRY_TYPE) VALUES(" + values + ")", function (error, results, fields) {
+  var values = "'" + firstName + "','" + lastName + "','"  + companyType + "','" + companyName + "','"  + regNumber + "','" + vatNumber + "','"  + email + "','" + landline + "','" + mobile + "','" + address + "', 1";
+  connection.query("INSERT INTO ADVERTISER(FIRSTNAME, LASTNAME, COMPANY_TYPE, COMPANY_NAME, REG_NO, VAT_NO, EMAIL, LANDLINE, MOBILE, ADDRESS, INDUSTRY_TYPE) VALUES(" + values + ")", function (error, results, fields) {
       if (error) {
           console.log(error);
           res.send(JSON.stringify({status: false}));
@@ -170,13 +174,17 @@ app.post('/api/updateadvertiser', upload.single('file'), async (req, res) => {
   var id = parseInt(req.body.id);
   var firstName = req.body.firstName;
   var lastName = req.body.lastName;
+  var companyType =req.body.companyType;
+  var companyName = req.body.companyName;
+  var regNumber = req.body.regNumber;
+  var vatNumber = req.body.vatNumber;
   var email = req.body.email;
-  var phone = req.body.phone;
-  var company = req.body.company;
+  var landline = req.body.landline;
+  var mobile = req.body.mobile;
   var address = req.body.address;
   
-  var query = "UPDATE ADVERTISER SET FIRSTNAME='" + firstName + "', LASTNAME='" + lastName + "', EMAIL='" + email + 
-                   "', PHONE='" + phone  + "', COMPANY='" + company + "', ADDRESS='" + address + "' WHERE ID=" + id;
+  var query = "UPDATE ADVERTISER SET FIRSTNAME='" + firstName + "', LASTNAME='" + lastName + "', COMPANY_TYPE='" + companyType + "', COMPANY_NAME='" + companyName + "', REG_NO='" + regNumber + "', VAT_NO='" + vatNumber + "', EMAIL='" + email + 
+                   "', LANDLINE='" + landline  + "', MOBILE='" + mobile + "', ADDRESS='" + address + "' WHERE ID=" + id;
   connection.query(query, function (error, results, fields) {
       if (error) {
           console.log(error);
@@ -293,13 +301,17 @@ app.get('/api/agency', async (req, res) => {
 app.post('/api/addagency', upload.single('file'), async (req, res) => {
   var firstName = req.body.firstName;
   var lastName = req.body.lastName;
+  var companyType =req.body.companyType;
+  var companyName = req.body.companyName;
+  var regNumber = req.body.regNumber;
+  var vatNumber = req.body.vatNumber;
   var email = req.body.email;
-  var phone = req.body.phone;
-  var company = req.body.company;
+  var landline = req.body.landline;
+  var mobile = req.body.mobile;
   var address = req.body.address;
 
-  var values = "'" + firstName + "','" + lastName + "','" + email + "','" + phone + "','" + company + "','" + address + "', 1";
-  connection.query("INSERT INTO AGENCY(FIRSTNAME, LASTNAME, EMAIL, PHONE, COMPANY, ADDRESS, INDUSTRY_TYPE) VALUES(" + values + ")", function (error, results, fields) {
+  var values = "'" + firstName + "','" + lastName + "','"  + companyType + "','" + companyName + "','"  + regNumber + "','" + vatNumber + "','" + email + "','" + landline + "','" + mobile + "','" + address + "', 1";
+  connection.query("INSERT INTO AGENCY(FIRSTNAME, LASTNAME, COMPANY_TYPE, COMPANY_NAME, REG_NO, VAT_NO, EMAIL, LANDLINE, MOBILE, ADDRESS, INDUSTRY_TYPE) VALUES(" + values + ")", function (error, results, fields) {
       if (error) {
           console.log(error);
           res.send(JSON.stringify({status: false}));
@@ -314,13 +326,17 @@ app.post('/api/updateagency', upload.single('file'), async (req, res) => {
   var id = parseInt(req.body.id);
   var firstName = req.body.firstName;
   var lastName = req.body.lastName;
+ var companyType =req.body.companyType;
+  var companyName = req.body.companyName;
+  var regNumber = req.body.regNumber;
+  var vatNumber = req.body.vatNumber;
   var email = req.body.email;
-  var phone = req.body.phone;
-  var company = req.body.company;
+  var landline = req.body.landline;
+  var mobile = req.body.mobile;
   var address = req.body.address;
   
-  var query = "UPDATE AGENCY SET FIRSTNAME='" + firstName + "', LASTNAME='" + lastName + "', EMAIL='" + email + 
-                   "', PHONE='" + phone  + "', COMPANY='" + company + "', ADDRESS='" + address + "' WHERE ID=" + id;
+  var query = "UPDATE AGENCY SET FIRSTNAME='" + firstName + "', LASTNAME='" + lastName + "', COMPANY_TYPE='" + companyType + "', COMPANY_NAME='" + companyName + "', REG_NO='" + regNumber + "', VAT_NO='" + vatNumber + "', EMAIL='" + email + 
+                   "', LANDLINE ='" + landline  + "', MOBILE='" + mobile + "', ADDRESS='" + address + "' WHERE ID=" + id;
   connection.query(query, function (error, results, fields) {
       if (error) {
           console.log(error);
@@ -363,13 +379,17 @@ app.get('/api/networkowner', async (req, res) => {
 app.post('/api/addnetworkowner', upload.single('file'), async (req, res) => {
   var firstName = req.body.firstName;
   var lastName = req.body.lastName;
+  var companyType =req.body.companyType;
+  var companyName = req.body.companyName;
+  var regNumber = req.body.regNumber;
+  var vatNumber = req.body.vatNumber;
   var email = req.body.email;
-  var phone = req.body.phone;
-  var company = req.body.company;
+  var landline = req.body.landline;
+  var mobile = req.body.mobile;
   var address = req.body.address;
 
-  var values = "'" + firstName + "','" + lastName + "','" + email + "','" + phone + "','" + company + "','" + address + "', 1";
-  connection.query("INSERT INTO NETWORKOWNER(FIRSTNAME, LASTNAME, EMAIL, PHONE, COMPANY, ADDRESS, NETWORKTYPE) VALUES(" + values + ")", function (error, results, fields) {
+  var values = "'" + firstName + "','" + lastName + "','"  + companyType + "','" + companyName + "','"  + regNumber + "','" + vatNumber + "','" + email + "','" + landline + "','" + mobile + "','" + address + "', 1";
+  connection.query("INSERT INTO NETWORKOWNER(FIRSTNAME, LASTNAME, COMPANY_TYPE, COMPANY_NAME, REG_NO, VAT_NO, EMAIL, LANDLINE, MOBILE, ADDRESS, NETWORKTYPE) VALUES(" + values + ")", function (error, results, fields) {
       if (error) {
           console.log(error);
           res.send(JSON.stringify({status: false}));
@@ -384,13 +404,17 @@ app.post('/api/updatenetworkowner', upload.single('file'), async (req, res) => {
   var id = parseInt(req.body.id);
   var firstName = req.body.firstName;
   var lastName = req.body.lastName;
+  var companyType =req.body.companyType;
+  var companyName = req.body.companyName;
+  var regNumber = req.body.regNumber;
+  var vatNumber = req.body.vatNumber;
   var email = req.body.email;
-  var phone = req.body.phone;
-  var company = req.body.company;
+  var landline = req.body.landline;
+  var mobile = req.body.mobile;
   var address = req.body.address;
   
-  var query = "UPDATE NETWORKOWNER SET FIRSTNAME='" + firstName + "', LASTNAME='" + lastName + "', EMAIL='" + email + 
-                   "', PHONE='" + phone  + "', COMPANY='" + company + "', ADDRESS='" + address + "' WHERE ID=" + id;
+  var query = "UPDATE NETWORKOWNER SET FIRSTNAME='" + firstName + "', LASTNAME='" + lastName + "', COMPANY_TYPE='" + companyType + "', COMPANY_NAME='" + companyName + "', REG_NO='" + regNumber + "', VAT_NO='" + vatNumber + "', EMAIL='" + email + 
+                   "', LANDLINE ='" + landline  + "', MOBILE ='" + mobile + "', ADDRESS='" + address + "' WHERE ID=" + id;
   connection.query(query, function (error, results, fields) {
       if (error) {
           console.log(error);
@@ -653,11 +677,11 @@ else {
       res.status(400).send({ error: 'Invalid option' });
     }
 
-// Update database with approved status
+// Update REGISTER with approved status
  const query = 'UPDATE REGISTER SET is_approved = 1 WHERE email = ?';
  connection.query(query, [email], (error, results) => {
    if (error) {
-    console.log(error);
+    // console.log(error);
     res.send(JSON.stringify({status: false}));
     return;
    }

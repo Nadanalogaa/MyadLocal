@@ -5,7 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NetworkOwnerService } from '../components/tables/table-services/networkowner.service';
 import { NetworkOwner } from '../components/tables/table-modal/networkowner.modal';
-//import { UtilService } from '../util.service';
+import { UtilService } from '../util.service';
 
 @Component({
   selector: 'app-networkowner',
@@ -38,7 +38,7 @@ export class NetworkOwnerComponent {
     isError:boolean = false;
 	  errorMessage:string = "";
 
-    constructor(private http: HttpClient, public service: NetworkOwnerService,
+    constructor(private http: HttpClient, public service: NetworkOwnerService, private utilService: UtilService,
                 private modalService: NgbModal) {
     }
 
@@ -94,7 +94,7 @@ export class NetworkOwnerComponent {
         this.modalService.open(content, { centered: true, backdrop: 'static', windowClass: 'modalCusSty' });
     }
 
-    isValid(firstName:string, lastName:string, email:string, landline:string, mobile:string, address:string): boolean {
+    isValid(firstName:string, lastName:string, companyType:string, companyName:string, regNumber:string, vatNumber:string,  email:string, landline:string, mobile:string, address:string): boolean {
         this.isError = false;
         this.errorMessage = "";
         if(this.firstName == "") {
@@ -107,24 +107,44 @@ export class NetworkOwnerComponent {
           this.errorMessage = "Last Name is Empty";
           return false;
         }
+        if(this.companyType == "") {
+			this.isError = true;
+			this.errorMessage = "Company Type is Empty";
+			return false;
+		}
+        if(this.companyName == "") {
+			this.isError = true;
+			this.errorMessage = "Company Name is Empty";
+			return false;
+		}
+        if(this.regNumber == "") {
+			this.isError = true;
+			this.errorMessage = "Registration Number is Empty";
+			return false;
+		}
+        if(this.vatNumber == "") {
+			this.isError = true;
+			this.errorMessage = "VAT Number is Empty";
+			return false;
+		}
         if(this.email == "") {
           this.isError = true;
           this.errorMessage = "Email is Empty";
           return false;
         }
-        //if(!this.utilService.validateEmail(this.email)) {
-          //this.isError = true;
-          //this.errorMessage = "Invalid Email Id";
-          //return false;
-        //}
+        if(!this.utilService.validateEmail(this.email)) {
+          this.isError = true;
+          this.errorMessage = "Invalid Email Id";
+          return false;
+        }
         if(this.landline == "") {
           this.isError = true;
-          this.errorMessage = "Phone is Empty";
+          this.errorMessage = "Landline Number is Empty";
           return false;
         }
         if(this.mobile == "") {
           this.isError = true;
-          this.errorMessage = "Company Name is Empty";
+          this.errorMessage = "Mobile Number is Empty";
           return false;
         }
         if(this.address == "") {
@@ -137,13 +157,17 @@ export class NetworkOwnerComponent {
     }
 
     onCreate(modal: any) {
-        if(!this.isValid(this.firstName, this.lastName, this.email, this.landline, this.mobile, this.address)) {
+        if(!this.isValid(this.firstName, this.lastName, this.companyType, this.companyName, this.regNumber, this.vatNumber, this.email, this.landline, this.mobile, this.address)) {
             return;
         }
         var formData = new FormData();
         
         formData.append("firstName", this.firstName);
         formData.append("lastName", this.lastName);
+        formData.append("companyType", this.companyType);
+        formData.append("companyName", this.companyName);
+        formData.append("regNumber", this.regNumber);
+        formData.append("vatNumber", this.vatNumber);
         formData.append("email", this.email);
         formData.append("landline", this.landline);
         formData.append("mobile", this.mobile);
@@ -184,7 +208,7 @@ export class NetworkOwnerComponent {
     }
 
     onSave(modal:any) {
-        if(!this.isValid(this.firstName, this.lastName, this.email, this.landline, this.mobile, this.address)) {
+        if(!this.isValid(this.firstName, this.lastName, this.companyType, this.companyName, this.regNumber, this.vatNumber, this.email, this.landline, this.mobile, this.address)) {
             return;
         }
 
@@ -192,10 +216,15 @@ export class NetworkOwnerComponent {
         formData.append("id", String(this.currentId));
         formData.append("firstName", this.firstName);
         formData.append("lastName", this.lastName);
+        formData.append("companyType", this.companyType);
+        formData.append("companyName", this.companyName);
+        formData.append("regNumber", this.regNumber);
+        formData.append("vatNumber", this.vatNumber);
         formData.append("email", this.email);
-        formData.append("phone", this.landline);
-        formData.append("company", this.mobile);
+        formData.append("landline", this.landline);
+        formData.append("mobile", this.mobile);
         formData.append("address", this.address);
+        
         this.http.post<any>('/api/updatenetworkowner', formData).subscribe(data => {
             this.messageHeader = "Update Network Owner";
             this.message = "Network Owner has been updated succesfully.";

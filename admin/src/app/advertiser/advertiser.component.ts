@@ -96,7 +96,7 @@ export class AdvertiserComponent {
         this.modalService.open(content, { centered: true, backdrop: 'static', windowClass: 'modalCusSty' });
     }
 
-    isValid(firstName:string, lastName:string, email:string, landline:string, mobile:string, address:string): boolean {
+    isValid(firstName:string, lastName:string, companyType:string, companyName:string, regNumber:string, vatNumber:string, email:string, landline:string, mobile:string, address:string): boolean {
         this.isError = false;
 		this.errorMessage = "";
 		if(this.firstName == "") {
@@ -107,6 +107,26 @@ export class AdvertiserComponent {
         if(this.lastName == "") {
 			this.isError = true;
 			this.errorMessage = "Last Name is Empty";
+			return false;
+		}
+        if(this.companyType == "") {
+			this.isError = true;
+			this.errorMessage = "Company Type is Empty";
+			return false;
+		}
+        if(this.companyName == "") {
+			this.isError = true;
+			this.errorMessage = "Company Name is Empty";
+			return false;
+		}
+        if(this.regNumber == "") {
+			this.isError = true;
+			this.errorMessage = "Registration Number is Empty";
+			return false;
+		}
+        if(this.vatNumber == "") {
+			this.isError = true;
+			this.errorMessage = "VAT Number is Empty";
 			return false;
 		}
         if(this.email == "") {
@@ -123,12 +143,12 @@ export class AdvertiserComponent {
 
         if(this.landline == "") {
 			this.isError = true;
-			this.errorMessage = "Phone is Empty";
+			this.errorMessage = "Landline Number is Empty";
 			return false;
 		}
         if(this.mobile == "") {
 			this.isError = true;
-			this.errorMessage = "Company Name is Empty";
+			this.errorMessage = "Mobile Number is Empty";
 			return false;
 		}
         if(this.address == "") {
@@ -142,7 +162,7 @@ export class AdvertiserComponent {
 
     onCreate(modal: any) {
 
-        if(!this.isValid(this.firstName, this.lastName, this.email, this.landline, this.mobile, this.address)) {
+        if(!this.isValid(this.firstName, this.lastName, this.companyType, this.companyName, this.regNumber, this.vatNumber, this.email, this.landline, this.mobile, this.address)) {
 
             return;
         }
@@ -150,13 +170,13 @@ export class AdvertiserComponent {
         
         formData.append("firstName", this.firstName);
         formData.append("lastName", this.lastName);
-        // formData.append("regNumber", this.regNumber);
-        // formData.append("vatNumber", this.vatNumber);
+        formData.append("companyType", this.companyType);
+        formData.append("companyName", this.companyName);
+        formData.append("regNumber", this.regNumber);
+        formData.append("vatNumber", this.vatNumber);
         formData.append("email", this.email);
-
         formData.append("landline", this.landline);
         formData.append("mobile", this.mobile);
-
         formData.append("address", this.address);
         
         this.http.post<any>('/api/addadvertiser', formData).subscribe(data => {
@@ -187,14 +207,18 @@ export class AdvertiserComponent {
         this.currentId = advertiser.id;
         this.firstName = advertiser.firstName;
         this.lastName = advertiser.lastName;
+        this.companyType = advertiser.companyType;
+        this.companyName= advertiser.companyName;
+        this.regNumber = advertiser.regNumber;
+        this.vatNumber = advertiser.vatNumber;
         this.email = advertiser.email;
-        // this.phone = advertiser.phone;
-        // this.company = advertiser.company;
+        this.landline = advertiser.landline;
+        this.mobile = advertiser.mobile;
         this.address = advertiser.address;
     }
 
     onSave(modal:any) {
-        if(!this.isValid(this.firstName, this.lastName, this.email, this.landline, this.mobile, this.address)) {
+        if(!this.isValid(this.firstName, this.lastName, this.companyType, this.companyName, this.regNumber, this.vatNumber, this.email, this.landline, this.mobile, this.address)) {
             return;
         }
 
@@ -202,10 +226,15 @@ export class AdvertiserComponent {
 		formData.append("id", String(this.currentId));
 		formData.append("firstName", this.firstName);
         formData.append("lastName", this.lastName);
+        formData.append("companyType", this.companyType);
+        formData.append("companyName", this.companyName);
+        formData.append("regNumber", this.regNumber);
+        formData.append("vatNumber", this.vatNumber);
         formData.append("email", this.email);
         formData.append("landline", this.landline);
         formData.append("mobile", this.mobile);
         formData.append("address", this.address);
+
 		this.http.post<any>('/api/updateadvertiser', formData).subscribe(data => {
 			this.messageHeader = "Update Advertiser";
 			this.message = "Advertiser has been updated succesfully.";

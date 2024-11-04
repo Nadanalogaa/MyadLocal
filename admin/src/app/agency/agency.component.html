@@ -10,7 +10,7 @@
             <span class="ml-3" *ngIf="service.loading$ | async"><span class="spinner-border spinner-border-sm"></span></span>
         </div>
         <div class="md-col-6">
-            <!-- <button class="demo-button btn btn-primary me-2" (click)="clearFields(); openCenter(addModal)"> Create Agency </button> -->
+            <button class="demo-button btn btn-primary me-2" (click)="clearFields(); openCenter(addModal)"> Create Agency </button>
         </div>
     </div>
     
@@ -47,7 +47,7 @@
                 <td><ngb-highlight [result]="agency.mobile" [term]="service.searchTerm"></ngb-highlight></td>
                 <td><ngb-highlight [result]="agency.address" [term]="service.searchTerm"></ngb-highlight></td>
                 <td><ngb-highlight [result]="agency.password" [term]="service.searchTerm"></ngb-highlight></td>
-                <!-- <td>
+                <td>
                     <a href="javascript:void(0)" class="btn btn-success btn-sm br-5 me-2" (click)="onEdit(agency.id); openCenter(editModal)">
                         <i>
                             <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 0 24 24" width="16" class="table-edit">
@@ -63,7 +63,7 @@
                             </svg>
                         </i>
                     </a>
-                </td> -->
+                </td>
             </tr>
         </tbody>
     </table>
@@ -79,7 +79,7 @@
     </div>
     
     <!-- Add Modal -->
-    <!-- <ng-template #addModal let-modal>
+    <ng-template #addModal let-modal>
         <div class="modal-header">
           <h6 class="modal-title">Create Agency</h6>
           <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
@@ -99,19 +99,46 @@
                     </div>
               </div>
               <div class="row">
+                <div class="mb-3 col-md-6">
+                    <label class="text-black font-w500">Company Type</label>
+                    <select class="form-select " [(ngModel)]="companyType" [ngModelOptions]="{standalone: true}" >
+                      <option value="" default selected>Select </option> 
+                      <option value="private_company_ltd">Private Company Ltd</option> 
+                      <option value="sold_trader" >Sold Trader</option> 
+                      <option value="public_company_ltd" >Public Company Ltd (PCL)</option> 
+                      <option value="limited_liability_partnership">Limited Liability Partnership (LLP)</option> 
+                      <option value="industry_type">Industry Type</option> 
+                    </select>
+                </div>
+                <div class="mb-3 col-md-6">
+                    <label class="text-black font-w500">Company Name</label>
+                    <input type="text" class="form-control" [(ngModel)]="companyName" [ngModelOptions]="{standalone: true}">
+                </div>
+            </div>
+            <div class="row">
+                <div class="mb-3 col-md-6">
+                    <label class="text-black font-w500">Registration Number</label>
+                    <input type="text" class="form-control" [(ngModel)]="regNumber" [ngModelOptions]="{standalone: true}">
+                </div>
+                <div class="mb-3 col-md-6">
+                    <label class="text-black font-w500">VAT Number</label>
+                    <input type="text" class="form-control" [(ngModel)]="vatNumber" [ngModelOptions]="{standalone: true}">
+                </div>
+            </div>
+              <div class="row">
                     <div class="mb-3 col-md-6">
                         <label class="text-black font-w500">E-Mail</label>
                         <input type="text" class="form-control" [(ngModel)]="email" [ngModelOptions]="{standalone: true}">
                     </div>
                     <div class="mb-3 col-md-6">
-                        <label class="text-black font-w500">Phone</label>
-                        <input type="text" class="form-control" [(ngModel)]="phone" [ngModelOptions]="{standalone: true}">
+                        <label class="text-black font-w500">Landline</label>
+                        <input type="text" class="form-control" [(ngModel)]="landline" [ngModelOptions]="{standalone: true}">
                     </div>
                 </div>
                 <div class="row">
                     <div class="mb-3 col-md-6">
-                        <label class="text-black font-w500">Company</label>
-                        <input type="text" class="form-control" [(ngModel)]="company" [ngModelOptions]="{standalone: true}">
+                        <label class="text-black font-w500">Mobile</label>
+                        <input type="text" class="form-control" [(ngModel)]="mobile" [ngModelOptions]="{standalone: true}">
                     </div>
                     <div class="mb-3 col-md-6">
                         <label class="text-black font-w500">Address</label>
@@ -130,10 +157,10 @@
                 </div>  
             </form>
         </div>
-    </ng-template> -->
+    </ng-template>
 
     <!-- Edit Modal -->
-    <!-- <ng-template #editModal let-modal>
+    <ng-template #editModal let-modal>
         <div class="modal-header">
           <h6 class="modal-title">Edit Agency</h6>
           <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
@@ -153,19 +180,46 @@
                     </div>
               </div>
               <div class="row">
+                <div class="mb-3 col-md-6">
+                    <label class="text-black font-w500">Company Type</label>
+                    <select class="form-select " [(ngModel)]="companyType" [ngModelOptions]="{standalone: true}" >
+                      <option value="" default selected>Select </option> 
+                      <option value="private_company_ltd">Private Company Ltd</option> 
+                      <option value="sold_trader" >Sold Trader</option> 
+                      <option value="public_company_ltd" >Public Company Ltd (PCL)</option> 
+                      <option value="limited_liability_partnership">Limited Liability Partnership (LLP)</option> 
+                      <option value="industry_type">Industry Type</option> 
+                    </select>
+                </div>
+                <div class="mb-3 col-md-6">
+                    <label class="text-black font-w500">Company Name</label>
+                    <input type="text" class="form-control" [(ngModel)]="companyName" [ngModelOptions]="{standalone: true}">
+                </div>
+            </div>
+            <div class="row">
+                <div class="mb-3 col-md-6">
+                    <label class="text-black font-w500">Registration Number</label>
+                    <input type="text" class="form-control" [(ngModel)]="regNumber" [ngModelOptions]="{standalone: true}">
+                </div>
+                <div class="mb-3 col-md-6">
+                    <label class="text-black font-w500">VAT Number</label>
+                    <input type="text" class="form-control" [(ngModel)]="vatNumber" [ngModelOptions]="{standalone: true}">
+                </div>
+            </div>
+              <div class="row">
                     <div class="mb-3 col-md-6">
                         <label class="text-black font-w500">E-Mail</label>
                         <input type="text" class="form-control" [(ngModel)]="email" [ngModelOptions]="{standalone: true}">
                     </div>
                     <div class="mb-3 col-md-6">
-                        <label class="text-black font-w500">Phone</label>
-                        <input type="text" class="form-control" [(ngModel)]="phone" [ngModelOptions]="{standalone: true}">
+                        <label class="text-black font-w500">Landline</label>
+                        <input type="text" class="form-control" [(ngModel)]="landline" [ngModelOptions]="{standalone: true}">
                     </div>
                 </div>
                 <div class="row">
                     <div class="mb-3 col-md-6">
-                        <label class="text-black font-w500">Company</label>
-                        <input type="text" class="form-control" [(ngModel)]="company" [ngModelOptions]="{standalone: true}">
+                        <label class="text-black font-w500">mobile</label>
+                        <input type="text" class="form-control" [(ngModel)]="mobile" [ngModelOptions]="{standalone: true}">
                     </div>
                     <div class="mb-3 col-md-6">
                         <label class="text-black font-w500">Address</label>
@@ -184,7 +238,7 @@
                 </div>  
             </form>
         </div>
-    </ng-template> -->
+    </ng-template>
 
     <!-- Confirm Modal -->
     <ng-template #confirmModal let-modal>

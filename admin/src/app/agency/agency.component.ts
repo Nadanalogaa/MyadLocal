@@ -5,7 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Agency } from '../components/tables/table-modal/agency.modal';
 import { AgencyService } from '../components/tables/table-services/agency.service';
-//import { UtilService } from '../util.service';
+import { UtilService } from '../util.service';
 
 @Component({
   selector: 'app-agency',
@@ -13,6 +13,7 @@ import { AgencyService } from '../components/tables/table-services/agency.servic
   styleUrls: ['./agency.component.scss']
 })
 export class AgencyComponent {
+    [x: string]: any;
     @ViewChild('messageModal') 
 	  private messageModal!: TemplateRef<any>;
     @ViewChildren(NgbdSortableHeader) headers!: QueryList<NgbdSortableHeader>;
@@ -37,8 +38,9 @@ export class AgencyComponent {
 
     isError:boolean = false;
 	  errorMessage:string = "";
+    
 
-    constructor(private http: HttpClient, public service: AgencyService, 
+    constructor(private http: HttpClient, public service: AgencyService, private utilService: UtilService,
                  private modalService: NgbModal) {
     }
 
@@ -94,7 +96,7 @@ export class AgencyComponent {
         this.modalService.open(content, { centered: true, backdrop: 'static', windowClass: 'modalCusSty' });
     }
 
-    isValid(firstName:string, lastName:string, email:string, phone:string, company:string, address:string): boolean {
+    isValid(firstName:string, lastName:string, companyType:string, companyName:string, regNumber:string, vatNumber:string, email:string, landline:string, mobile:string, address:string): boolean {
         this.isError = false;
         this.errorMessage = "";
         if(this.firstName == "") {
@@ -107,24 +109,45 @@ export class AgencyComponent {
           this.errorMessage = "Last Name is Empty";
           return false;
         }
+        if(this.companyType == "") {
+			this.isError = true;
+			this.errorMessage = "Company Type is Empty";
+			return false;
+		}
+        if(this.companyName == "") {
+			this.isError = true;
+			this.errorMessage = "Company Name is Empty";
+			return false;
+		}
+        if(this.regNumber == "") {
+			this.isError = true;
+			this.errorMessage = "Registration Number is Empty";
+			return false;
+		}
+        if(this.vatNumber == "") {
+			this.isError = true;
+			this.errorMessage = "VAT Number is Empty";
+			return false;
+		}
         if(this.email == "") {
           this.isError = true;
           this.errorMessage = "Email is Empty";
           return false;
         }
-        //if(!this.utilService.validateEmail(this.email)) {
-          //this.isError = true;
-          //this.errorMessage = "Invalid Email Id";
-          //return false;
-        //}
+        if(!this.utilService.validateEmail(this.email)) {
+            this.isError = true;
+			this.errorMessage = "Invalid Email Id";
+			return false;
+        }
+
         if(this.landline== "") {
           this.isError = true;
-          this.errorMessage = "Phone is Empty";
+          this.errorMessage = "Landline Number is Empty";
           return false;
         }
         if(this.mobile == "") {
           this.isError = true;
-          this.errorMessage = "Company Name is Empty";
+          this.errorMessage = "Mobile Number is Empty";
           return false;
         }
         if(this.address == "") {
@@ -137,13 +160,17 @@ export class AgencyComponent {
     }
 
     onCreate(modal: any) {
-        if(!this.isValid(this.firstName, this.lastName, this.email, this.landline, this.mobile, this.address)) {
+        if(!this.isValid(this.firstName, this.lastName, this.companyType, this.companyName, this.regNumber, this.vatNumber, this.email, this.landline, this.mobile, this.address)) {
             return;
         }
         var formData = new FormData();
         
         formData.append("firstName", this.firstName);
         formData.append("lastName", this.lastName);
+        formData.append("companyType", this.companyType);
+        formData.append("companyName", this.companyName);
+        formData.append("regNumber", this.regNumber);
+        formData.append("vatNumber", this.vatNumber);
         formData.append("email", this.email);
         formData.append("landline", this.landline);
         formData.append("mobile", this.mobile);
@@ -178,6 +205,10 @@ export class AgencyComponent {
         this.currentId = agency.id;
         this.firstName = agency.firstName;
         this.lastName = agency.lastName;
+        this.companyType = agency.companyType;
+        this.companyName= agency.companyName;
+        this.regNumber = agency.regNumber;
+        this.vatNumber = agency.vatNumber;
         this.email = agency.email;
         this.landline = agency.landline;
         this.mobile = agency.mobile;
@@ -185,7 +216,7 @@ export class AgencyComponent {
     }
 
     onSave(modal:any) {
-        if(!this.isValid(this.firstName, this.lastName, this.email, this.landline, this.mobile, this.address)) {
+        if(!this.isValid(this.firstName, this.lastName, this.companyType, this.companyName, this.regNumber, this.vatNumber, this.email, this.landline, this.mobile, this.address)) {
             return;
         }
 
@@ -193,6 +224,10 @@ export class AgencyComponent {
         formData.append("id", String(this.currentId));
         formData.append("firstName", this.firstName);
         formData.append("lastName", this.lastName);
+        formData.append("companyType", this.companyType);
+        formData.append("companyName", this.companyName);
+        formData.append("regNumber", this.regNumber);
+        formData.append("vatNumber", this.vatNumber);
         formData.append("email", this.email);
         formData.append("landline", this.landline);
         formData.append("mobile", this.mobile);
