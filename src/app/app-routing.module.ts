@@ -17,7 +17,7 @@ import { RaiseticketComponent } from './raiseticket/raiseticket.component';
 import { TicketsComponent } from './tickets/tickets.component';
 import { CampaignsComponent } from './campaigns/campaigns.component';
 import { HomepageComponent } from './homepage/homepage.component';
-
+import { AuthGuard } from './auth.guard';
 
 const routes: Routes = [
   {
@@ -62,7 +62,7 @@ const routes: Routes = [
    
   },
   {
-    path: 'main', component: ContentLayoutComponent,
+    path: 'main', component: ContentLayoutComponent, canActivate: [AuthGuard],
     children: [
                   { path: '', component: DashboardComponent },
                   { path: 'dashboard', component: DashboardComponent },

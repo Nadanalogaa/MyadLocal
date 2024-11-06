@@ -1,13 +1,11 @@
 import { Component, QueryList, TemplateRef, ViewChild, ViewChildren } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { NgbdSortableAdvertiserHeader, SortAdvertiserEvent } from '../shared/directives/soratableadvertiser.directive';
 import { HttpClient } from '@angular/common/http';
 import { Advertiser } from '../components/tables/table-modal/advertiser.modal';
 import { AdvertiserService } from '../components/tables/table-services/advertiser.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { UtilService } from '../util.service';
-import { SortEvent } from '../shared/directives/soratable.directive';
-// import { NgbdSortableAdvertiserHeader } from '../shared/directives/soratableadvertiser.directive';
+import { NgbdSortableHeader, SortEvent } from '../shared/directives/soratable.directive';
 
 @Component({
   selector: 'app-advertiser',
@@ -17,7 +15,7 @@ import { SortEvent } from '../shared/directives/soratable.directive';
 export class AdvertiserComponent {
     @ViewChild('messageModal') 
 	  private messageModal!: TemplateRef<any>;
-    @ViewChildren(NgbdSortableAdvertiserHeader) headers!: QueryList<NgbdSortableAdvertiserHeader>;
+    @ViewChildren(NgbdSortableHeader) headers!: QueryList<NgbdSortableHeader>;
     
     advertisers:Advertiser[] = [];
 

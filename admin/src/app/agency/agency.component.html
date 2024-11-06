@@ -26,10 +26,8 @@
                  <th scope="col" sortable="regNumber" (sort)="onSort($event)">Registration Number</th>
                  <th scope="col" sortable="vatNumber" (sort)="onSort($event)">VAT Number</th>
                 <th scope="col" sortable="email" (sort)="onSort($event)">E-Mail</th>
-                <th scope="col" sortable="landline" (sort)="onSort($event)">Landline Numer </th>
                 <th scope="col" sortable="mobile" (sort)="onSort($event)">mobile Number</th>
                 <th scope="col" sortable="address" (sort)="onSort($event)">Address</th>
-                <th scope="col" sortable="password" (sort)="onSort($event)">Password</th>
                 <th scope="col">Action</th>
             </tr>
         </thead>
@@ -43,10 +41,8 @@
                 <td><ngb-highlight [result]="agency.regNumber" [term]="service.searchTerm"></ngb-highlight></td>
                 <td><ngb-highlight [result]="agency.vatNumber" [term]="service.searchTerm"></ngb-highlight></td>
                 <td><ngb-highlight [result]="agency.email" [term]="service.searchTerm"></ngb-highlight></td>
-                <td><ngb-highlight [result]="agency.landline" [term]="service.searchTerm"></ngb-highlight></td>
                 <td><ngb-highlight [result]="agency.mobile" [term]="service.searchTerm"></ngb-highlight></td>
                 <td><ngb-highlight [result]="agency.address" [term]="service.searchTerm"></ngb-highlight></td>
-                <td><ngb-highlight [result]="agency.password" [term]="service.searchTerm"></ngb-highlight></td>
                 <td>
                     <a href="javascript:void(0)" class="btn btn-success btn-sm br-5 me-2" (click)="onEdit(agency.id); openCenter(editModal)">
                         <i>

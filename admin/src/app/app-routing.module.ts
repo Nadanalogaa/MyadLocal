@@ -25,11 +25,12 @@ import { GlobalconfigComponent } from './globalconfig/globalconfig.component';
 import { MasterComponent } from './master/master.component';
 import { LoginComponent } from './auth/login/login.component';
 import { RegistrationComponent } from './registration/registration.component';
+import { AuthGuard } from './auth.guard';
 
 const routes: Routes = [
   {
     path: '',
-    redirectTo: 'dashboard/dashboard01',
+    redirectTo: '/adminlogin',
     pathMatch: 'full'
   },
   // Vertical layout
@@ -61,7 +62,7 @@ const routes: Routes = [
     path: 'adminlogin', component: LoginComponent
   },
   {
-    path: 'admin', component: ContentLayoutComponent,
+    path: 'admin', component: ContentLayoutComponent, canActivate: [AuthGuard],
     children: [
                   { path: '', component: DashboardComponent },
                   { path: 'dashboard', component: DashboardComponent },

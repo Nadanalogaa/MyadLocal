@@ -5,6 +5,7 @@ import { AuthService } from '../../services/firebase/auth.service';
 import { LayoutService } from '../../services/layout.service';
 import { NavService } from '../../services/nav.service';
 import { SwitcherService } from '../../services/switcher.service';
+import { UserService } from 'src/app/user.service';
 
 @Component({
   selector: 'app-header',
@@ -15,8 +16,10 @@ export class HeaderComponent implements OnInit {
   private body: HTMLBodyElement | any = document.querySelector('body');
   public isCollapsed = true;
   activated: boolean = false;
-
   scrolled: boolean = false;
+
+  firstName: string = "";
+  lastName: string = "";
 
   @HostListener('window:scroll', [])
   onWindowScroll() {
@@ -29,10 +32,15 @@ export class HeaderComponent implements OnInit {
     public navServices: NavService,
     private auth: AuthService,
     private router: Router,
-    private modalService: NgbModal
+    private modalService: NgbModal,
+    private userService: UserService
   ) {}
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+      this.firstName = this.userService.getFirstName();
+      this.lastName = this.userService.getLastName();
+  }
+
   toggleSwitcher() {
     this.SwitcherService.emitChange(true);
   }

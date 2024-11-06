@@ -35,7 +35,7 @@ const port = 3000;
 var connection = mysql.createConnection({
     host     : 'localhost',
     user     : 'root',
-    password : 'pass123',
+    password : 'q2m@123',
     database : 'MyAdLocal'
 });
 
@@ -128,6 +128,143 @@ app.get('/api/screen', async (req, res) => {
   });
 })
 
+// Get Admin Dashboard
+app.get('/api/getAdminDashboardData', async (req, res) => {
+  var numAdvertisers = 0;
+  var numAgencies = 0;
+  var numNetworkOwners = 0;
+  var numScreens = 0;
+
+  connection.query('SELECT COUNT(ID) AS COUNT FROM ADVERTISER', function (error, results, fields) {
+      if(error) {
+          console.log(error);
+          res.send(JSON.stringify({status: false}));
+          return;
+      }
+      numAdvertisers = results[0].COUNT;
+
+      connection.query('SELECT COUNT(ID) AS COUNT FROM AGENCY', function (error, results, fields) {
+          if(error) {
+              console.log(error);
+              res.send(JSON.stringify({status: false}));
+              return;
+          }
+          numAgencies = results[0].COUNT;
+          connection.query('SELECT COUNT(ID) AS COUNT FROM NETWORKOWNER', function (error, results, fields) {
+              if(error) {
+                  console.log(error);
+                  res.send(JSON.stringify({status: false}));
+                  return;
+              }
+              numNetworkOwners = results[0].COUNT;
+              res.send(JSON.stringify({numAdvertisers: numAdvertisers, numAgencies: numAgencies, numNetworkOwners: numNetworkOwners, numScreens: numScreens}));
+          });
+      });
+  });
+})
+
+// Advertiser/Agency/Network Owner Login Authentication
+app.get('/api/login', async (req, res) => {
+  connection.query("SELECT ID, PASSWORD, FIRSTNAME, LASTNAME FROM ADVERTISER WHERE EMAIL='" + req.query.username + "'", function (error, results, fields) {
+    if(error) {
+        console.log(error);
+        res.send(JSON.stringify({status: false}));
+        return;
+    }
+
+    var result = null;
+    if(results.length > 0) {
+        result = bcrypt.compareSync(req.query.password, results[0].PASSWORD);
+    }
+
+    if (result) {
+        res.send(JSON.stringify({'status': true, 'authToken': '', 'role': 'advertiser', 'role2': '', 'id': results[0].ID, 'firstName': results[0].FIRSTNAME, 'lastName': results[0].LASTNAME}));
+    } 
+    else {
+        connection.query("SELECT ID, PASSWORD, FIRSTNAME, LASTNAME FROM AGENCY WHERE EMAIL='" + req.query.username + "'", function (error, results, fields) {
+            if(error) {
+                console.log(error);
+                res.send(JSON.stringify({status: false}));
+                return;
+            }
+
+            if(results.length > 0) {
+                var result = bcrypt.compareSync(req.query.password, results[0].PASSWORD);
+                if (result) {
+                    res.send(JSON.stringify({'status': true, 'authToken': '', 'role': 'agency', 'role2': '', 'id': results[0].ID, 'firstName': results[0].FIRSTNAME, 'lastName': results[0].LASTNAME}));
+                } 
+                else {
+                    res.send(JSON.stringify({'status': false}));
+                }
+            }
+            else {
+                connection.query("SELECT ID, PASSWORD, FIRSTNAME, LASTNAME FROM NETWORKOWNER WHERE EMAIL='" + req.query.username + "'", function (error, results, fields) {
+                  if(error) {
+                      console.log(error);
+                      res.send(JSON.stringify({status: false}));
+                      return;
+                  }
+      
+                  if(results.length > 0) {
+                      var result = bcrypt.compareSync(req.query.password, results[0].PASSWORD);
+                      if (result) {
+                          res.send(JSON.stringify({'status': true, 'authToken': '', 'role': 'networkowner', 'role2': '', 'id': results[0].ID, 'firstName': results[0].FIRSTNAME, 'lastName': results[0].LASTNAME}));
+                      } 
+                      else {
+                          res.send(JSON.stringify({'status': false}));
+                      }
+                  }
+                  else {
+                      res.send(JSON.stringify({'status': false}));
+                  }
+              });
+            }
+        });
+    }
+  });
+})
+
+// Admin Login Authentication
+app.get('/api/adminlogin', async (req, res) => {
+  connection.query("SELECT ID, PASSWORD, FIRSTNAME, LASTNAME FROM ADMIN WHERE EMAIL='" + req.query.username + "'", function (error, results, fields) {
+      if(error) {
+          console.log(error);
+          res.send(JSON.stringify({status: false}));
+          return;
+      }
+
+      var result = null;
+      if(results.length > 0) {
+          result = bcrypt.compareSync(req.query.password, results[0].PASSWORD);
+      }
+
+      if (result) {
+          res.send(JSON.stringify({'status': true, 'authToken': '', 'role': results[0].ROLE, 'role2': results[0].ROLE2, 'id': results[0].ID, 'firstName': results[0].FIRSTNAME, 'lastName': results[0].LASTNAME}));
+      } 
+      else {
+          connection.query("SELECT ID, PASSWORD, FIRSTNAME, LASTNAME FROM STAFF WHERE EMAIL='" + req.query.username + "'", function (error, results, fields) {
+              if(error) {
+                  console.log(error);
+                  res.send(JSON.stringify({status: false}));
+                  return;
+              }
+
+              if(results.length > 0) {
+                  var result = bcrypt.compareSync(req.query.password, results[0].PASSWORD);
+                  if (result) {
+                      res.send(JSON.stringify({'status': true, 'authToken': '', 'role': 'staff', 'role2': '', 'id': results[0].ID, 'firstName': results[0].FIRSTNAME, 'lastName': results[0].LASTNAME}));
+                  } 
+                  else {
+                      res.send(JSON.stringify({'status': false}));
+                  }
+              }
+              else {
+                  res.send(JSON.stringify({'status': false}));
+              }
+          });
+      }
+  });
+})
 
 // Get Advertisers
 app.get('/api/advertiser', async (req, res) => {
@@ -195,7 +332,6 @@ app.post('/api/updateadvertiser', upload.single('file'), async (req, res) => {
   });
 })
 
-
 // Delete Advertiser
 app.get('/api/deleteadvertiser', async (req, res) => {
     var id = parseInt(req.query.id);
@@ -256,13 +392,13 @@ app.post('/api/updatestaff', upload.single('file'), async (req, res) => {
     var query = "UPDATE STAFF SET FIRSTNAME='" + firstName + "', LASTNAME='" + lastName + "', EMAIL='" + email + 
                     "', PHONE='" + phone  + "', ADDRESS='" + address + "' WHERE ID=" + id;
     connection.query(query, function (error, results, fields) {
-    if (error) {
-        console.log(error);
-        res.send(JSON.stringify({status: false}));
-        return;
-    }
-    res.send(JSON.stringify({status: true}));
-});
+        if (error) {
+            console.log(error);
+            res.send(JSON.stringify({status: false}));
+            return;
+        }
+        res.send(JSON.stringify({status: true}));
+    });
 })
 
 //Delete Staff
@@ -638,6 +774,7 @@ app.post('/api/approve-registration', upload.single('file'), async (req, res) =>
   // Generate a random password
   const generatePassword = () => Math.random().toString(36).slice(-8);
   const plainPassword = generatePassword();
+  console.log(plainPassword);
  // const hashedPassword = await bcrypt.hash(plainPassword, 10);
   const password = await bcrypt.hash(plainPassword, 10);
   console.log("PASSWORD:", password);
@@ -692,6 +829,6 @@ else {
 //  res.sendFile(__dirname + '/public/index.html');
 //})
 
-server.listen(port, () => {
-    console.log(`MyAdLocal WebServer listening on port ${port}`)
+server.listen(port, async () => {
+  console.log(`MyAdLocal WebServer listening on port ${port}`)
 })

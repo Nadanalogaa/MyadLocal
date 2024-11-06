@@ -1,5 +1,5 @@
+import { HttpClient } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-//import { budget, statistics2, weeklyVisitors } from './dashboardChartData02';
 
 @Component({
   selector: 'app-dashboard',
@@ -7,13 +7,24 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./dashboard.component.scss']
 })
 export class DashboardComponent {
-  constructor() { }
+    numCustomers:number = 0;
+    numAgencies:number = 0;
+    numNetworkOwners:number = 0;
+    numScreens:number = 0;
+    
+    constructor(private http: HttpClient) {
+    }
 
-  ngOnInit(): void {
-    let light: any = document.querySelector('.color-primary-light')
-  }
+    ngOnInit(): void {
+        let light: any = document.querySelector('.color-primary-light')
+    }
 
-  //public chartOptions = statistics2;
-  //public budget = budget;
-  //public weeklyVisitors = weeklyVisitors;
+    ngAfterViewInit() {
+        this.http.get<any>('/api/getAdminDashboardData').subscribe(data => {
+            this.numCustomers = data.numCustomers;
+            this.numAgencies = data.numAgencies;
+            this.numNetworkOwners = data.numNetworkOwners;
+            this.numScreens = data.numScreens;
+        });
+    }
 }
