@@ -27,7 +27,7 @@
                                                   </p>
                                                     <label>Email</label>
                                                     <input class="form-control" placeholder="Enter your email" type="text" required=""
-                                                    placeholder="app@yourmail.com" formControlName="email">
+                                                    placeholder="app@yourmail.com" formControlName="username" >
                                                     <div *ngIf="loginForm.controls.email?.touched && loginForm.controls.email.errors?.required"
                                                     class="text text-danger mt-1">
                                                         Email is required
@@ -39,7 +39,7 @@
                                                 </div>
                                                 <div class="form-group">
                                                     <label>Password</label>
-                                                    <input class="form-control" placeholder="Enter your password" type="password" formControlName="password">
+                                                    <input class="form-control" placeholder="Enter your password" type="password" formControlName="password" >
                                                     <div *ngIf="loginForm.controls.password?.touched && loginForm.controls.password.errors?.required"
                                                     class="text text-danger mt-1">
                                                     Password is required

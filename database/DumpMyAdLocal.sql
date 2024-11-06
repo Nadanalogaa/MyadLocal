@@ -28,17 +28,17 @@ CREATE TABLE `agency` (
   `LASTNAME` varchar(128) NOT NULL,
   `COMPANY_TYPE` varchar(128) NOT NULL,
   `COMPANY_NAME` varchar(128) NOT NULL,
-   `REG_NO` varchar(128) NOT NULL,
+  `REG_NO` varchar(128) NOT NULL,
   `VAT_NO` varchar(128) NOT NULL,
   `EMAIL` varchar(64) NOT NULL,
   `LANDLINE` varchar(64) NOT NULL,
-   `MOBILE` varchar(64) NOT NULL,
+  `MOBILE` varchar(64) NOT NULL,
   `ADDRESS` varchar(128) NOT NULL,
   `PASSWORD` varchar(64) DEFAULT NULL,
   `INDUSTRY_TYPE` int NOT NULL,
   PRIMARY KEY (`ID`),
   UNIQUE KEY `ID_UNIQUE` (`ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -47,7 +47,7 @@ CREATE TABLE `agency` (
 
 LOCK TABLES `agency` WRITE;
 /*!40000 ALTER TABLE `agency` DISABLE KEYS */;
--- INSERT INTO `agency` VALUES (1,'Madhan','Rajan','madhan.rajan@gmail.com','+918394788908','Electronic City, Bangalore','Mega Arts',1),(2,'Kannan','Raman','kannan.raman@gmail.com','9976512893','Jaya Nagar, Bangalore','SS Entertainment Inc',1),(3,'Ravi','Kumar','ravi.kumar@gmail.com','7882390812','Perambalur, Perambalur','Ravi Agencies',1),(4,'Manu','Raj','manu.raj@gmail.com','8898760020','Ariyalur, Ariyalur','Manu Arts',2);
+INSERT INTO `agency` VALUES (5,'Ram','Suresh','private_company_ltd','Reliance','VN19203','843795','ram@gmail.com','044-29484859','982948103934','Chennai','$2a$10$nGZW23RQ9adB.5gFACfJq.2ZcNfWCZWwZPzbpIcHtsBqPYUNtl9p.',1);
 /*!40000 ALTER TABLE `agency` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -64,7 +64,7 @@ CREATE TABLE `advertiser` (
   `LASTNAME` varchar(128) NOT NULL,
   `COMPANY_TYPE` varchar(128) NOT NULL,
   `COMPANY_NAME` varchar(128) NOT NULL,
-   `REG_NO` varchar(128) NOT NULL,
+  `REG_NO` varchar(128) NOT NULL,
   `VAT_NO` varchar(128) NOT NULL,
   `EMAIL` varchar(64) NOT NULL,
   `LANDLINE` varchar(64) NOT NULL,
@@ -74,7 +74,7 @@ CREATE TABLE `advertiser` (
   `INDUSTRY_TYPE` int DEFAULT NULL,
   PRIMARY KEY (`ID`),
   UNIQUE KEY `ID_UNIQUE` (`ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -83,7 +83,7 @@ CREATE TABLE `advertiser` (
 
 LOCK TABLES `advertiser` WRITE;
 /*!40000 ALTER TABLE `advertiser` DISABLE KEYS */;
--- INSERT INTO `advertiser` VALUES (1,'ZUDIO INC','','','','zudio@gmail.com','9586970242','Tambaram, Chennai','Tata Group Inc',1),(2,'Suresh','Babu','','','suresh.nilastores@gmail.com','9943490811','Guindy, Chennai','Nila Stores',1),(3,'Ram','Kumar','','','info@q2m.in','9940313015','Gowrivakkam, Chennai','Q2M technologies Pvt Ltd',2),(4,'Kevin','Pal','','','madurai.reliance@gmail.com','+918920238935','K.K Nagar, Madurai','Reliance Madurai',1),(5,'Anand','Kumar','','','anand@gmail.com','9983719234','Chennai','HKY Pvt Ltd',NULL),(10,'test2','test2','','','test2@gmail.com','9943490811','Chennai','test2',NULL);
+INSERT INTO `advertiser` VALUES (11,'Suresh','Babu','private_company_ltd','Honeywell Inc','VN1001','837495','suresh@gmail.com','044-20393409','9943490811','Nandanam, Chennai','$2a$10$au2QmBDZEEsPZJuyWAIyB.xFLH53rTytazeOcs6UevbRP/pXhD6Ra',1);
 /*!40000 ALTER TABLE `advertiser` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -100,7 +100,7 @@ CREATE TABLE `networkowner` (
   `LASTNAME` varchar(128) NOT NULL,
   `COMPANY_TYPE` varchar(128) NOT NULL,
   `COMPANY_NAME` varchar(128) NOT NULL,
-   `REG_NO` varchar(128) NOT NULL,
+  `REG_NO` varchar(128) NOT NULL,
   `VAT_NO` varchar(128) NOT NULL,
   `EMAIL` varchar(64) NOT NULL,
   `LANDLINE` varchar(64) NOT NULL,
@@ -110,7 +110,7 @@ CREATE TABLE `networkowner` (
   `NETWORKTYPE` int NOT NULL,
   PRIMARY KEY (`ID`),
   UNIQUE KEY `ID_UNIQUE` (`ID`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -119,7 +119,7 @@ CREATE TABLE `networkowner` (
 
 LOCK TABLES `networkowner` WRITE;
 /*!40000 ALTER TABLE `networkowner` DISABLE KEYS */;
--- INSERT INTO `networkowner` VALUES (1,'Sanjay','Raja','sanjay@gmail.com','+119203493489','London','ClearTech Digital',1),(2,'Ravi','Kumar','ravi@gmail.com','7898723781','Sweden','Spar Group',1);
+INSERT INTO `networkowner` VALUES (3,'Madhan','Ayyappan','public_company_ltd','Dellaware Ltd','VN527927','902040580','madhan@gmail.com','044-504565084','94859682849','Chennai','$2a$10$SDptQLhyW6Q3uS6e2kfruO4dOrSxQ9UNa4HjlJfLPSg2FtMSlIVsS',1);
 /*!40000 ALTER TABLE `networkowner` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -137,6 +137,7 @@ CREATE TABLE `staff` (
   `EMAIL` varchar(64) NOT NULL,
   `PHONE` varchar(64) NOT NULL,
   `ADDRESS` varchar(128) DEFAULT NULL,
+  `PASSWORD` varchar(256) NOT NULL,
   PRIMARY KEY (`ID`),
   UNIQUE KEY `ID_UNIQUE` (`ID`)
 ) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
@@ -148,8 +149,40 @@ CREATE TABLE `staff` (
 
 LOCK TABLES `staff` WRITE;
 /*!40000 ALTER TABLE `staff` DISABLE KEYS */;
-INSERT INTO `staff` VALUES (2,'Praveena','Praveena','praveens@gmail.com','8970623154','Jaya Nagar, Bangalore'),(3,'Rani','Rani','rani@gmail.com','8799012901','Anna Nagar, Chennai'),(4,'Jaya','Jaya','jaya@gmail.com','9923489001','Bhoomi Nagar, Trichy');
+INSERT INTO `staff` VALUES (2,'Praveena','Praveena','praveena@gmail.com','8970623154','Jaya Nagar, Bangalore','$2a$10$NL6b.76rnkOUz6gc6vijz.gQcDJILVbecoc3jxWDcSxyNIZNn4Xw6'),(3,'Rani','Rani','rani@gmail.com','8799012901','Anna Nagar, Chennai','$2a$10$3Q2uc9A.XEn3Kw22weamfOsiIUS/SLmPhy0helTJQ5Yo.IzEf6zja'),(4,'Jaya','Jaya','jaya@gmail.com','9923489001','Bhoomi Nagar, Trichy','$2a$10$kGWBlMWX2HzWq0RQZIN3QO/7TwbDOTM1p0vB5ky/tk2i6kMFy2ehu');
 /*!40000 ALTER TABLE `staff` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `admin`
+--
+
+DROP TABLE IF EXISTS `admin`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `admin` (
+  `ID` int NOT NULL AUTO_INCREMENT,
+  `FIRSTNAME` varchar(128) NOT NULL,
+  `LASTNAME` varchar(128) NOT NULL,
+  `EMAIL` varchar(64) NOT NULL,
+  `PHONE` varchar(64) NOT NULL,
+  `ADDRESS` varchar(128) DEFAULT NULL,
+  `ROLE` varchar(45) NOT NULL,
+  `ROLE2` varchar(45) NOT NULL,
+  `PASSWORD` varchar(256) NOT NULL,
+  PRIMARY KEY (`ID`),
+  UNIQUE KEY `ID_UNIQUE` (`ID`)
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `admin`
+--
+
+LOCK TABLES `admin` WRITE;
+/*!40000 ALTER TABLE `admin` DISABLE KEYS */;
+INSERT INTO `admin` VALUES (1,'Sanjay','Raja','sanjay@gmail.com','8928390123','London','admin','superadmin','$2a$10$V3MUHIfFsQTV0DHYKUIC.e50TTeWP0d9drrA6qil3ty1fn3zEUEUm');
+/*!40000 ALTER TABLE `admin` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --

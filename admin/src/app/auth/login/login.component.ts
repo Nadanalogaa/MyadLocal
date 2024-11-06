@@ -20,8 +20,8 @@ export class LoginComponent implements OnInit {
     constructor(public authService: AuthService, private fb: FormBuilder, private modalService: NgbModal,
                 private http: HttpClient, private userService: UserService, private router: Router) {
         this.loginForm = this.fb.group({
-            username: ['praveena@gmail.com', [Validators.required, Validators.email]],
-            password: ['praveena', Validators.required]
+            username: ['sanjay@gmail.com', [Validators.required, Validators.email]],
+            password: ['sanjay', Validators.required]
         });
     }
 

@@ -16,7 +16,7 @@ export class AuthGuard implements CanActivate {
 
     var name = this.userService.getUserName();
     if(name == undefined || name == null || name == "") {
-      this.router.navigate(['/adminlogin'])
+      this.router.navigate(['/'])
       return false;
     }
 
