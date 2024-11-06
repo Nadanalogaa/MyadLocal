@@ -16,8 +16,15 @@ import { SupportComponent } from './support/support.component';
 import { RaiseticketComponent } from './raiseticket/raiseticket.component';
 import { TicketsComponent } from './tickets/tickets.component';
 import { CampaignsComponent } from './campaigns/campaigns.component';
+import { HomepageComponent } from './homepage/homepage.component';
+import { AuthGuard } from './auth.guard';
 
 const routes: Routes = [
+  {
+    path: '',
+    redirectTo: '/home',
+    pathMatch: 'full'
+  },
   {
     path: '',
     redirectTo: 'dashboard/dashboard01',
@@ -49,7 +56,13 @@ const routes: Routes = [
     children: customRoute
   },
   {
-    path: 'main', component: ContentLayoutComponent,
+    path: 'home',
+    component: HomepageComponent,
+    //canActivate: [AdminGuard],
+   
+  },
+  {
+    path: 'main', component: ContentLayoutComponent, canActivate: [AuthGuard],
     children: [
                   { path: '', component: DashboardComponent },
                   { path: 'dashboard', component: DashboardComponent },
@@ -58,7 +71,8 @@ const routes: Routes = [
                   { path: 'userguide', component: UserguideComponent },
                   { path: 'support', component: SupportComponent },
                   { path: 'raiseticket', component: RaiseticketComponent },
-                  { path: 'tickets', component: TicketsComponent }
+                  { path: 'tickets', component: TicketsComponent },
+                  { path: 'homepage', component: HomepageComponent }
                 ]
   },
   {

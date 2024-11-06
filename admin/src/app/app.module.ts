@@ -31,6 +31,7 @@ import { GlobalconfigComponent } from './globalconfig/globalconfig.component';
 import { HttpClientModule } from '@angular/common/http';
 import { NgSelectModule } from '@ng-select/ng-select';
 import { MasterComponent } from './master/master.component';
+import { RegistrationComponent } from './registration/registration.component';
 
 @NgModule({
   declarations: [
@@ -47,7 +48,8 @@ import { MasterComponent } from './master/master.component';
     TicketComponent,
     CmsComponent,
     GlobalconfigComponent,
-    MasterComponent
+    MasterComponent,
+    RegistrationComponent
   ],
   imports: [
     BrowserModule,

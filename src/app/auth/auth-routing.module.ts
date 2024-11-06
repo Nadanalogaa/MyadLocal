@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { ForgetPasswordComponent } from './forget-password/forget-password.component';
 import { LoginComponent } from './login/login.component';
-import { ResisterComponent } from './resister/resister.component';
+import { RegisterComponent } from './register/register.component';
 import { VerifyEmailComponent } from './verify-email/verify-email.component';
 
 const routes: Routes = [
@@ -10,7 +10,7 @@ const routes: Routes = [
     path: 'auth/login',
     component: LoginComponent,
   },
-  { path: 'auth/register', component: ResisterComponent },
+  { path: 'auth/register', component: RegisterComponent },
   { path: 'auth/forgot-password', component: ForgetPasswordComponent },
   { path: 'auth/verify-email-address', component: VerifyEmailComponent },
 ];

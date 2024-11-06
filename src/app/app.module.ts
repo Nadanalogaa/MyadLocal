@@ -24,6 +24,13 @@ import { SupportComponent } from './support/support.component';
 import { RaiseticketComponent } from './raiseticket/raiseticket.component';
 import { TicketsComponent } from './tickets/tickets.component';
 import { CampaignsComponent } from './campaigns/campaigns.component';
+import { GoogleMapsModule } from '@angular/google-maps';
+import { MapComponent } from './map/map.component';
+import { HomepageComponent } from './homepage/homepage.component';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 
 @NgModule({
   declarations: [
@@ -33,7 +40,9 @@ import { CampaignsComponent } from './campaigns/campaigns.component';
     SupportComponent,
     RaiseticketComponent,
     TicketsComponent,
-    CampaignsComponent
+    CampaignsComponent,
+    MapComponent,
+    HomepageComponent,
   ],
   imports: [
     BrowserModule,
@@ -47,7 +56,13 @@ import { CampaignsComponent } from './campaigns/campaigns.component';
     AngularFireAuthModule,
     HighlightModule,
     HttpClientModule,
-    NgSelectModule
+    NgSelectModule,
+    BrowserModule,
+   GoogleMapsModule,
+   MatDatepickerModule,
+   MatNativeDateModule,
+   MatFormFieldModule,
+   MatInputModule,
   ],
   providers: [ColorPickerService,
               DecimalPipe,
@@ -67,3 +82,5 @@ import { CampaignsComponent } from './campaigns/campaigns.component';
   schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class AppModule { }
+
+

@@ -97,7 +97,8 @@ export class NavService implements OnDestroy {
 		{ path: '/admin/ticket', icon: 'clipboard', title: 'Tickets', type: 'link' },
 		{ path: '/admin/cms', icon: 'edit', title: 'CMS', type: 'link' },
 		{ path: '/admin/globalconfig', icon: 'globe', title: 'Global Config', type: 'link' },
-		{ path: '/admin/master', icon: 'globe', title: 'Master Tables', type: 'link' }
+		{ path: '/admin/master', icon: 'database', title: 'Master Tables', type: 'link' },
+		{ path: '/admin/registration', icon: 'globe', title: 'Registration', type: 'link' }
 	];
 
 

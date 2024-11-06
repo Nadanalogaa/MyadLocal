@@ -58,13 +58,13 @@
             <li ngbDropdown class="nav-item main-header-notification d-flex">
               <a class="new nav-link" data-bs-toggle="dropdown" href="javascript:void(0);" ngbDropdownToggle>
                 <svg xmlns="http://www.w3.org/2000/svg" class="header-icon-svgs" width="24" height="24" viewBox="0 0 24 24"><path d="M21.822 7.431A1 1 0 0 0 21 7H7.333L6.179 4.23A1.994 1.994 0 0 0 4.333 3H2v2h2.333l4.744 11.385A1 1 0 0 0 10 17h8c.417 0 .79-.259.937-.648l3-8a1 1 0 0 0-.115-.921zM17.307 15h-6.64l-2.5-6h11.39l-2.25 6z"/><circle cx="10.5" cy="19.5" r="1.5"/><circle cx="17.5" cy="19.5" r="1.5"/></svg>
-                <span class="badge bg-warning header-badge">7</span>
+                <span class="badge bg-warning header-badge">2</span>
               </a>
               <div ngbDropdownMenu class="dropdown-menu">
                 <div class="menu-header-content text-start border-bottom">
                   <div class="d-flex">
                     <h6 class="dropdown-title mb-1 tx-15 font-weight-semibold">Shopping Cart</h6>
-                    <span class="badge badge-pill bg-indigo ms-auto my-auto float-end">Items (05)</span>
+                    <span class="badge badge-pill bg-indigo ms-auto my-auto float-end">Items (02)</span>
                   </div>
                 </div>
                 <ng-scrollbar
@@ -107,54 +107,7 @@
                       </a>
                     </div>
                   </div>
-                  <div class="d-flex border-bottom main-cart-item">
-                    <div>
-                      <a class="d-flex p-3"  routerLink="/eCommerce/product-details">
-                        <img src="./assets/img/ecommerce/12.jpg" alt="12.jpg" class="drop-img cover-image">
-                        <div class="ms-3 text-start">
-                          <h5 class="mb-1 text-muted tx-13">Branded Black Headset</h5>
-                          <div class="text-dark tx-semibold tx-12">2 * $ 39.99</div>
-                        </div>
-                      </a>
-                    </div>
-                    <div class="ms-auto my-auto">
-                      <a href="javascript:void(0);" class="p-3">
-                        <i class="fe fe-trash-2 text-end text-danger"></i>
-                      </a>
-                    </div>
-                  </div>
-                  <div class="d-flex border-bottom main-cart-item">
-                    <div>
-                      <a class="d-flex p-3"  routerLink="/eCommerce/product-details">
-                        <img src="./assets/img/ecommerce/06.jpg" alt="06.jpg" class="drop-img cover-image">
-                        <div class="ms-3 text-start">
-                          <h5 class="mb-1 text-muted tx-13">Glass Decor Item</h5>
-                          <div class="text-dark tx-semibold tx-12">5 * $ 5.99</div>
-                        </div>
-                      </a>
-                    </div>
-                    <div class="ms-auto my-auto">
-                      <a href="javascript:void(0);" class="p-3">
-                        <i class="fe fe-trash-2 text-end text-danger"></i>
-                      </a>
-                    </div>
-                  </div>
-                  <div class="d-flex border-bottom main-cart-item">
-                    <div>
-                      <a class="d-flex p-3"  routerLink="/eCommerce/product-details">
-                        <img src="./assets/img/ecommerce/04.jpg" alt="04.jpg" class="drop-img cover-image">
-                        <div class="ms-3 text-start">
-                          <h5 class="mb-1 text-muted tx-13">Pink Teddy Bear</h5>
-                          <div class="text-dark tx-semibold tx-12">1 * $ 10.00</div>
-                        </div>
-                      </a>
-                    </div>
-                    <div class="ms-auto my-auto">
-                      <a href="javascript:void(0);" class="p-3">
-                        <i class="fe fe-trash-2 text-end text-danger"></i>
-                      </a>
-                    </div>
-                  </div>
+                
                 </div>
                 </ng-scrollbar>
                 <div class="dropdown-footer text-start">
@@ -192,7 +145,7 @@
                           </div>
                           <div class="wd-90p">
                             <div class="d-flex">
-                              <h5 class="mb-0 name">Teri Dactyl</h5>
+                              <h5 class="mb-0 name">{{firstName}}, {{lastName}}</h5>
                             </div>
                             <p class="mb-0 desc">I'm sorry but i'm not sure how to help you with that......</p>
                             <p class="time mb-0 text-start float-start ms-2 mt-2">Mar 15 3:55 PM</p>
@@ -396,8 +349,8 @@
                   <div class="d-flex wd-100p">
                     <div class="main-img-user"><img alt="" src="./assets/img/faces/2.jpg" class=""></div>
                     <div class="ms-3 my-auto">
-                      <h6 class="tx-15 font-weight-semibold mb-0">Teri Dactyl</h6><span
-                        class="dropdown-title-text subtext op-6  tx-12">Premium Member</span>
+                      <h6 class="tx-15 font-weight-semibold mb-0">{{firstName}}, {{lastName}}</h6><span
+                        class="dropdown-title-text subtext op-6  tx-12">Super Admin</span>
                     </div>
                   </div>
                 </div>

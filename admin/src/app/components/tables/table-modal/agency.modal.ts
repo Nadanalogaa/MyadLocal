@@ -2,8 +2,14 @@ export interface Agency {
   id: number;
   firstName: string;
   lastName: string;
+  companyType : string;
+  companyName: string;
+  regNumber: string;
+  vatNumber: string;
   email: string;
-  phone: string;
-  company: string;
+  landline: string;
+  mobile: string;
   address: string;
+  password: string;
+  
 }

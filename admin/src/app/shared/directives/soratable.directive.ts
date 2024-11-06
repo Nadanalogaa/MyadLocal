@@ -5,6 +5,7 @@ import { Advertiser } from 'src/app/components/tables/table-modal/advertiser.mod
 import { NetworkOwner } from 'src/app/components/tables/table-modal/networkowner.modal';
 
 export type SortColumn = keyof Advertiser | keyof Agency | keyof NetworkOwner | '';
+//export type SortColumn = keyof Advertiser | '';
 export type SortDirection = 'asc' | 'desc' | '';
 const rotate: {[key: string]: SortDirection} = { 'asc': 'desc', 'desc': '', '': 'asc' };
 

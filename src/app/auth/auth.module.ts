@@ -4,7 +4,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AppComponent } from '../app.component';
 import { LoginComponent } from './login/login.component';
-import { ResisterComponent } from './resister/resister.component';
+import { RegisterComponent } from './register/register.component';
 import { ForgetPasswordComponent } from './forget-password/forget-password.component';
 import { VerifyEmailComponent } from './verify-email/verify-email.component';
 import { AuthRoutingModule } from './auth-routing.module';
@@ -13,7 +13,7 @@ import { AuthRoutingModule } from './auth-routing.module';
   declarations: [
     AppComponent,
     LoginComponent,
-    ResisterComponent,
+    RegisterComponent,
     ForgetPasswordComponent,
     VerifyEmailComponent
   ],
