@@ -115,18 +115,20 @@ app.get(['/adminlogin', '/admin', '/admin/networkowner', '/admin/retailgroup',
 
 app.get('/api/screen', async (req, res) => {
   var result = [];
-  connection.query('SELECT ID, SCREEN_TYPE, SCREEN_LOCATION, STORE_NAME, ADDRESS, COUNTRY,LAT,LON FROM SCREEN ORDER BY ID DESC', function (error, results, fields) {
+  connection.query('SELECT ID, SCREEN_TYPE, SCREEN_LOCATION, STORE_NAME, ADDRESS, POST_CODE, COUNTRY,LAT,LON FROM SCREEN ORDER BY ID DESC', function (error, results, fields) {
       if (error) {
           console.log(error);
           res.send(JSON.stringify({status: false}));
           return;
       }
       for(i = 0; i < results.length; i++) {
-          result.push({'id': results[i].ID, 'storename': results[i].STORE_NAME, 'screenlocation': results[i].SCREEN_LOCATION, 'screentype': results[i].SCREEN_TYPE, 'phone': results[i].PHONE, 'country': results[i].COUNTRY, 'address': results[i].ADDRESS ,'latidude':results[i].LAT,'longitude':results[i].LON});
+          result.push({'id': results[i].ID, 'storename': results[i].STORE_NAME, 'screenlocation': results[i].SCREEN_LOCATION, 'screentype': results[i].SCREEN_TYPE, 'phone': results[i].PHONE, 'country': results[i].COUNTRY, 'address': results[i].ADDRESS ,'latidude':results[i].LAT,'longitude':results[i].LON,'postCode':results[i].POST_CODE});
       }
+      console.log(results)
       res.send(JSON.stringify(result));
   });
 })
+
 
 // Get Admin Dashboard
 app.get('/api/getAdminDashboardData', async (req, res) => {

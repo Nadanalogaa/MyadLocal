@@ -9,7 +9,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
   styleUrls: ['./map.component.scss']
 })
 export class MapComponent implements OnInit {
-  center: google.maps.LatLngLiteral = { lat: 55.3781, lng: -3.4360 };
+  center: google.maps.LatLngLiteral = { lat: 55.3781, lng: -3.4360 };  // Default map center
   zoom = 5;
   displayedMarkers: Marker[] = [];
   circle: google.maps.Circle | undefined;
@@ -17,7 +17,9 @@ export class MapComponent implements OnInit {
   tooltipPosition = { x: 0, y: 0 };
   tooltipData: Marker = { position: { lat: 0, lng: 0 }, screenId: '', networkOwner: '' };
   rangeInMiles: number = 0;
-  campaignName:string = "";
+  campaignName: string = "";
+  postcode: string = "";
+  postcodeError: boolean = false;
   range: FormGroup;
 
   constructor(private markerService: MarkerService, private fb: FormBuilder, private cd: ChangeDetectorRef) {
@@ -26,14 +28,32 @@ export class MapComponent implements OnInit {
       end: ['', Validators.required],
     });
   }
+
   ngOnInit(): void {
-    this.displayedMarkers = [{
-      position: this.center,
-      screenId: 'Center Location',
-      networkOwner: 'Central Owner'
-    }];
+    this.displayedMarkers = [];  
   }
 
+  onPostcodeSubmit(): void {
+    this.postcodeError = false;  
+    this.displayedMarkers = [];  
+  
+    this.markerService.getMarkersByPostcode(this.postcode).subscribe(
+      (marker) => {
+        if (marker) {
+          this.displayedMarkers = [{ ...marker }];
+          this.center = marker.position;
+          this.zoom = 12;  
+        } else {
+          this.postcodeError = true;
+        }
+      },
+      (error) => {
+        this.postcodeError = true;  
+        console.error("Error fetching marker data:", error);
+      }
+    );
+  }
+  
   onRangeChange(map: GoogleMap): void {
     if (this.circle) {
       this.circle.setMap(null);
@@ -47,21 +67,15 @@ export class MapComponent implements OnInit {
       fillOpacity: 0.35,
       map: map.googleMap,
       center: this.center,
-      radius: this.rangeInMiles * 1609.34
+      radius: this.rangeInMiles * 1609.34  
     });
-
-    this.displayedMarkers = [{
-      position: this.center,
-      screenId: 'Center Location',
-      networkOwner: 'Central Owner'
-    }];
 
     this.markerService.getMarkers().subscribe(
       markers => {
         markers.forEach(marker => {
           const distance = this.calculateDistance(this.center.lat, this.center.lng, marker.position.lat, marker.position.lng);
           if (distance <= this.rangeInMiles) {
-            this.displayedMarkers.push(marker); 
+            this.displayedMarkers.push(marker);  
           }
         });
       }
@@ -69,7 +83,7 @@ export class MapComponent implements OnInit {
   }
 
   private calculateDistance(lat1: number, lon1: number, lat2: number, lon2: number): number {
-    const R = 3958.8; 
+    const R = 3958.8;  
     const dLat = this.degreesToRadians(lat2 - lat1);
     const dLon = this.degreesToRadians(lon2 - lon1);
     const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
