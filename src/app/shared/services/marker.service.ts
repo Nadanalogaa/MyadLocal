@@ -17,6 +17,7 @@ interface ApiResponse {
   COUNTRY: string;
   latidude: string;
   longitude: string;
+  postCode: string;
 }
 
 @Injectable({
@@ -29,16 +30,35 @@ export class MarkerService {
 
   getMarkers(): Observable<Marker[]> {
     return this.http.get<ApiResponse[]>(this.apiUrl).pipe(
-        map(results => {
-            return results.map(result => ({
-              position: {
-                lat: parseFloat(result.latidude), 
-                lng: parseFloat(result.longitude)  
-              },
-                screenId: result.screenlocation,
-                networkOwner: result.storename
-            }));
-        })
+      map(results => results.map(result => ({
+        position: {
+          lat: parseFloat(result.latidude), 
+          lng: parseFloat(result.longitude)  
+        },
+        screenId: result.screenlocation,
+        networkOwner: result.storename
+      })))
     );
-}
-}
+  }
+
+  getMarkersByPostcode(postcode: string): Observable<Marker | null> {
+    return this.http.get<ApiResponse[]>(`${this.apiUrl}?postcode=${postcode}`).pipe(
+      map(results => {
+        const matchedMarker = results.find(result => result.postCode === postcode);
+        
+        if (!matchedMarker) {
+          return null; 
+        } else {
+          return {
+            position: {
+              lat: parseFloat(matchedMarker.latidude),  
+              lng: parseFloat(matchedMarker.longitude)
+            },
+            screenId: matchedMarker.screenlocation,
+            networkOwner: matchedMarker.storename
+          };
+        }
+      })
+    );
+  }
+}  
