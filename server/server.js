@@ -2,6 +2,7 @@ const express = require('express')
 const app = express()
 const path = require('path')
 const fs = require('fs')
+var https = require('https');
 const bodyParser = require("body-parser");
 const nodemailer = require("nodemailer");
 const generator = require("generate-password");
@@ -112,6 +113,40 @@ app.get(['/adminlogin', '/admin', '/admin/networkowner', '/admin/retailgroup',
   res.sendFile(__dirname + '/admin/index.html');
 })
 */
+
+app.get('/api/companyInfo', async (req, res1) => {
+    var regNo = req.query.regNo;
+
+    var options = {
+        hostname: 'api.companieshouse.gov.uk',
+        port: 443,
+        path: '/company/' + regNo,
+        method: 'GET',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'Authorization': 'Basic ' + new Buffer('d537b3df-666c-4f9b-be95-226cf8caafa7' + ':' + '').toString('base64')
+        }
+    };
+
+    var data = "";
+    var req = https.request(options, (res) => {
+        res.on('data', (d) => {
+          data += d;
+        });
+        res.on('end', () => {
+          var obj = JSON.parse(data);
+          console.log(obj);
+          var address = obj.registered_office_address.address_line_1 + ', '+ obj.registered_office_address.address_line_2 + ', '+ obj.registered_office_address.country  + ', '+ obj.registered_office_address.locality ;
+          res1.send(JSON.stringify({'status': true, 'companyName': obj.company_name,'address':address,'postcode':obj.registered_office_address.postal_code}));
+        });
+    });
+
+    req.on('error', (e) => {
+        console.error(e);
+    });
+
+    req.end();
+})
 
 app.get('/api/screen', async (req, res) => {
   var result = [];

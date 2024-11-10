@@ -31,6 +31,7 @@ import { AuthService } from 'src/app/shared/services/firebase/auth.service';
   landline: string = "";
   mobile: string = "";
   address: string = "";
+  postcode: string = "";
 
   // currentId: number = 0;
   messageHeader:string = "";
@@ -63,6 +64,8 @@ clearFields() {
   this.landline= "";
   this.mobile = "";
   this.address = "";
+  this.postcode = "";
+  
   this.registers = [];
 
   this.isError = false;
@@ -192,4 +195,12 @@ openCenter(content: TemplateRef<any>) {
   //   document.body.className = "ltr main-body app sidebar-mini"
   //  }
 
+    onRegNumberChanged() {
+        this.http.get<any>('/api/companyInfo?regNo=' + this.regNumber).subscribe(data => {
+            this.companyName = data.companyName;
+            this.address = data.address;
+            this.postcode = data.postcode;
+        });
+    }
 }
+
